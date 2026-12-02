@@ -26,7 +26,7 @@ with `node -e`, never print the JSON). Known: Best practices is 81 everywhere lo
 ## Where a group wraps: `rows.js`
 
 `node .claude/skills/screenshots/rows.js _site/index.html --group=".contact .ctas" --items=".mail,.cv,.profiles > *"`
-prints only the widths where the rows change, e.g. `540: hello@alanhe / Download+LinkedIn+GitHub`. Run it before
+prints only the widths where the rows change, e.g. `525: hello@alanhe / Download+LinkedIn+GitHub`. Run it before
 and after a layout fix to find every width that breaks, then capture those widths. An item named by its children's
 words run together (`LinkedInGitH`) is a group measured as one box; `--items` splits it.
 
