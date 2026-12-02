@@ -359,7 +359,7 @@
     how: [
       { en: "In Globant's evaluations, the client valued features delivered with few bugs, because I covered the scenarios before handing them over, and clear communication with the team and with them.", es: "En las evaluaciones de Globant, el cliente valoró que entregara funciones con pocos bugs, porque cubría los escenarios antes de entregarlas, y la comunicación clara con el equipo y con ellos." },
       { en: "Remote work across countries at Openbank: teams spread between Spain and Latin America, and in the last one I was the only member outside Spain. Close work with the product owner and analysts, adapting to last-minute changes.", es: "Trabajo remoto entre países en Openbank: equipos repartidos entre España y Latinoamérica, y en el último yo era el único fuera de España. Trabajo cercano con el product owner y los analistas, adaptándome a cambios de último minuto." },
-      { en: "I review my own process and fix it before adding features: in GameStack I paused product work for a cycle that rewrote the product requirements, set up Spec-Driven Development and tightened the harness.", es: "Reviso mi propio proceso y lo corrijo antes de sumar funciones: en GameStack pausé el producto durante un ciclo que reescribió los requisitos del producto, dejó listo el Spec-Driven Development y ajustó el harness." },
+      { en: "I review my own process and fix it before adding features: in GameStack I paused product work for a cycle to rewrite the product requirements, set up Spec-Driven Development and tighten the harness, applying my AI learning path.", es: "Reviso mi propio proceso y lo corrijo antes de sumar funciones: en GameStack pausé el producto un ciclo para reescribir los requisitos, dejar listo el Spec-Driven Development y ajustar el harness, aplicando mi ruta de aprendizaje de IA." },
     ]
   },
 
@@ -398,7 +398,7 @@
       quick: { en: "AI agents built this site and its CV inside a harness I designed, under my direction.", es: "Agentes de IA construyeron este sitio y su CV dentro de un harness que yo diseñé, bajo mi dirección." },
       quickLink: { en: "How it's built", es: "Cómo está hecho" },
       cartoonLabel: { en: "Behind the scenes", es: "Detrás de cámaras" },
-      cartoon: { en: "AI agents built this show and my CV inside a harness I designed, under my direction.", es: "Agentes de IA construyeron este programa y mi CV dentro de un harness que yo diseñé, bajo mi dirección." },
+      cartoon: { en: "AI agents built this site and its CV inside a harness I designed, under my direction.", es: "Agentes de IA construyeron este sitio y su CV dentro de un harness que yo diseñé, bajo mi dirección." },
       cartoonLink: { en: "How it was made", es: "Cómo se hizo" }
     },
     // home: Cartoon's name link reads "Alan Hernández, back to top", the visible name and then this
