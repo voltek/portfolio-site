@@ -16,6 +16,9 @@ const now = arg("today") ? C.parse(arg("today")) : new Date();
 const check = spawnSync(process.execPath, [path.join(__dirname, "check-data.js")], { encoding: "utf8" });
 if (check.status !== 0) { process.stdout.write(check.stdout); console.log("build stopped: fix the data errors above"); process.exit(1); }
 const summary = check.stdout.trim().split("\n").pop();
+// 1b) the copy detector: a piece two pages have lives once in src/partials/ (tools/check-copies.js)
+const copies = spawnSync(process.execPath, [path.join(__dirname, "check-copies.js")], { encoding: "utf8" });
+if (copies.status !== 0) { process.stdout.write(copies.stdout); console.log("build stopped: share the copies above"); process.exit(1); }
 
 // 2) the pages: template + renderer. The CV is not a page: step 4b prints it. A case study joins by itself: a project
 // whose links.caseStudy is "x.html" and that has data/cases/x.js (until then its links fail the build unless the page is in PENDING, step 5).

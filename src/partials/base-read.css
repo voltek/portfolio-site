@@ -1,0 +1,16 @@
+  /* ---------- the base of Quick's world (Quick, the case studies): one copy, included by the build as {{>base-read.css}}
+     at the top of the page's style. A page adds its own base rules after it. ---------- */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--paper);color:var(--paper-ink);scrollbar-color:var(--field) var(--paper);scroll-behavior:smooth}
+  body{font-family:var(--text);font-size:17px;line-height:1.55;min-height:100vh;caret-color:var(--go);background:var(--paper);color:var(--paper-ink)}
+  ::selection{background:var(--select);color:var(--select-ink)}
+  /* the ring takes --focus from the surface under it: dark ink on paper, cream on the cobalt field (the coral --go is only 2.5:1 on paper) */
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
+  .topbar,.field,.contact{--focus:var(--on-field)}
+  a{color:inherit}
+  .wrap{width:min(1240px,100% - 32px);margin:0 auto}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .num{font-variant-numeric:tabular-nums}
+  svg{display:block}
+  .skip{position:absolute;left:16px;top:-60px;z-index:30;padding:10px 16px;border-radius:6px;background:var(--sheet);color:var(--paper-ink);font-weight:700;text-decoration:none}
+  .skip:focus{top:12px}
