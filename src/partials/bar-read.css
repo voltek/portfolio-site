@@ -20,8 +20,6 @@
   .theme{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:999px;border:1.5px solid var(--field-rule);background:none;color:var(--on-field);cursor:pointer}
   .theme:hover{border-color:var(--go)}
   .theme svg{width:18px;height:18px}
-  .theme .sun,:root[data-theme="dark"] .theme .moon{display:none}
-  :root[data-theme="dark"] .theme .sun{display:block}
   /* a tap answers at once: no wait to tell it from a double-tap zoom, and quick taps are each a tap */
   .topbar a,.topbar button{touch-action:manipulation}
   /* when the sections don't fit the bar, they sit behind a menu button; the script measures the bar and sets .compact,

@@ -58,7 +58,8 @@ study: "Contact") stays outside the menu. The name is the home link and looks th
 returns to the exact place on the landing when the visitor came from there, else to the landing's top (Alan, 10-28).
 Cartoon has its own bar in its own world. **One copy:** the bar's CSS and script
 are `src/partials/bar-read.css` and `bar-read.js`, included with `{{>name}}`; a page never copies or restyles them. Which
-section the bar marks is `current-section.js`, one copy for Cartoon's bar too: the last whose top passed under the bar.
+section the bar marks is `current-section.js` (the last whose top passed under the bar); the theme button's logic is
+`theme-toggle.js` and the menu's `bar-menu.js`: one copy each, for Cartoon's bar too.
 
 **The Contact Rule (Quick's world: Quick, the case studies, and any new page that ends with contact;
 Alan, 10-28).** "Let's talk" is one piece, never rebuilt: its markup `src/partials/contact-read.html`, its CSS

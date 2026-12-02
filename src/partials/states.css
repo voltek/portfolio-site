@@ -1,0 +1,13 @@
+  /* ---------- states every page's pieces share, whatever their world: one copy, included by the build as
+     {{>states.css}}. Text only screen readers hear; the theme button shows the sun in dark and the moon in light;
+     "Download CV" is a <details> whose menu hangs from it and whose caret turns when open; the copy button swaps its
+     icon for a check once copied. Sizes, colors and surfaces stay in each page's world */
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .theme .sun,:root[data-theme="dark"] .theme .moon{display:none}
+  :root[data-theme="dark"] .theme .sun{display:block}
+  .cv{position:relative;display:inline-block}
+  .cv summary{list-style:none;cursor:pointer}
+  .cv summary::-webkit-details-marker{display:none}
+  .cv[open] .caret{transform:rotate(180deg)}
+  .btn.copy .ok,.btn.copy.done .cp{display:none}
+  .btn.copy.done .ok{display:block}

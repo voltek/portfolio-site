@@ -11,6 +11,7 @@
   /* every color, font and timing comes from tokens.css (world "read"): the field is the brand surface, paper is where
      reading happens, --go is the one clickable color */
 {{>base-read.css}}
+{{>states.css}}
   .now{--focus:var(--paper-ink)}
   .nb{white-space:nowrap}
 
@@ -377,6 +378,8 @@
   const root = document.documentElement, $ = id => document.getElementById(id);
 {{>top-on-arrival.js}}
 {{>current-section.js}}
+{{>theme-toggle.js}}
+{{>bar-menu.js}}
 {{>bar-read.js}}
 
   // skills detail: hidden until asked for (without JS it stays open, see .js in the CSS)

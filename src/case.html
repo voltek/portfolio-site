@@ -11,6 +11,7 @@
   /* a case study, the Ficha (approved 10-27): Quick's world (tokens.css, world "read"); the cobalt field opens the
      page, paper is where reading happens, --go is the one clickable color. Layout by the data: tools/pages/case.js */
 {{>base-read.css}}
+{{>states.css}}
   code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em;background:var(--cell);padding:.08em .35em;border-radius:3px}
 
 {{>bar-read.css}}
@@ -414,6 +415,8 @@
 <script>
   const root = document.documentElement, $ = id => document.getElementById(id);
 {{>current-section.js}}
+{{>theme-toggle.js}}
+{{>bar-menu.js}}
 {{>bar-read.js}}
 
   // "All work" and the name in the bar: back to the exact place on the landing when we came from it (same site; Quick or

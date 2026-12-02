@@ -9,7 +9,6 @@
   .topbar,.field,.contact{--focus:var(--on-field)}
   a{color:inherit}
   .wrap{width:min(1240px,100% - 32px);margin:0 auto}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .num{font-variant-numeric:tabular-nums}
   svg{display:block}
   .skip{position:absolute;left:16px;top:-60px;z-index:30;padding:10px 16px;border-radius:6px;background:var(--sheet);color:var(--paper-ink);font-weight:700;text-decoration:none}

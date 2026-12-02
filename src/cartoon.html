@@ -41,7 +41,7 @@
   .wrap{width:min(1240px,100% - 32px);margin:0 auto}
   .h2{font-family:var(--tag);font-weight:400;font-size:clamp(48px,6vw,80px);letter-spacing:.04em;line-height:1}
   .nb{white-space:nowrap}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+{{>states.css}}
   .skip{position:absolute;left:16px;top:-60px;z-index:60;padding:10px 16px;border-radius:10px;border:3px solid var(--ink);background:var(--sun);color:var(--ink);font-weight:800;text-decoration:none}
   .skip:focus{top:12px}
   /* without JS every card and the skills detail stay in view, and the controls that need JS step aside */
@@ -131,8 +131,6 @@
   /* day or night: a white button like the menu, showing the theme it switches to */
   .theme{flex:none;display:inline-grid;place-items:center;width:46px;height:46px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);transition:transform var(--t-quick),box-shadow var(--t-quick)}
   .theme svg{width:22px;height:22px}
-  .theme .sun,:root[data-theme="dark"] .theme .moon{display:none}
-  :root[data-theme="dark"] .theme .sun{display:block}
   .menu{display:none;height:46px;padding:0 14px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-weight:800;font-size:16px;align-items:center;gap:8px}
   .menu svg{width:18px;height:18px}
 
@@ -175,11 +173,7 @@
   .btn.go{background:var(--go)}
   .btn.alt{background:var(--paper)}
   /* "Download CV" asks for the language: a small menu over the button (the TV's frame would cut it below) */
-  .cv{position:relative;display:inline-block}
-  .cv summary{list-style:none;cursor:pointer}
-  .cv summary::-webkit-details-marker{display:none}
   .btn .caret{width:13px;height:13px;transition:transform var(--t)}
-  .cv[open] .caret{transform:rotate(180deg)}
   .cvmenu{position:absolute;z-index:20;left:0;bottom:calc(100% + 8px);min-width:100%;display:grid;padding:6px;border:4px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow-s);--focus:var(--ink);--sel:var(--ink);--sel-ink:var(--paper)}
   .cvmenu a{display:flex;justify-content:space-between;align-items:baseline;gap:18px;line-height:44px;padding:0 14px;border-radius:9px;font-weight:800;font-size:17px;text-decoration:none;color:inherit}
   .cvmenu a:hover{background:var(--go)}
@@ -188,8 +182,6 @@
   .mail{position:relative;display:inline-flex;gap:10px}
   .btn.copy{width:54px;padding:0;justify-content:center}
   .btn.copy svg{width:20px;height:20px}
-  .btn.copy .ok,.btn.copy.done .cp{display:none}
-  .btn.copy.done .ok{display:block}
   .copied{position:absolute;right:-6px;bottom:calc(100% + 10px);transform:rotate(-3deg);background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:3px 11px;font-weight:800;font-size:15px;white-space:nowrap}
   .copied:empty{display:none}
   /* the address and its copy button stay on one line down to a 360 px phone (360 px wide at full size) */
@@ -875,22 +867,16 @@
   frames.forEach(f => f.addEventListener("click", () => { pause(false); go(+f.dataset.k); }));
 
 {{>current-section.js}}
-  /* ---------- top bar: solid once you leave the title card, menu on phones, current section ---------- */
+{{>theme-toggle.js}}
+{{>bar-menu.js}}
+  /* ---------- top bar: solid once you leave the title card, theme, menu on phones, current section ---------- */
   const bar = $("top"), links = $("links"), menu = $("menu");
   const solid = () => bar.classList.toggle("solid", scrollY > 40);
   addEventListener("scroll", solid, { passive:true }); solid();
-  // opening the menu moves the focus to its first link; like Quick's, it closes with a link, Esc, a tap outside the bar,
-  // focus leaving the bar, or the page scrolling on
-  let openedAt = 0;
-  const isOpen = () => links.classList.contains("open");
-  const shut = back => { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); if (back) menu.focus({ preventScroll:true }); };
-  menu.addEventListener("click", () => { if (isOpen()) return shut(false);
-    links.classList.add("open"); menu.setAttribute("aria-expanded", "true"); openedAt = scrollY; links.querySelector("a").focus({ preventScroll:true }); });
-  bar.addEventListener("focusout", e => { if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) shut(false); });
+  themeToggle($("theme"));
+  // the menu also closes with one of its links
+  const { shut } = barMenu(bar, links, menu);
   links.addEventListener("click", e => { if (e.target.closest("a")) shut(false); });
-  addEventListener("keydown", e => { if (e.key === "Escape" && isOpen()) shut(true); });
-  addEventListener("pointerdown", e => { if (isOpen() && !bar.contains(e.target)) shut(false); });
-  addEventListener("scroll", () => { if (isOpen() && Math.abs(scrollY - openedAt) > 24) shut(false); }, { passive:true });
   currentSection(links);
   // the bar's photo shows once the name and the host under it have scrolled away. It watches the lockup, not the host:
   // a host that fails to load leaves the page, and a watched element that leaves reads as scrolled away
@@ -910,20 +896,6 @@
   });
   $("lb-close").addEventListener("click", () => lb.close());
   lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
-
-  // theme switch: a click is remembered (and shared with Quick); until then the page follows the system setting, live
-  (() => {
-    const btn = $("theme"), sys = matchMedia("(prefers-color-scheme: dark)"), forced = new URLSearchParams(location.search).has("theme");
-    let chosen = false; try { chosen = !!localStorage.getItem("ah-theme"); } catch (e) {}
-    const set = (v, save) => { root.dataset.theme = v; btn.setAttribute("aria-label", v === "dark" ? btn.dataset.toLight : btn.dataset.toDark);
-      if (save){ chosen = true; try { localStorage.setItem("ah-theme", v); } catch (e) {} } };
-    set(root.dataset.theme, false);
-    btn.addEventListener("click", () => set(root.dataset.theme === "dark" ? "light" : "dark", true));
-    sys.addEventListener("change", ev => { if (!chosen && !forced) set(ev.matches ? "dark" : "light", false); });
-    // coming back with Back (the page is restored from memory) or changing the theme in another tab: follow the saved choice
-    const follow = () => { if (forced) return; try { const t = localStorage.getItem("ah-theme"); if (t === "dark" || t === "light") set(t, false); } catch (e) {} };
-    addEventListener("pageshow", e => { if (e.persisted) follow(); }); addEventListener("storage", e => { if (e.key === "ah-theme") follow(); });
-  })();
 
   /* ---------- stars in free sky: each one drawn whole where no text is, at every width ---------- */
   // The hero's stars are placed, not tiled: a seeded scatter keeps the ones clear of every block of text (with room

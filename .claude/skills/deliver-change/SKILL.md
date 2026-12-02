@@ -21,8 +21,8 @@ large one is its own session.
    `tools/check-data.js` or a refactor across several JS files; when two fit, the higher wins. Skip the review only
    when the diff changes nothing but Markdown outside `.claude/` (README, DESIGN.md, DATA.md: `checks` reads those).
    It forks to the background: wait for its notification; the result text is the review, `(none)` means no findings.
-   Then ask the diff one question yourself, since `tools/check-copies.js` only sees a line repeated in two pages (not
-   one copied from a partial, nor rewritten): does it add a piece another page or a partial already has? Each yes is a
+   Then ask the diff one question yourself, since `tools/check-copies.js` only sees a line repeated as is in two files of
+   the page templates (`src/*.html`) and `src/partials/` (not one rewritten): does it add a piece another page or a partial already has? Each yes is a
    finding: share the piece from `src/partials/`.
 4. **Fix without asking.** Fix every confirmed finding, then commit and push. A finding that turns out wrong is not
    fixed and gets one line why. Only a fix that needs Alan's call waits for him: it changes what he approved (copy,
