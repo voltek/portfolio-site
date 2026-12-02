@@ -141,9 +141,11 @@ documents in full:
   design, harness).
 - **Skills:** [`screenshots`](.claude/skills/screenshots/SKILL.md) to see and check pages,
   [`sync-project`](.claude/skills/sync-project/SKILL.md) to re-check a project's claims against its repo,
-  [`close-session`](.claude/skills/close-session/SKILL.md) to review, merge on my yes and record where things stand.
-- **Hooks and permissions:** [`settings.json`](.claude/settings.json) denies force pushes and skipped git hooks, and
-  asks before any merge; a session-start hook loads the state of the work.
+  [`deliver-change`](.claude/skills/deliver-change/SKILL.md) to review a finished change before its PR and merge it on
+  my yes, [`close-session`](.claude/skills/close-session/SKILL.md) to record where things stand.
+- **Hooks and permissions:** [`settings.json`](.claude/settings.json) denies force pushes, skipped git hooks and
+  a `find` over a whole disk, and asks before any merge; a session-start hook loads the state of the work, and another
+  refuses a code review the agent launches without a level.
 - **Design tooling:** the third-party [impeccable](https://github.com/pbakaus/impeccable) skill, not included here;
   [`skills-lock.json`](skills-lock.json) pins its version.
 - **Kept private:** the copy deck every text passes through, my notes and the session state live in a separate
