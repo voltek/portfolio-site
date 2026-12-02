@@ -199,9 +199,16 @@ for (const w of data.work.filter(x => x.links && x.links.caseStudy)) {
   if (!cs.pin || !/^[0-9a-f]{7,40}$/.test(cs.pin.commit || "")) err(`${at}: pin.commit missing: every code link goes to that commit`);
   else date(cs.pin.date, `${at}.pin.date`);
   for (const k of ["lede", "role", "readme"]) if (!cs[k]) err(`${at}: missing ${k}`);
+  // the link preview (tools/og.js): a line with its highlight, a stack line and one of the project's screens
+  if (cs.share) {
+    const s = cs.share;
+    if (!s.line || !/\*\*.+?\*\*/.test(s.line.en || "") || !/\*\*.+?\*\*/.test(s.line.es || "")) err(`${at}.share.line: { en, es }, each with its **…** highlight`);
+    if (!Array.isArray(s.stack) || !s.stack.length) err(`${at}.share.stack: the names on the image's footer`);
+    if (!(w.shots || []).some(x => x.src === s.shot)) err(`${at}.share.shot: "${s.shot}" is not one of ${w.id}'s shots`);
+  }
   // Quick's path line and Cartoon's "The whole path" link to the case's #path
   if (w.learningPath && !cs.path) err(`${at}: missing path: ${w.id} has a learning path, and the landing links to its #path`);
-  for (const k of Object.keys(cs)) if (/^[a-z]+$/.test(k) && !SECTIONS.includes(k) && !["id", "pin", "roots", "readme", "lede", "role", "stack", "libs", "video", "shots"].includes(k)) warn(`${at}: "${k}" is not a section the page draws`);
+  for (const k of Object.keys(cs)) if (/^[a-z]+$/.test(k) && !SECTIONS.includes(k) && !["id", "pin", "roots", "readme", "lede", "role", "stack", "libs", "video", "shots", "share"].includes(k)) warn(`${at}: "${k}" is not a section the page draws`);
   // every file names a root the case has
   const A = cs.architecture || {}, F = A.flow;
   const refs = [cs.readme, ...(A.walk || []).flatMap(s => s.files || []), ...(cs.decisions || []).flatMap(d => d.files || []),

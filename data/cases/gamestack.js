@@ -24,6 +24,13 @@ module.exports = {
     en: "I decide the product, design the harness and review every change; AI agents write the code and the documents.",
     es: "Yo decido el producto, diseño el harness y reviso cada cambio; los agentes de IA escriben el código y los documentos."
   },
+  // the link preview (tools/og.js → assets/projects/<page>/og.jpg): a line that holds whatever the status, its **…**
+  // highlighted, the stack's line and the screen that stands on the rule. Copy deck §12.2.
+  share: {
+    line: { en: "A game library app, built with **AI agents inside a harness I designed**.", es: "App de biblioteca de videojuegos, hecha con **agentes de IA dentro de un harness que yo diseñé**." },
+    stack: ["Kotlin", "Compose", "MVI", "Clean Architecture", "Claude Code agents"],
+    shot: "assets/projects/gamestack/search_results.png"
+  },
   stack: ["Kotlin", "Jetpack Compose", "Material 3", "Coroutines", "Flow", "Hilt", "Retrofit", "Clean Architecture", "MVI", "JUnit", "MockK", "Turbine", "Robolectric", "GitHub Actions", "Claude Code"],
   libs: ["JUnit", "MockK", "Turbine"],
   // At a glance, under the stack: the harness in six names the case uses, linking to How AI was used

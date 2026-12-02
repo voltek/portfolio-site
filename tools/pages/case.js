@@ -182,7 +182,9 @@ module.exports = (cs, ctx) => {
   </nav>`;
 
   return {
-    head: head(ctx, { title: `${cp.title.replace("{name}", w.name)} · ${p.name}`, file, desc: en(cs.lede).replace(/`/g, ""), type: "article", person: false, themeColor: { light: "#1F3FBF", dark: "#1A35A3" } }),
+    head: head(ctx, { title: `${cp.title.replace("{name}", w.name)} · ${p.name}`, file, desc: en(cs.lede).replace(/`/g, ""), type: "article", person: false,
+      // its own preview (tools/og.js), or the landing's while it has no share
+      ...(cs.share ? { image: `assets/projects/${file.replace(/\.html$/, "")}/og.jpg`, imageAlt: `${w.name} · ${en(cs.share.line).replace(/\*\*/g, "").replace(/\.$/, "")} · ${p.name}` } : {}), themeColor: { light: "#1F3FBF", dark: "#1A35A3" } }),
     nav, opening, strip, sections, source, after, shotsJson,
     flat: strip ? "" : " flat", // no screens: the field closes without the room the strip straddles
     // a case still running has a length that grows: the browser recomputes it (live.js), as on the landing

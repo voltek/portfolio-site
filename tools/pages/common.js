@@ -84,11 +84,12 @@ const calcData = (data, year) => JSON.stringify({
 }).replace(/</g, "\\u003c");
 
 // <title>, description, canonical, share previews (Open Graph) and the JSON-LD Person, for the page at `file`.
-// A case study passes its own description (its lede), type "article" and no Person: the Person lives on the landing.
-const head = (ctx, { title, file, themeColor, desc: own, type = "profile", person: withPerson = true }) => {
+// A case study passes its own description (its lede), type "article", its own share image and no Person: the Person
+// lives on the landing.
+const head = (ctx, { title, file, themeColor, desc: own, type = "profile", person: withPerson = true, image: img, imageAlt }) => {
   const p = ctx.data.profile, site = p.links.site, url = site + (file === "index.html" ? "" : file);
   const desc = own || C.fill(en(ctx.data.copy.page.description), { careerYears: ctx.careerYears });
-  const image = site + "assets/og.jpg";
+  const image = site + (img || "assets/og.jpg");
   const person = {
     "@context": "https://schema.org", "@type": "Person",
     name: p.name, alternateName: p.alternateName, jobTitle: p.title.en, url: site,
@@ -112,7 +113,7 @@ const head = (ctx, { title, file, themeColor, desc: own, type = "profile", perso
     `<meta property="og:image" content="${image}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="${esc(`${p.name} · ${p.title.en}`)}">`,
+    `<meta property="og:image:alt" content="${esc(imageAlt || `${p.name} · ${p.title.en}`)}">`,
     `<meta property="og:locale" content="en_US">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     withPerson ? `<script type="application/ld+json">${JSON.stringify(person).replace(/</g, "\\u003c")}</script>` : ""
