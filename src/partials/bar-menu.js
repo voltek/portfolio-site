@@ -8,7 +8,8 @@
     const isOpen = () => nav.classList.contains("open");
     const shut = back => { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); if (back) menu.focus({ preventScroll:true }); };
     menu.addEventListener("click", () => { if (isOpen()) return shut(false);
-      nav.classList.add("open"); menu.setAttribute("aria-expanded", "true"); openedAt = scrollY; nav.querySelector("a").focus({ preventScroll:true }); });
+      nav.classList.add("open"); menu.setAttribute("aria-expanded", "true"); openedAt = scrollY;
+      const first = nav.querySelector("a"); if (first) first.focus({ preventScroll:true }); });
     addEventListener("keydown", e => { if (e.key === "Escape" && isOpen()) shut(true); });
     addEventListener("pointerdown", e => { if (isOpen() && !bar.contains(e.target)) shut(false); });
     bar.addEventListener("focusout", e => { if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) shut(false); });

@@ -38,7 +38,7 @@ const DELIBERATE = [
 const norm = l => l.trim().replace(/\s+/g, " ");
 const seen = new Map();   // line → ["quick.html:12", "partials/bar-read.css:3", ...]
 const files = [...fs.readdirSync(src).filter(f => f.endsWith(".html")).sort(),
-  ...fs.readdirSync(path.join(src, "partials")).sort().map(f => `partials/${f}`)];
+  ...fs.readdirSync(path.join(src, "partials")).filter(f => /\.(html|css|js)$/.test(f)).sort().map(f => `partials/${f}`)];
 for (const f of files)
   fs.readFileSync(path.join(src, f), "utf8").split(/\r?\n/).forEach((raw, i) => {
     const l = norm(raw);
