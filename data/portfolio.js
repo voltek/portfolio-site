@@ -392,13 +392,13 @@
       }
     },
     // This portfolio as proof (DECISIONS.md): who wrote it and who directed it, linked to the README that shows how.
-    // Quick: a line under Contact; Cartoon: a third item of the finale's end credits. Never worded as web skill.
+    // One line on both landings (Alan): Quick, under Contact; Cartoon, its own card under the finale's end credits.
+    // Never worded as web skill.
     proof: {
-      url: "https://github.com/voltek/portfolio-site#readme",
-      quick: { en: "AI agents built this site and its CV inside a harness I designed, under my direction.", es: "Agentes de IA construyeron este sitio y su CV dentro de un harness que yo diseñé, bajo mi dirección." },
+      url: "https://github.com/voltek/portfolio-site#-how-ai-was-used", // the README section that backs the line
+      line: { en: "AI agents built this site and its CV inside a harness I designed, under my direction.", es: "Agentes de IA construyeron este sitio y su CV dentro de un harness que yo diseñé, bajo mi dirección." },
       quickLink: { en: "How it's built", es: "Cómo está hecho" },
       cartoonLabel: { en: "Behind the scenes", es: "Detrás de cámaras" },
-      cartoon: { en: "AI agents built this site and its CV inside a harness I designed, under my direction.", es: "Agentes de IA construyeron este sitio y su CV dentro de un harness que yo diseñé, bajo mi dirección." },
       cartoonLink: { en: "How it was made", es: "Cómo se hizo" }
     },
     // home: Cartoon's name link reads "Alan Hernández, back to top", the visible name and then this

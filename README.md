@@ -123,7 +123,7 @@ flowchart LR
 
 | Decision | Why | Cost, accepted |
 |---|---|---|
-| No framework, no npm dependencies | A static portfolio needs neither, and there is nothing to update or audit | The templates, the renderers and the build are written by hand |
+| No framework, no npm dependencies | A static portfolio needs neither, and there is nothing to update or audit | The templates, the renderers and the build are our own code, kept in this repo |
 | One data file for every page and the CV | Quick, Cartoon and the CV can never disagree | A new kind of section means a renderer change, not just data |
 | Dates computed, never typed | The site never goes stale between deploys | The same file must run in Node and in the browser |
 | One landing in two versions, Quick as the main door | Recruiters decide in seconds; Cartoon is for getting to know me | Every visual change touches both |
