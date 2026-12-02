@@ -21,7 +21,10 @@
       "Bash(git -C * push *+*)",
       "Bash(git -C * commit *--no-verify*)",
       "Bash(find / *)",
-      "Bash(find /c *)"
+      "Bash(find /c *)",
+      "Bash(find /c/ *)",
+      "Bash(find ~ *)",
+      "Bash(find ~/ *)"
     ],
     "ask": [
       "Bash(gh pr merge *)"

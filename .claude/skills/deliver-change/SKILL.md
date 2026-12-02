@@ -13,10 +13,10 @@ large one is its own session.
    whenever useful: pushing needs no yes.
 2. **Before the review.** UI changes were checked in the `screenshots` mode that fits (its table). Finished visual
    work in `src/`, `tokens.css` or `assets/` went through `.claude/rules/design.md`'s finish, the
-   `impeccable-finish-reviewer` agent included; if it did not, the note says why.
-3. **Review the branch**: `/code-review <level> <branch>`, run yourself with the session's model, always naming the
-   level (without one, Claude Code reuses a stored level; a hook refuses it). The level follows the diff against
-   `main`: `low` for data, skill or rule text, a one-spot fix or a line or two of logic; `medium` for new or changed
+   `impeccable-finish-reviewer` agent included; if it did not, the note says why. `node tools/build.js` and
+   `node tools/check-repo.js` pass locally (what `checks` runs), so the PR's checks should need no file change.
+3. **Review the branch**: `/code-review <level> <branch>`, run yourself with the session's model. The level follows
+   the diff against `main`: `low` for data, skill or rule text, a one-spot fix or a line or two of logic; `medium` for new or changed
    logic in `tools/`, `lib/`, `src/*.js`, hooks or settings; `high` for `tools/build.js`, `lib/calc.js`,
    `tools/check-data.js` or a refactor across several JS files; when two fit, the higher wins. Skip the review only
    when the diff changes nothing but Markdown outside `.claude/` (README, DESIGN.md, DATA.md: `checks` reads those).
@@ -26,10 +26,11 @@ large one is its own session.
    layout, behavior), a product truth or a fact, or a scope he named, or two reasonable fixes differ in cost.
 5. **The note**, then end the turn: what the branch changes (two lines); each finding in one line with what was done
    (fixed, rejected and why, or his call with a recommendation); "(none)" when there were none. No level or reasons.
-6. **On his yes** (it covers the PR and the merge; `gh pr merge` also has an `ask` rule):
+6. **On his yes**, which covers the PR and the merge:
    - `gh pr create --base main --title "<commit-style title>" --body-file <scratch file>`. The PR is squash-merged:
      its title and body become the one commit on `main` (GitHub appends the branch commits' co-authors).
-   - `gh pr checks <n> --watch`; fix and push until they pass. A `BLOCKED` PR whose newest `checks` run on the head
+   - `gh pr checks <n> --watch`; fix and push until they pass. A fix that changes a file (not the PR body) goes to
+     Alan in one line and waits for a new yes before the merge. A `BLOCKED` PR whose newest `checks` run on the head
      is `cancelled` (a push and a body edit raced) needs `gh run rerun <id>`, never `--admin`; a PR with no run at
      all, `gh pr close` and `reopen`.
    - `gh pr merge <n> --squash`. GitHub deletes the remote branch; then `git switch main && git pull --ff-only &&

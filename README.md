@@ -144,8 +144,8 @@ documents in full:
   [`deliver-change`](.claude/skills/deliver-change/SKILL.md) to review a finished change before its PR and merge it on
   my yes, [`close-session`](.claude/skills/close-session/SKILL.md) to record where things stand.
 - **Hooks and permissions:** [`settings.json`](.claude/settings.json) denies force pushes, skipped git hooks and
-  disk-wide searches, and asks before any merge; a session-start hook loads the state of the work, and another refuses
-  a code review that names no level.
+  a `find` over a whole disk, and asks before any merge; a session-start hook loads the state of the work, and another
+  refuses a code review the agent launches without a level.
 - **Design tooling:** the third-party [impeccable](https://github.com/pbakaus/impeccable) skill, not included here;
   [`skills-lock.json`](skills-lock.json) pins its version.
 - **Kept private:** the copy deck every text passes through, my notes and the session state live in a separate

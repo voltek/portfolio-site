@@ -5,8 +5,8 @@ process.stdin.on("end", () => {
   let input = {};
   try { input = JSON.parse(raw).tool_input || {}; } catch { process.exit(0); }
   if (!/(^|:)code-review$/.test(input.skill || "")) process.exit(0);
-  const first = String(input.args || "").trim().split(/\s+/)[0];
-  if (/^(low|medium|high|xhigh|max|ultra)$/.test(first)) process.exit(0);
-  process.stderr.write("Name the level first: /code-review <level> <target>. Pick it from the diff with deliver-change's table.\n");
+  const words = String(input.args || "").toLowerCase().split(/\s+/);
+  if (words.some((w) => /^(low|medium|high|xhigh|max|ultra)$/.test(w))) process.exit(0);
+  process.stderr.write("Name the level: /code-review <level> <target>. Pick it from the diff with deliver-change step 3.\n");
   process.exit(2);
 });

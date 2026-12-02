@@ -13,8 +13,9 @@ every commit message with the attribution lines from the system reminder.
 1. **Filter.** Keep only what the site, the CV or the way of working depends on. Side topics (personal tooling,
    security setup, accounts) were answered in chat and go nowhere. Anything reusable found this session (a shared
    piece, a tool workaround) goes to its home (`DESIGN.md`, `.claude/rules/`, a skill) if it is not there yet.
-2. **Public work left open** (skip if none): a branch not merged or an open PR. Tell Alan; on his yes, finish it
-   through `deliver-change` from its first step not done; otherwise the handoff records it.
+2. **Public work left open** (skip if none): uncommitted changes (`git status --short`), a branch not merged or an
+   open PR. Tell Alan; on his yes, finish it through `deliver-change` from its first step not done; otherwise the
+   handoff records it.
 3. **`_private/handoff/HANDOFF.md`**: rewrite it in English, **≤ 4 KB and ≤ 60 lines** (the hook alerts above that):
    date and session id; one line per phase; *Alan owes* (items marked "do not remind" stay but are not mentioned);
    *Next session*: the concrete block, numbered steps, a "Done when:" line and "Model: Opus | Sonnet" with one reason.
