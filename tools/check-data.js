@@ -38,6 +38,22 @@ const both = (o, where) => {
   for (const [k, v] of Object.entries(o)) both(v, where ? `${where}.${k}` : k);
 };
 both(data, "");
+// The Spanish ratchet: a plain string of 4+ words in data/ is English with no Spanish yet. Their count may only fall: a
+// new text brings its Spanish, { en, es } ({ en: x, es: x } when it is the same in both). cv.terms is itself the
+// Spanish. When the count falls, lower SPANISH_DEBT to it. --english lists them.
+const SPANISH_DEBT = 114;
+const english = [];
+const plain = (o, where) => {
+  if (typeof o === "string") { if (o.trim().split(/\s+/).length >= 4) english.push(`${where}: ${o}`); return; }
+  if (!o || typeof o !== "object" || "es" in o) return;
+  for (const [k, v] of Object.entries(o)) if (where !== "cv" || k !== "terms") plain(v, where ? `${where}.${k}` : k);
+};
+plain(data, "");
+for (const f of fs.readdirSync(path.join(root, "data", "cases")).filter(f => f.endsWith(".js")))
+  plain(require(path.join(root, "data", "cases", f)), `cases/${f}`);
+if (english.length > SPANISH_DEBT) err(`${english.length} English-only texts in data/, more than the ${SPANISH_DEBT} allowed: give the new ones their Spanish (--english lists them)`);
+else if (english.length < SPANISH_DEBT) warn(`${english.length} English-only texts left: lower SPANISH_DEBT in tools/check-data.js to ${english.length}`);
+if (process.argv.includes("--english")) english.forEach(t => console.log(`en    ${t}`));
 const TOKEN = /\{(careerYears|lapse|pinDate|updated)\}/g;
 // {lapse} is filled only in an employer's note (the entry that holds it); anywhere else it would crash the build
 const tokens = (t, where, lapse = false) => {

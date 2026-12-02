@@ -30,6 +30,9 @@ if [ ! -d "$priv" ]; then
   alerts+=("\`_private/\` is missing: clone voltek/portfolio-notes into it (see README of that repo).")
 else
   [ -f "$handoff" ] || alerts+=("$handoff is missing.")
+  # the backlog numbers its items 1, 2, 3: a "3a" means an item was squeezed in without renumbering
+  lettered=$(grep -oE '^[0-9]+[A-Za-z]+\.' "$priv/phases/backlog.md" 2>/dev/null | tr -d '.' | tr '\n' ' ')
+  [ -n "$lettered" ] && alerts+=("backlog.md numbers items with a letter (${lettered% }): renumber them, plain numbers only.")
   for f in "$priv"/handoff/*.md "$priv"/phases/*.md; do  # sources/ grows with the content: not flagged
     [ -f "$f" ] && [ "$(size "$f")" -gt 30720 ] && alerts+=("$f is $(( $(size "$f") / 1024 )) KB (> 30 KB): prune or split it.")
   done

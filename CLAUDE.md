@@ -12,6 +12,7 @@ Portfolio of Alan Hernández (Senior Android Developer) for technical recruiters
 
 ```sh
 node tools/build.js        # runs tools/check-data.js first, then src/ + data → _site/
+node --test "tests/*.test.js"   # after the build: lib/calc.js at a fixed day, every built page
 node tools/serve.js        # http://localhost:8080/  (--port=N)
 ```
 
