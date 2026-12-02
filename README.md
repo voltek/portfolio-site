@@ -108,7 +108,7 @@ flowchart LR
 
 | Check | Where | When | What it catches |
 |---|---|---|---|
-| **Data** | [`check-data.js`](tools/check-data.js) | Before every build, and in CI | Broken ids, invalid dates, a text without its Spanish, a rise in English-only texts, a pin without a date, a screen that does not exist |
+| **Data** | [`check-data.js`](tools/check-data.js) | Before every build, and in CI | Broken ids, invalid dates, a text without its Spanish, a change in the count of English-only texts, a pin without a date, a screen that does not exist |
 | **Build** | [`build.js`](tools/build.js) | Locally, and in CI | Any local link or image that does not exist in the built site |
 | **Tests** | [`tests/`](tests) (`node --test`) | Locally, and in CI | A wrong length, year, range or episode from `lib/calc.js` at a fixed day; a built page without its language, title, description, favicon or share image, or showing `NaN`, `undefined` or `{{` |
 | **Repo rules** | [`check-repo.js`](tools/check-repo.js) | In CI | A private or generated path tracked; a pull request's title, body or branch out of format |
