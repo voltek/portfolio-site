@@ -123,7 +123,7 @@ flowchart LR
 
 | Decision | Why | Cost, accepted |
 |---|---|---|
-| No framework, no npm dependencies | A static portfolio needs neither, and there is nothing to update or audit | The templates, the renderers and the build are written by hand |
+| No framework, no npm dependencies | A static portfolio needs neither, and there is nothing to update or audit | The templates, the renderers and the build are our own code, kept in this repo |
 | One data file for every page and the CV | Quick, Cartoon and the CV can never disagree | A new kind of section means a renderer change, not just data |
 | Dates computed, never typed | The site never goes stale between deploys | The same file must run in Node and in the browser |
 | One landing in two versions, Quick as the main door | Recruiters decide in seconds; Cartoon is for getting to know me | Every visual change touches both |
@@ -134,10 +134,11 @@ flowchart LR
 
 Built with [Claude Code](https://claude.com/claude-code) under my full supervision. I set the direction, made every
 product and design decision, approved every text before it reached the site, and reviewed every change; the agent
-wrote most of the code.
+wrote all of the code.
 
-The agent works inside a light harness, a smaller version of the one [GameStack](https://github.com/voltek/GameStack)
-documents in full:
+The agent works inside a light harness of my design, a smaller version of the one
+[GameStack](https://github.com/voltek/GameStack) documents in full. I refined it as the work went, proposing changes
+and choosing among the agent's; the agent wrote them:
 
 - **Rules:** [`CLAUDE.md`](CLAUDE.md) binds every turn; [`.claude/rules/`](.claude/rules/) load by path (content,
   design, harness).

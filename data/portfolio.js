@@ -78,7 +78,7 @@
   // type: "job" (client work, Season 1) · "project" (own build, Season 2; status "in-progress" | "completed").
   // highlights: three per card, always (a fourth dilutes the scan; what does not fit goes to the CV).
   // note: what a place under an employer is, under its name (Quick) or beside it (CV); Cartoon says studio instead.
-  // cv: what only the CV adds: more (bullets after the highlights).
+  // cv: what only the CV adds: more (bullets after the highlights). A highlight with cv: false stays off the CV.
   // cartoon: the Cartoon episode's title card and its prop (an unknown prop falls back to the generic one).
   work: [
     {
@@ -88,7 +88,7 @@
       role: { en: "Android Developer", es: "Desarrollador Android" },
       what: { en: "My first Android role: apps for a consultancy's clients.", es: "Mi primer puesto como desarrollador Android: apps para los clientes de una consultora." },
       highlights: [
-        { en: "Usually the only Android developer on each project", es: "Normalmente era el único desarrollador Android de cada proyecto" },
+        { en: "Usually the only Android developer on each project", es: "Normalmente era el único desarrollador Android de cada proyecto", cv: false }, // off the CV: its Spanish holds two pages (Alan)
         { en: "Started an offline ticketing pilot from scratch: SQLite catalogs and Bluetooth printing (Zebra SDK)", es: "Inicié desde cero un piloto de boletas sin conexión: catálogos en SQLite e impresión por Bluetooth (SDK de Zebra)" },
         { en: "Worked on a board game app's redesign: refactors, new animations and AdMob ads", es: "Trabajé en el rediseño de una app de juego de mesa: refactors, animaciones nuevas y anuncios de AdMob" }
       ],
@@ -143,7 +143,7 @@
       start: "2020-08", end: "2026-02",
       studio: { en: "Globant, for Santander's digital bank (Spain)", es: "Globant, para el banco digital de Santander (España)" },
       note: { en: "Santander Group's digital bank · Spain", es: "Banco digital del Grupo Santander · España" },
-      what: { en: "The bank's Android app, mostly with the deposits team: a Java codebase from 2018, where new code went into Kotlin.", es: "App Android del banco, sobre todo con el equipo de depósitos: una base de código en Java de 2018, donde el código nuevo se escribía en Kotlin." },
+      what: { en: "The bank's Android app, mostly with the deposits team: a Java codebase from 2018, where new code went into Kotlin.", es: "App Android del banco, sobre todo con el equipo de depósitos: una base de código en Java de 2018; el código nuevo, en Kotlin." },
       highlights: [
         { en: "Built the full deposit reinvestment flow", es: "Construí el flujo completo de reinversión de depósitos" },
         { en: "Implemented the deposits redesign from its user stories: rates from the API instead of fixed, a wizard cut from 5 steps to 4, preferential renewal rates", es: "Implementé el rediseño de depósitos a partir de sus historias de usuario: tasas desde la API en lugar de fijas, un asistente reducido de 5 pasos a 4 y tasas preferenciales de renovación" },
@@ -153,7 +153,7 @@
       cv: {
         more: [
           { en: "Worked across most of the app (cards, accounts, keys and contracts) and unified its PDF contract viewer", es: "Trabajé en la mayor parte de la app (tarjetas, cuentas, claves y contratos) y unifiqué su visor de contratos en PDF" },
-          { en: "Built custom views, such as the renewal detail on each deposit in the list, which changed color depending on the deposit", es: "Construí custom views, como el detalle de renovación de cada depósito en la lista, que cambiaba de color según el depósito" },
+          { en: "Built custom views, such as the renewal detail on each deposit in the list, which changed color depending on the deposit", es: "Construí custom views, como el detalle de renovación de cada depósito, que cambiaba de color según el depósito" },
           { en: "Replaced legacy AsyncTask code with coroutines in the sections I worked on", es: "Reemplacé código legacy con AsyncTask por coroutines en las secciones en las que trabajé" }
         ]
       },
@@ -338,6 +338,14 @@
       ai: { en: "AI-assisted development", es: "Desarrollo asistido por IA" }, familiar: { en: "Familiar", es: "Familiares" },
       legacy: { en: "Apps with XML Views", es: "Apps con vistas XML" }
     },
+    // the third Own projects entry, after the builds: this site, as proof of the method (DECISIONS.md → This portfolio as
+    // proof); no highlights or stack line, which would read as web skill
+    thisSite: {
+      name: { en: "This portfolio", es: "Este portafolio" },
+      tag: { en: "Built with AI agents · Web", es: "Hecho con agentes de IA · Web" },
+      repo: "https://github.com/voltek/portfolio-site",
+      what: { en: "The site and the pipeline that prints this CV, all code written by AI agents inside a harness I designed and kept refining. I directed the work, proposing changes and choosing among theirs, and approved every text and merge; nothing merges without its CI checks.", es: "El sitio y el pipeline que imprime este CV, con todo el código escrito por agentes de IA dentro de un harness que yo diseñé y fui afinando. Yo dirigí el trabajo, propuse cambios, elegí entre los suyos y aprobé cada texto y cada merge; nada entra sin pasar sus checks de CI." }
+    },
     kind: { project: { en: "Own build", es: "Proyecto propio" }, "in-progress": { en: "In progress", es: "En curso" }, completed: { en: "Completed", es: "Completado" } },
     // skill, stack and place names that change in Spanish; every other one is written alike (technical terms stay in English, Alan)
     terms: {
@@ -351,7 +359,7 @@
     how: [
       { en: "In Globant's evaluations, the client valued features delivered with few bugs, because I covered the scenarios before handing them over, and clear communication with the team and with them.", es: "En las evaluaciones de Globant, el cliente valoró que entregara funciones con pocos bugs, porque cubría los escenarios antes de entregarlas, y la comunicación clara con el equipo y con ellos." },
       { en: "Remote work across countries at Openbank: teams spread between Spain and Latin America, and in the last one I was the only member outside Spain. Close work with the product owner and analysts, adapting to last-minute changes.", es: "Trabajo remoto entre países en Openbank: equipos repartidos entre España y Latinoamérica, y en el último yo era el único fuera de España. Trabajo cercano con el product owner y los analistas, adaptándome a cambios de último minuto." },
-      { en: "I review my own process and fix it before adding features: in GameStack I paused product work for a cycle that rewrote the product requirements, set up Spec-Driven Development with OpenSpec and tightened the harness, applying my self-directed AI learning path.", es: "Reviso mi propio proceso y lo corrijo antes de sumar funciones: en GameStack pausé el producto durante un ciclo que reescribió los requisitos del producto, dejó listo el Spec-Driven Development con OpenSpec y ajustó el harness, aplicando mi ruta de aprendizaje de IA autodirigida." }
+      { en: "I review my own process and fix it before adding features: in GameStack I paused product work for a cycle to rewrite the product requirements, set up Spec-Driven Development and tighten the harness, applying my AI learning path.", es: "Reviso mi propio proceso y lo corrijo antes de sumar funciones: en GameStack pausé el producto un ciclo para reescribir los requisitos, dejar listo el Spec-Driven Development y ajustar el harness, aplicando mi ruta de aprendizaje de IA." },
     ]
   },
 
@@ -375,8 +383,23 @@
     },
     cta: { contact: "Get in touch", cv: "Download CV", cvIn: { en: "English", es: "Español" }, cvKind: "PDF", copied: "Copied" },
     footer: {
-      // CC BY 3.0 requires this credit wherever the Android robot appears
-      cartoonCredit: "The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License."
+      // CC BY 3.0 requires this credit wherever the Android robot appears, with the license's address (its §4a): the
+      // license's name is the link, between the two texts
+      cartoonCredit: {
+        text: { en: "The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the", es: "El robot de Android se reproduce o modifica a partir de una obra creada y compartida por Google, y se usa según los términos de la" },
+        license: { en: "Creative Commons 3.0 Attribution License", es: "licencia Creative Commons Atribución 3.0" },
+        url: "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    // This portfolio as proof (DECISIONS.md): who wrote it and who directed it, linked to the README that shows how.
+    // One line on both landings (Alan): Quick, under Contact; Cartoon, its own card under the finale's end credits.
+    // Never worded as web skill.
+    proof: {
+      url: "https://github.com/voltek/portfolio-site#-how-ai-was-used", // the README section that backs the line
+      line: { en: "AI agents built this site and its CV inside a harness I designed, under my direction.", es: "Agentes de IA construyeron este sitio y su CV dentro de un harness que yo diseñé, bajo mi dirección." },
+      quickLink: { en: "How it's built", es: "Cómo está hecho" },
+      cartoonLabel: { en: "Behind the scenes", es: "Detrás de cámaras" },
+      cartoonLink: { en: "How it was made", es: "Cómo se hizo" }
     },
     // home: Cartoon's name link reads "Alan Hernández, back to top", the visible name and then this
     aria: {

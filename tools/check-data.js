@@ -42,7 +42,7 @@ both(data, "");
 // new text brings its Spanish, { en, es } ({ en: x, es: x } when it is the same in both). cv.terms is itself the
 // Spanish. The count must equal SPANISH_DEBT: a translated text lowers it in the same change, so a new English one
 // can never take its place. --english lists them.
-const SPANISH_DEBT = 114;
+const SPANISH_DEBT = 113;
 const english = [];
 const plain = (o, where) => {
   if (typeof o === "string") { if (o.trim().split(/\s+/).length >= 4) english.push(`${where}: ${o}`); return; }
