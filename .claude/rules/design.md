@@ -20,7 +20,7 @@ paths:
 - **The finish, in this order**, for a new page or a redesigned section: build it and check it in `screenshots`
   quick mode; Alan looks at it and asks for changes until he has none; only then `polish` (if needed), impeccable `audit`
   with the detector, the `impeccable-finish-reviewer` agent and Lighthouse mobile and desktop (skill `screenshots`),
-  showing him again any fix that changes what he saw; then `close-session`'s `/code-review`. Report scores and findings,
+  showing him again any fix that changes what he saw; then `deliver-change`. Report scores and findings,
   also what was not fixed.
 
 ## Deciding visual options with Alan

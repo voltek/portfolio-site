@@ -56,16 +56,17 @@ alternative before building it.
 - After a second failed fix on the same piece, stop: write what was tried and the root cause, then propose options.
 - He is an Android developer, not a web one: explain web/SEO terms in one plain line with how much they matter; when he
   asks for a concept, give the complete explanation in the final reply.
-- The goal is a site that looks good and ships soon, without convention ceremony. Small single-block sessions; when
-  one runs long, settle and record the open decisions and close before building.
+- The goal is a site that looks good and ships soon, without convention ceremony. Small sessions: several small blocks
+  may share one, each delivered on its own; a large block is its own session. When one runs long, settle and record
+  the open decisions and close before building.
 
 ## Conventions
 
 - Commit and PR title: `type(scope): Imperative summary`, ≤ 72 chars. Types: `feat fix refactor docs chore perf ci`.
   Scopes: `quick cartoon case cv data build tokens assets harness repo deploy readme`. Commit body ≤ 6 lines, only the
   why. PR body: `## What changed`, `## Why`, `## Verification`, ≤ 6 lines of text under them (`checks` enforces it).
-- Public repo: branches `{type}/{kebab-name}` (GitHub only lets PRs into `main`). Claude commits, pushes its branch and
-  opens the PR without asking; **merging needs a `/code-review` and Alan's explicit yes** (`close-session`; only a PR
-  that changes nothing but Markdown outside `.claude/` skips the review).
+- Public repo: branches `{type}/{kebab-name}` (GitHub only lets PRs into `main`). Claude commits and pushes its branch
+  without asking; a finished block ships through `deliver-change`: `/code-review` before the PR, then **Alan's
+  explicit yes** opens the PR and merges it.
 - Private repo: one commit per session on `main`, `Session <id>: <summary>`; that is the log.
 - Retired files are deleted (`git rm`), not archived; the commit names the hash to recover them from.

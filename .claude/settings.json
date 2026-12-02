@@ -19,7 +19,9 @@
       "Bash(git -C * push * -f)",
       "Bash(git -C * push * -f *)",
       "Bash(git -C * push *+*)",
-      "Bash(git -C * commit *--no-verify*)"
+      "Bash(git -C * commit *--no-verify*)",
+      "Bash(find / *)",
+      "Bash(find /c *)"
     ],
     "ask": [
       "Bash(gh pr merge *)"
@@ -35,6 +37,18 @@
             "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.sh\"",
             "timeout": 10,
             "statusMessage": "Loading the handoff"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/review-level.js\"",
+            "timeout": 10
           }
         ]
       }
