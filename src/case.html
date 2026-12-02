@@ -5,32 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{@head}}
 <script>
-  // theme before first paint, as in Quick: the visitor's saved choice, else the system setting (?theme= forces one, for previews)
-  document.documentElement.classList.add("js");
-  (() => { let t = null; try { t = localStorage.getItem("ah-theme"); if (t !== "dark" && t !== "light") t = null; } catch (e) {}
-    const q = new URLSearchParams(location.search).get("theme");
-    document.documentElement.dataset.theme = q === "dark" || q === "light" ? q : t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); })();
-</script>
-<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css">
+{{>theme-first.js}}</script>
+{{>head-read.html}}
 <style>
   /* a case study, the Ficha (approved 10-27): Quick's world (tokens.css, world "read"); the cobalt field opens the
      page, paper is where reading happens, --go is the one clickable color. Layout by the data: tools/pages/case.js */
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{background:var(--paper);color:var(--paper-ink);scrollbar-color:var(--field) var(--paper);scroll-behavior:smooth}
-  body{font-family:var(--text);font-size:17px;line-height:1.55;min-height:100vh;caret-color:var(--go);background:var(--paper);color:var(--paper-ink)}
-  ::selection{background:var(--select);color:var(--select-ink)}
-  /* the ring takes --focus from the surface under it: dark ink on paper, cream on the cobalt field */
-  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
-  .topbar,.field,.contact{--focus:var(--on-field)}
-  a{color:inherit}
-  svg{display:block}
-  .wrap{width:min(1240px,100% - 32px);margin:0 auto}
-  .num{font-variant-numeric:tabular-nums}
+{{>base-read.css}}
   code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em;background:var(--cell);padding:.08em .35em;border-radius:3px}
-  .skip{position:absolute;left:16px;top:-60px;z-index:30;padding:10px 16px;border-radius:6px;background:var(--sheet);color:var(--paper-ink);font-weight:700;text-decoration:none}
-  .skip:focus{top:12px}
 
 {{>bar-read.css}}
   /* ---------- opening: the facts on the left, "At a glance" on a raised sheet ---------- */
@@ -230,7 +211,6 @@
   .pc .fl{font-size:13px;color:inherit;text-decoration-color:currentColor;text-decoration-thickness:1px}
   .pc .fl svg{color:inherit;opacity:.75}
   .pc .files{display:flex;flex-direction:column;gap:6px;margin-top:2px;overflow-wrap:anywhere}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
   /* ---------- the learning path: a strip of every block, then each block with its steps and their proof ---------- */
   .pw{max-width:980px}
@@ -409,11 +389,7 @@
       <div class="right">
         <nav aria-label="{{copy.aria.primary}}" id="nav">{{@nav}}</nav>
         <a class="full" href="#contact">{{copy.nav.quick.3}}</a>
-        <button class="theme" id="theme" type="button" aria-label="{{copy.aria.toDark}}" data-to-dark="{{copy.aria.toDark}}" data-to-light="{{copy.aria.toLight}}">
-          <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><path d="M10 1.5v2.4M10 16.1v2.4M1.5 10h2.4M16.1 10h2.4M4 4l1.7 1.7M14.3 14.3L16 16M4 16l1.7-1.7M14.3 5.7L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 017.4 4.5a6.5 6.5 0 108.1 8.1z" fill="currentColor"/></svg>
-        </button>
-        <button class="theme menu" id="menu" type="button" aria-label="{{copy.aria.menu}}" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+{{>bar-buttons-read.html}}
       </div>
     </div>
   </div>

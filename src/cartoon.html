@@ -5,12 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{@head}}
 <script>
-  document.documentElement.classList.add("js"); // the parts that need JS show only with it
+{{>theme-first.js}}
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("boot");
-  // theme before first paint: the visitor's saved choice (shared with Quick), else the system setting (?theme= forces one, for previews)
-  (() => { let t = null; try { t = localStorage.getItem("ah-theme"); if (t !== "dark" && t !== "light") t = null; } catch (e) {}
-    const q = new URLSearchParams(location.search).get("theme");
-    document.documentElement.dataset.theme = q === "dark" || q === "light" ? q : t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); })();
 </script>
 <link rel="preload" href="assets/fonts/titan-one-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bangers-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -819,14 +815,7 @@
   const $ = id => document.getElementById(id), root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // arriving from the other version starts at the top, even if the viewer kept the scroll of the page it replaced
-  // (the browser's Back button and a #link still restore their own position)
-  (() => {
-    const nav = performance.getEntriesByType("navigation")[0];
-    if (location.hash || (nav && nav.type === "back_forward")) return;
-    const toTop = () => { scrollTo({ top:0, behavior:"instant" }); root.scrollIntoView({ block:"start", behavior:"instant" }); };
-    toTop(); addEventListener("load", toTop);
-  })();
+{{>top-on-arrival.js}}
 
   /* ---------- skills detail: hidden until asked for (without JS it stays open, see .js in the CSS) ---------- */
   const more = $("more"), tl = $("tl"), sk = $("sk"), head = $("dhead");

@@ -5,32 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{@head}}
 <script>
-  // theme before first paint: the visitor's saved choice, else the system setting (?theme= forces one, for previews)
-  document.documentElement.classList.add("js"); // the parts that need JS show only with it
-  (() => { let t = null; try { t = localStorage.getItem("ah-theme"); if (t !== "dark" && t !== "light") t = null; } catch (e) {}
-    const q = new URLSearchParams(location.search).get("theme");
-    document.documentElement.dataset.theme = q === "dark" || q === "light" ? q : t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); })();
-</script>
-<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css">
+{{>theme-first.js}}</script>
+{{>head-read.html}}
 <style>
   /* every color, font and timing comes from tokens.css (world "read"): the field is the brand surface, paper is where
      reading happens, --go is the one clickable color */
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{background:var(--paper);color:var(--paper-ink);scrollbar-color:var(--field) var(--paper);scroll-behavior:smooth}
-  body{font-family:var(--text);font-size:17px;line-height:1.55;min-height:100vh;caret-color:var(--go);background:var(--paper);color:var(--paper-ink)}
-  ::selection{background:var(--select);color:var(--select-ink)}
-  /* the ring takes --focus from the surface under it: dark ink on paper, cream on the cobalt field (the coral --go is only 2.5:1 on paper) */
-  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
-  .topbar,.field,.contact{--focus:var(--on-field)}
+{{>base-read.css}}
   .now{--focus:var(--paper-ink)}
-  a{color:inherit}
-  .wrap{width:min(1240px,100% - 32px);margin:0 auto}
   .nb{white-space:nowrap}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .num{font-variant-numeric:tabular-nums}
-  svg{display:block}
 
   /* ---------- field: masthead, name, now building ---------- */
 {{>bar-read.css}}
@@ -323,8 +305,6 @@
   .chips .lv-familiar{background:var(--lv3);border:1.5px solid var(--lv3-line);color:var(--lv3-ink);font-weight:600;font-size:14.5px}
   .chips .lv-era{min-height:32px;padding:4px 12px;color:var(--paper-muted);border:1.5px solid color-mix(in srgb,var(--paper-muted) 45%,var(--paper));font-size:14.5px}
   /* ---------- build (phase 4) ---------- */
-  .skip{position:absolute;left:16px;top:-60px;z-index:30;padding:10px 16px;border-radius:6px;background:var(--sheet);color:var(--paper-ink);font-weight:700;text-decoration:none}
-  .skip:focus{top:12px}
   .now .top.solo{grid-template-columns:minmax(0,1fr)}
   html:not(.js) .more{display:none}
   .js .sk:not(.shown) .dkey,.js .sk:not(.shown) #skill-detail{display:none}
@@ -339,11 +319,7 @@
       <div class="right">
         <nav aria-label="{{copy.aria.primary}}" id="nav">{{@nav}}</nav>
         <a class="full" href="cartoon.html"><span class="long">{{copy.links.toCartoon.long}}</span><span class="short">{{copy.links.toCartoon.short}}</span></a>
-        <button class="theme" id="theme" type="button" aria-label="{{copy.aria.toDark}}" data-to-dark="{{copy.aria.toDark}}" data-to-light="{{copy.aria.toLight}}">
-          <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><path d="M10 1.5v2.4M10 16.1v2.4M1.5 10h2.4M16.1 10h2.4M4 4l1.7 1.7M14.3 14.3L16 16M4 16l1.7-1.7M14.3 5.7L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 017.4 4.5a6.5 6.5 0 108.1 8.1z" fill="currentColor"/></svg>
-        </button>
-        <button class="theme menu" id="menu" type="button" aria-label="{{copy.aria.menu}}" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+{{>bar-buttons-read.html}}
       </div>
     </div>
   </div>
@@ -399,14 +375,7 @@
 <script src="live.js"></script>
 <script>
   const root = document.documentElement, $ = id => document.getElementById(id);
-  // arriving from the other version starts at the top, even if the viewer kept the scroll of the page it replaced
-  // (the browser's Back button and a #link still restore their own position)
-  (() => {
-    const nav = performance.getEntriesByType("navigation")[0];
-    if (location.hash || (nav && nav.type === "back_forward")) return;
-    const toTop = () => { scrollTo({ top:0, behavior:"instant" }); root.scrollIntoView({ block:"start", behavior:"instant" }); };
-    toTop(); addEventListener("load", toTop);
-  })();
+{{>top-on-arrival.js}}
 {{>current-section.js}}
 {{>bar-read.js}}
 

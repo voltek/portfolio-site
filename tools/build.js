@@ -12,10 +12,17 @@ const { printCv } = require("./cv.js");
 const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || "").split("=")[1];
 const now = arg("today") ? C.parse(arg("today")) : new Date();
 
-// 1) the data check: errors stop the build, warnings are only counted here (node tools/check-data.js lists them)
-const check = spawnSync(process.execPath, [path.join(__dirname, "check-data.js")], { encoding: "utf8" });
-if (check.status !== 0) { process.stdout.write(check.stdout); console.log("build stopped: fix the data errors above"); process.exit(1); }
-const summary = check.stdout.trim().split("\n").pop();
+// 1) the checks before the build, each in its own process: a failure, or a check that could not run, stops the build
+const run = (file, stop) => {
+  const r = spawnSync(process.execPath, [path.join(__dirname, file)], { encoding: "utf8" });
+  if (r.status === 0) return r.stdout;
+  process.stdout.write(r.stdout || r.stderr || (r.error ? `${file} could not run: ${r.error.message}\n` : ""));
+  console.log(`build stopped: ${stop}`); process.exit(1);
+};
+// the data check: errors stop the build, warnings are only counted here (node tools/check-data.js lists them)
+const summary = run("check-data.js", "fix the data errors above").trim().split("\n").pop();
+// the copy detector: a piece two pages have lives once in src/partials/
+run("check-copies.js", "share the copies above");
 
 // 2) the pages: template + renderer. The CV is not a page: step 4b prints it. A case study joins by itself: a project
 // whose links.caseStudy is "x.html" and that has data/cases/x.js (until then its links fail the build unless the page is in PENDING, step 5).
