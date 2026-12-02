@@ -24,8 +24,11 @@ large one is its own session.
 4. **Fix without asking.** Fix every confirmed finding, then commit and push. A finding that turns out wrong is not
    fixed and gets one line why. Only a fix that needs Alan's call waits for him: it changes what he approved (copy,
    layout, behavior), a product truth or a fact, or a scope he named, or two reasonable fixes differ in cost.
-5. **The note**, then end the turn: what the branch changes (two lines); each finding in one line with what was done
-   (fixed, rejected and why, or his call with a recommendation); "(none)" when there were none. No level or reasons.
+5. **The note**, then end the turn. No level or reasons for it.
+   - What the branch changes, two lines.
+   - One count line: "N findings, all fixed", or "N findings: X fixed, Y need your call"; "No findings" when none.
+   - A `| Problem | Fix |` table, a few words per cell; a rejected finding's fix reads "Not fixed: <why>".
+   - Under it, only each finding that needs his call: the problem, the options and a recommendation.
 6. **On his yes**, which covers the PR and the merge:
    - `gh pr create --base main --title "<commit-style title>" --body-file <scratch file>`. The PR is squash-merged:
      its title and body become the one commit on `main` (GitHub appends the branch commits' co-authors).
