@@ -1,4 +1,4 @@
-# The required check on every pull request into main: data, build, nothing private, title/body/branch format.
+# The required check on every pull request into main: data, build, tests, nothing private, title/body/branch format.
 # Free: a public repo's Actions minutes cost nothing.
 name: checks
 
@@ -33,3 +33,5 @@ jobs:
         run: node tools/check-data.js
       - name: Build
         run: node tools/build.js
+      - name: Tests (lib/calc.js at a fixed day, every built page)
+        run: node --test "tests/*.test.js"
