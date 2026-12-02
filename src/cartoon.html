@@ -875,22 +875,16 @@
   frames.forEach(f => f.addEventListener("click", () => { pause(false); go(+f.dataset.k); }));
 
 {{>current-section.js}}
-  /* ---------- top bar: solid once you leave the title card, menu on phones, current section ---------- */
+{{>theme-toggle.js}}
+{{>bar-menu.js}}
+  /* ---------- top bar: solid once you leave the title card, theme, menu on phones, current section ---------- */
   const bar = $("top"), links = $("links"), menu = $("menu");
   const solid = () => bar.classList.toggle("solid", scrollY > 40);
   addEventListener("scroll", solid, { passive:true }); solid();
-  // opening the menu moves the focus to its first link; like Quick's, it closes with a link, Esc, a tap outside the bar,
-  // focus leaving the bar, or the page scrolling on
-  let openedAt = 0;
-  const isOpen = () => links.classList.contains("open");
-  const shut = back => { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); if (back) menu.focus({ preventScroll:true }); };
-  menu.addEventListener("click", () => { if (isOpen()) return shut(false);
-    links.classList.add("open"); menu.setAttribute("aria-expanded", "true"); openedAt = scrollY; links.querySelector("a").focus({ preventScroll:true }); });
-  bar.addEventListener("focusout", e => { if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) shut(false); });
+  themeToggle($("theme"));
+  // the menu also closes with one of its links
+  const { shut } = barMenu(bar, links, menu);
   links.addEventListener("click", e => { if (e.target.closest("a")) shut(false); });
-  addEventListener("keydown", e => { if (e.key === "Escape" && isOpen()) shut(true); });
-  addEventListener("pointerdown", e => { if (isOpen() && !bar.contains(e.target)) shut(false); });
-  addEventListener("scroll", () => { if (isOpen() && Math.abs(scrollY - openedAt) > 24) shut(false); }, { passive:true });
   currentSection(links);
   // the bar's photo shows once the name and the host under it have scrolled away. It watches the lockup, not the host:
   // a host that fails to load leaves the page, and a watched element that leaves reads as scrolled away
@@ -910,20 +904,6 @@
   });
   $("lb-close").addEventListener("click", () => lb.close());
   lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
-
-  // theme switch: a click is remembered (and shared with Quick); until then the page follows the system setting, live
-  (() => {
-    const btn = $("theme"), sys = matchMedia("(prefers-color-scheme: dark)"), forced = new URLSearchParams(location.search).has("theme");
-    let chosen = false; try { chosen = !!localStorage.getItem("ah-theme"); } catch (e) {}
-    const set = (v, save) => { root.dataset.theme = v; btn.setAttribute("aria-label", v === "dark" ? btn.dataset.toLight : btn.dataset.toDark);
-      if (save){ chosen = true; try { localStorage.setItem("ah-theme", v); } catch (e) {} } };
-    set(root.dataset.theme, false);
-    btn.addEventListener("click", () => set(root.dataset.theme === "dark" ? "light" : "dark", true));
-    sys.addEventListener("change", ev => { if (!chosen && !forced) set(ev.matches ? "dark" : "light", false); });
-    // coming back with Back (the page is restored from memory) or changing the theme in another tab: follow the saved choice
-    const follow = () => { if (forced) return; try { const t = localStorage.getItem("ah-theme"); if (t === "dark" || t === "light") set(t, false); } catch (e) {} };
-    addEventListener("pageshow", e => { if (e.persisted) follow(); }); addEventListener("storage", e => { if (e.key === "ah-theme") follow(); });
-  })();
 
   /* ---------- stars in free sky: each one drawn whole where no text is, at every width ---------- */
   // The hero's stars are placed, not tiled: a seeded scatter keeps the ones clear of every block of text (with room

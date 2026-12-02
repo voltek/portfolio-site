@@ -1,6 +1,6 @@
 // The copy detector: a piece two pages have lives once in src/partials/ (DESIGN.md, .claude/rules/design.md). It fails
-// when a non-trivial line (40+ characters, whitespace aside) appears in two page templates in src/, outside
-// src/partials/. A copy kept on purpose goes in DELIBERATE with its line as is; an entry that no longer repeats fails too,
+// when a non-trivial line (40+ characters, whitespace aside) appears in two files of the page templates in src/ and the
+// partials in src/partials/: a page that rewrites a partial's line instead of including it fails too. A copy kept on purpose goes in DELIBERATE with its line as is; an entry that no longer repeats fails too,
 // so the list only holds what is still true. Runs first thing in tools/build.js (and so in checks).
 // Usage: node tools/check-copies.js
 const fs = require("fs"), path = require("path");
@@ -28,11 +28,26 @@ const DELIBERATE = [
   ".tlink:hover{text-decoration-thickness:3px}",
   ".head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:end;padding-bottom:20px;border-bottom:2px solid var(--head-rule)}",
   '<nav aria-label="{{copy.aria.primary}}" id="nav">{{@nav}}</nav>',
+  // Cartoon and Quick's world partials: Cartoon draws its bar, theme button and contact in its own world (other sizes,
+  // strokes and surfaces); only these lines of each version match. Its theme and menu logic are the shared partials
+  ".wrap{width:min(1240px,100% - 32px);margin:0 auto}",
+  ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}",
+  '.theme .sun,:root[data-theme="dark"] .theme .moon{display:none}',
+  ':root[data-theme="dark"] .theme .sun{display:block}',
+  '<button class="theme" id="theme" type="button" aria-label="{{copy.aria.toDark}}" data-to-dark="{{copy.aria.toDark}}" data-to-light="{{copy.aria.toLight}}">',
+  '<svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 017.4 4.5a6.5 6.5 0 108.1 8.1z" fill="currentColor"/></svg>',
+  ".cv{position:relative;display:inline-block}",
+  ".cv summary{list-style:none;cursor:pointer}",
+  ".cv summary::-webkit-details-marker{display:none}",
+  ".cv[open] .caret{transform:rotate(180deg)}",
+  ".btn.copy .ok,.btn.copy.done .cp{display:none}",
 ];
 
 const norm = l => l.trim().replace(/\s+/g, " ");
-const seen = new Map();   // line → ["quick.html:12", ...]
-for (const f of fs.readdirSync(src).filter(f => f.endsWith(".html")).sort())
+const seen = new Map();   // line → ["quick.html:12", "partials/bar-read.css:3", ...]
+const files = [...fs.readdirSync(src).filter(f => f.endsWith(".html")).sort(),
+  ...fs.readdirSync(path.join(src, "partials")).sort().map(f => `partials/${f}`)];
+for (const f of files)
   fs.readFileSync(path.join(src, f), "utf8").split(/\r?\n/).forEach((raw, i) => {
     const l = norm(raw);
     if (l.length < 40) return;
@@ -44,9 +59,9 @@ const kept = new Set(DELIBERATE.map(norm));
 
 const errors = [];
 for (const [l, at] of seen) if (pages(at) > 1 && !kept.has(l))
-  errors.push(`${at.join(" ")}: the same line in two pages; share it from src/partials/ (or list it in DELIBERATE)\n    ${l.slice(0, 140)}`);
+  errors.push(`${at.join(" ")}: the same line in two files; share it from src/partials/ (or list it in DELIBERATE)\n    ${l.slice(0, 140)}`);
 for (const l of kept) if (!seen.has(l) || pages(seen.get(l)) < 2)
-  errors.push(`DELIBERATE lists a line no longer in two pages: remove it\n    ${l.slice(0, 140)}`);
+  errors.push(`DELIBERATE lists a line no longer in two files: remove it\n    ${l.slice(0, 140)}`);
 
 if (errors.length) { console.log(errors.join("\n")); console.log(`copies: ${errors.length} errors`); process.exit(1); }
 console.log(`copies: 0 errors · ${kept.size} deliberate`);
