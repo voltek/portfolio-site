@@ -25,6 +25,7 @@ node .claude/skills/screenshots/shots.js <pages> --full --width=360,390,820,1440
 ```
 
 - Errors and overflow are printed as text for every page and width: no image is needed to know them.
+- Where a group wraps (buttons, chips) at every width, as text: `rows.js` (its header); captures show only the widths asked.
 - Queries for `--query`: `open` (opens the Skills detail on Quick and Cartoon), `today=2027-09-15` (simulates a date).
 - Images go to the scratchpad, or `_comps/<topic>/` for comps.
 
