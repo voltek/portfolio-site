@@ -28,19 +28,11 @@ const DELIBERATE = [
   ".tlink:hover{text-decoration-thickness:3px}",
   ".head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:end;padding-bottom:20px;border-bottom:2px solid var(--head-rule)}",
   '<nav aria-label="{{copy.aria.primary}}" id="nav">{{@nav}}</nav>',
-  // Cartoon and Quick's world partials: Cartoon draws its bar, theme button and contact in its own world (other sizes,
-  // strokes and surfaces); only these lines of each version match. Its theme and menu logic are the shared partials
+  // Cartoon and Quick's world partials: Cartoon draws its layout and theme button in its own world (other sizes and
+  // strokes); only these lines of each version match. Their logic and states are the shared partials
   ".wrap{width:min(1240px,100% - 32px);margin:0 auto}",
-  ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}",
-  '.theme .sun,:root[data-theme="dark"] .theme .moon{display:none}',
-  ':root[data-theme="dark"] .theme .sun{display:block}',
   '<button class="theme" id="theme" type="button" aria-label="{{copy.aria.toDark}}" data-to-dark="{{copy.aria.toDark}}" data-to-light="{{copy.aria.toLight}}">',
   '<svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 017.4 4.5a6.5 6.5 0 108.1 8.1z" fill="currentColor"/></svg>',
-  ".cv{position:relative;display:inline-block}",
-  ".cv summary{list-style:none;cursor:pointer}",
-  ".cv summary::-webkit-details-marker{display:none}",
-  ".cv[open] .caret{transform:rotate(180deg)}",
-  ".btn.copy .ok,.btn.copy.done .cp{display:none}",
 ];
 
 const norm = l => l.trim().replace(/\s+/g, " ");
