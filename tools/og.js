@@ -1,6 +1,6 @@
 // Makes the 1200×630 images link previews show (LinkedIn, Slack, WhatsApp…), with Edge headless: the landing's
 // assets/og.jpg and one per case study, assets/projects/<page>/og.jpg (DECISIONS.md → Share image).
-// The landing: Quick's hero on the cobalt field (Alan): the name, role and AI line on the left, the cut-out standing on
+// The landing: Quick's hero on the cobalt field (Alan): the name, role and profile.share.line on the left, the cut-out standing on
 // the footer's rule on the right, as in the hero (comp B), and a footer with the domain and the stack.
 // A case: the same field and footer, the case's name and its share.line (data/cases/<page>.js, **…** highlighted) on
 // the left, and its share.shot standing on the rule in place of the cut-out, so the link shows the app, not the person.
@@ -47,7 +47,7 @@ ${body}
 </body>
 </html>`;
 
-// the landing: the whole AI line is highlighted, as Quick bolds it whole
+// the landing: its share.line, only its **…** highlighted (Quick bolds the phrase whole; the image marks Alan's part)
 const [first, ...rest] = p.name.split(" ");
 const images = [{ out: "assets/og.jpg", html: page(`
   h1{top:70px;font-size:132px}
@@ -58,7 +58,7 @@ const images = [{ out: "assets/og.jpg", html: page(`
   <img class="cut" src="${url(copiesOf(p.cutout.src, true).full)}" alt="">
   <h1>${esc(first)}<br>${esc(rest.join(" "))}</h1>
   <p class="role">${esc(p.title.en)}</p>
-  <p class="ai"><em>${esc(p.aiLine.en)}</em></p>`, p.stack) }];
+  <p class="ai">${md(esc(p.share.line.en))}</p>`, p.stack) }];
 
 // a case: who made it above its name, the line under it, the app's screen on the right
 for (const w of data.work.filter(x => x.links && x.links.caseStudy)) {

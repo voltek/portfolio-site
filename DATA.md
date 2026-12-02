@@ -76,8 +76,8 @@ file's `video` (`data/cases/<page>.js`), in the middle of the screens strip.
 
 ## The share images (assets/og.jpg, assets/projects/<page>/og.jpg)
 
-1200×630 each, no date and no status. The landings' `assets/og.jpg` is made from `profile` (name, `title`, `aiLine`,
-`stack`, `links.site`, the cut-out's full copy). A case's is made from its project's `name` and its case file's `share`:
+1200×630 each, no date and no status. The landings' `assets/og.jpg` is made from `profile` (name, `title`, `share.line`
+with its `**…**` highlight, `stack`, `links.site`, the cut-out's full copy). A case's is made from its project's `name` and its case file's `share`:
 `line` (`{ en, es }`, a sentence that holds whatever the status, its `**…**` the highlight), `stack` (the footer's names)
 and `shot` (one of the project's `shots`, standing on the rule); a case without `share` shares the landings' image.
 When one of those changes, run `node tools/og.js` (Edge headless) and commit the JPEGs; under 300 KB or WhatsApp may
