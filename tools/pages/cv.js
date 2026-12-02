@@ -38,7 +38,7 @@ module.exports = ({ data, now, careerYears }, lang, { phone, fullName } = {}) =>
   const entry = (w, kind, sub, extra = []) => `<article class="entry ${kind}">
   <header><h3>${esc(term(w.name))}</h3> <span class="sub">${sub}</span> ${when(w)}</header>
   <p class="what">${md(t(w.lede || w.what))}</p>
-  ${bullets([...w.highlights.map(t), ...extra])}
+  ${bullets([...w.highlights.filter(h => h.cv !== false).map(t), ...extra])}
   <p class="stack">${esc(stackLine(w.stack.map(term)))}</p>
 </article>`;
   const newest = data.work.slice().reverse();
@@ -46,6 +46,13 @@ module.exports = ({ data, now, careerYears }, lang, { phone, fullName } = {}) =>
   const projects = newest.filter(w => w.type === "project").map(w => entry(w, "own",
     `${esc(t(cv.kind.project))} · ${esc(t(cv.kind[w.status]))}${w.links && w.links.repo ? DOT + link(w.links.repo) : ""}`,
     (w.proof || []).filter(r => r.es && r.on.includes("quick")).map(r => lang === "es" ? r.es : r).map(r => C.fill(`**${r.label}**: ${r.note}`, { careerYears, pin: w.pin, updated: w.learningPath && w.learningPath.updated }))));
+
+  // this site, after the builds: one line of what it is, no dates, highlights or stack (it is proof of the method, not web skill)
+  const site = cv.thisSite;
+  projects.push(`<article class="entry own">
+  <header><h3>${esc(t(site.name))}</h3> <span class="sub">${esc(t(site.tag))}${DOT}${link(site.repo)}</span></header>
+  <p class="what">${md(t(site.what))}</p>
+</article>`);
 
   // newest first; an employer's places go together under its line
   const job = w => entry(w, "client", esc(w.employer ? t(w.note) : `${t(w.studio)} · ${t(w.role)}`), (w.cv && w.cv.more || []).map(t));

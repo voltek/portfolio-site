@@ -60,6 +60,8 @@
   .entry header,.emp,h2,.what{break-after:avoid}
   .entry header,.emp,.what,li,.stack,.lv,.last section{break-inside:avoid}
   .stack{break-before:avoid}
+  /* a summary that ends its entry (this site's) may end the page: no chain of avoids to the next heading */
+  .what:last-child{break-after:auto}
 </style>
 </head>
 <body>

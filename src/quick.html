@@ -305,6 +305,12 @@
   }
   .chips .lv-familiar{background:var(--lv3);border:1.5px solid var(--lv3-line);color:var(--lv3-ink);font-weight:600;font-size:14.5px}
   .chips .lv-era{min-height:32px;padding:4px 12px;color:var(--paper-muted);border:1.5px solid color-mix(in srgb,var(--paper-muted) 45%,var(--paper));font-size:14.5px}
+  /* the colophon: this site as proof, the contact field's quiet last line */
+  .colophon{background:var(--field);color:var(--on-field-2);padding:0 16px 48px;--focus:var(--on-field)}
+  .colophon .wrap{width:min(1240px,100%);border-top:1px solid color-mix(in srgb,var(--on-field-2) 35%,transparent);padding-top:24px}
+  .colophon p{font-size:15px;line-height:1.6;max-width:78ch}
+  .colophon a{color:var(--on-field);font-weight:700;white-space:nowrap}
+  .colophon a::after{content:" →";content:" →" / ""}
   /* ---------- build (phase 4) ---------- */
   .now .top.solo{grid-template-columns:minmax(0,1fr)}
   html:not(.js) .more{display:none}
@@ -370,6 +376,7 @@
 
 {{>contact-read.html}}
 </main>
+<footer class="colophon"><div class="wrap"><p>{{copy.proof.quick}} <a href="{{copy.proof.url}}">{{copy.proof.quickLink}}</a></p></div></footer>
 
 <script type="application/json" id="calc-data">{{@calcData}}</script>
 <script src="lib/calc.js"></script>

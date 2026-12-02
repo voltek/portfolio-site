@@ -134,10 +134,11 @@ flowchart LR
 
 Built with [Claude Code](https://claude.com/claude-code) under my full supervision. I set the direction, made every
 product and design decision, approved every text before it reached the site, and reviewed every change; the agent
-wrote most of the code.
+wrote all of the code.
 
-The agent works inside a light harness, a smaller version of the one [GameStack](https://github.com/voltek/GameStack)
-documents in full:
+The agent works inside a light harness of my design, a smaller version of the one
+[GameStack](https://github.com/voltek/GameStack) documents in full. I refined it as the work went, proposing changes
+and choosing among the agent's; the agent wrote them:
 
 - **Rules:** [`CLAUDE.md`](CLAUDE.md) binds every turn; [`.claude/rules/`](.claude/rules/) load by path (content,
   design, harness).
