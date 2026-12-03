@@ -74,7 +74,7 @@ module.exports = {
         { id: "presentation", name: { en: "Presentation", es: "Presentación" }, pkg: "feature/search/presentation/" }
       ],
       pieces: [
-        { id: "api", name: { en: "IGDB API", es: "API de IGDB" }, sub: "Retrofit · Apicalypse", layer: "data", file: "core/data/remote/api/IgdbApiService.kt" },
+        { id: "api", name: { en: "IGDB API", es: "API de IGDB" }, sub: { en: "Retrofit · Apicalypse", es: "Retrofit · Apicalypse" }, layer: "data", file: "core/data/remote/api/IgdbApiService.kt" },
         { id: "repo", name: "GamesRepositoryImpl", sub: { en: "maps to the domain", es: "convierte al dominio" }, layer: "data", file: "core/data/repository/GamesRepositoryImpl.kt" },
         { id: "auth", name: "AuthInterceptor", sub: { en: "Twitch token", es: "token de Twitch" }, layer: "data", file: "core/data/remote/interceptor/AuthInterceptor.kt" },
         { id: "uc", name: "SearchGamesUseCase", layer: "domain", file: "feature/search/domain/usecase/SearchGamesUseCase.kt" },
@@ -82,7 +82,7 @@ module.exports = {
         { id: "ui", name: "SearchScreen", sub: { en: "Compose UI", es: "UI en Compose" }, layer: "presentation", file: "feature/search/presentation/SearchScreen.kt" }
       ],
       trunk: ["api", "repo", "uc", "vm", "ui"],
-      edges: [{ en: "DTOs", es: "DTO" }, { en: "Result of games", es: "Result con juegos" }, "Result", { en: "UiState, effects", es: "UiState, efectos" }],
+      edges: [{ en: "DTOs", es: "DTO" }, { en: "Result of games", es: "Result con juegos" }, { en: "Result", es: "Result" }, { en: "UiState, effects", es: "UiState, efectos" }],
       side: [{ into: "api", piece: "auth", say: { en: "adds the token", es: "agrega el token" } }],
       back: { from: "ui", to: "vm", say: { en: "events", es: "eventos" }, down: { en: "events go back up", es: "los eventos suben" } }
     },

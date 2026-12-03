@@ -43,7 +43,7 @@
       cartoon: { en: "{careerYears}+ years of Android client apps · banking, telecom and consumer products", es: "{careerYears}+ años de apps Android cliente · banca, telecom y productos de consumo" }
     },
     contact: {
-      quick: "Let's talk.",
+      quick: { en: "Let's talk.", es: "Hablemos." },
       // after the Powerpuff Girls' sign-off, in each language's wording (Alan): he is the one joining the reader's team
       cartoon: { en: "So once again, the day is saved, thanks to… **the newest member of your team!**", es: "Y una vez más, todo está bajo control, gracias a… **¡el nuevo integrante de tu equipo!**" },
       body: { en: "Looking for Senior Android or Android + AI roles. Available now, for remote work or relocation, based in Mexico City (UTC−6): full overlap with US hours and European afternoons.", es: "Busco puestos de Senior Android o Android + IA. Disponible de inmediato, para trabajo remoto o reubicación, desde Ciudad de México (UTC−6): coincidencia total con el horario de EE. UU. y las tardes de Europa." } //  : the time zone never sits alone on a line
@@ -97,7 +97,7 @@
         { en: "Worked on a board game app's redesign: refactors, new animations and AdMob ads", es: "Trabajé en el rediseño de una app de juego de mesa: refactors, animaciones nuevas y anuncios de AdMob" }
       ],
       stack: ["Java", "SQLite", "REST APIs", "Bluetooth printing", "AdMob"],
-      cartoon: { title: ["FIRST", "TICKET"], prop: "ticket" }
+      cartoon: { title: [{ en: "FIRST", es: "PRIMER" }, { en: "TICKET", es: "TICKET" }], prop: "ticket" }
     },
     {
       id: "ag", type: "job", name: "Agency apps", employer: "ironbit",
@@ -112,7 +112,7 @@
       ],
       stack: ["Java", "Kotlin", "Google Maps", "Places", "Firebase Analytics", "Crashlytics", "Retrofit", "Realm", "MVP"],
       cv: { more: [{ en: "Minor work on KidZania's visitor and kiosk apps", es: "Trabajo menor en las apps de visitantes y de kiosco de KidZania" }] },
-      cartoon: { title: ["Bon", "Voyage"], prop: "suitcase" }
+      cartoon: { title: [{ en: "Bon", es: "Bon" }, { en: "Voyage", es: "Voyage" }], prop: "suitcase" }
     },
     {
       id: "cd", type: "job", name: "Claro Drive", company: "América Móvil", employer: "ironbit",
@@ -126,7 +126,7 @@
         { en: "File sharing by email or link, with editable permissions", es: "Compartir archivos por correo o enlace, con permisos editables" }
       ],
       stack: ["Java", "RxJava", "Dagger 2", "Glide", "EventBus", "Retrofit", "MVP"],
-      cartoon: { title: ["PAPER", "CHASE"], prop: "scanner" }
+      cartoon: { title: [{ en: "PAPER", es: "CAZA DE" }, { en: "CHASE", es: "PAPELES" }], prop: "scanner" }
     },
     {
       id: "cb", type: "job", name: "Citibanamex", employer: "globant",
@@ -140,7 +140,7 @@
         { en: "Wrote unit tests inside a Clean Architecture codebase", es: "Escribí pruebas unitarias dentro de una base de código con Clean Architecture" }
       ],
       stack: ["Java", "Kotlin", "RxJava", "Retrofit", "MVP", "Clean Architecture", "Unit testing"],
-      cartoon: { title: ["QUICK RESPONSE"], prop: "qr" }
+      cartoon: { title: [{ en: "QUICK RESPONSE", es: "RESPUESTA RÁPIDA" }], prop: "qr" }
     },
     {
       id: "ob", type: "job", name: "Openbank", employer: "globant",
@@ -161,7 +161,7 @@
           { en: "Replaced legacy AsyncTask code with coroutines in the sections I worked on", es: "Reemplacé código legacy con AsyncTask por coroutines en las secciones en las que trabajé" }
         ]
       },
-      cartoon: { title: ["Compound", "Interest"], prop: "cert" }
+      cartoon: { title: [{ en: "Compound", es: "Interés" }, { en: "Interest", es: "compuesto" }], prop: "cert" }
     },
     {
       id: "mn", type: "project", name: "ModernNotes", status: "completed",
@@ -177,11 +177,11 @@
       pin: { date: "2026-11-24", commit: "4eba15e" }, // the case file's pin; tools/repo-changes.js reads it here
       // on: where each screen appears ("quick", "cartoon", "case"). No screens = the designed empty state.
       shots: [
-        { src: "assets/projects/modernnotes/home.png", label: "Home", alt: { en: "ModernNotes list screen titled My notes, with two notes and a sort menu set to Date descending", es: "Pantalla de lista de ModernNotes titulada My notes, con dos notas y un menú de orden en Date descending" }, on: ["case"] },
-        { src: "assets/projects/modernnotes/filters.png", label: "Sort order", alt: { en: "ModernNotes sort menu open with three options: Date descending (selected), Date ascending and Title", es: "Menú de orden de ModernNotes abierto con tres opciones: Date descending (seleccionada), Date ascending y Title" }, on: ["case"] },
-        { src: "assets/projects/modernnotes/detail.png", label: "Edit note", alt: { en: "ModernNotes Edit Note screen with a title field and a content field, and a Save action", es: "Pantalla Edit Note de ModernNotes con un campo de título, un campo de contenido y la acción Save" }, on: ["case"] }
+        { src: "assets/projects/modernnotes/home.png", label: { en: "Home", es: "Inicio" }, alt: { en: "ModernNotes list screen titled My notes, with two notes and a sort menu set to Date descending", es: "Pantalla de lista de ModernNotes titulada My notes, con dos notas y un menú de orden en Date descending" }, on: ["case"] },
+        { src: "assets/projects/modernnotes/filters.png", label: { en: "Sort order", es: "Orden" }, alt: { en: "ModernNotes sort menu open with three options: Date descending (selected), Date ascending and Title", es: "Menú de orden de ModernNotes abierto con tres opciones: Date descending (seleccionada), Date ascending y Title" }, on: ["case"] },
+        { src: "assets/projects/modernnotes/detail.png", label: { en: "Edit note", es: "Editar nota" }, alt: { en: "ModernNotes Edit Note screen with a title field and a content field, and a Save action", es: "Pantalla Edit Note de ModernNotes con un campo de título, un campo de contenido y la acción Save" }, on: ["case"] }
       ],
-      cartoon: { title: ["Written", "by Hand"], prop: "notepad" }
+      cartoon: { title: [{ en: "Written", es: "Escrito" }, { en: "by Hand", es: "a mano" }], prop: "notepad" }
     },
     {
       id: "gs", type: "project", name: "GameStack", status: "in-progress",
@@ -223,7 +223,7 @@
       // where the app goes next (status: "done" · "now" · "designed" · "next"; designed = an approved mockup, drawn as next
       // on the landing); the pin lands before the first step not done
       roadmap: {
-        lane: "App",
+        lane: { en: "App", es: "App" },
         steps: [[{ en: "Search", es: "Búsqueda" }, "done"], [{ en: "Game Detail", es: "Detalle" }, "designed"], [{ en: "Library", es: "Biblioteca" }, "designed"], [{ en: "Home", es: "Inicio" }, "designed"], [{ en: "Ratings", es: "Calificaciones" }, "next"]],
         goal: { en: "On Google Play", es: "En Google Play" }
       },
@@ -271,7 +271,7 @@
             note: { en: "Where the whole path leads", es: "Adonde lleva toda la ruta" } }
         ]
       },
-      cartoon: { title: ["RULES OF", "THE GAME"], prop: "marquee", record: { en: "The record so far!", es: "¡El récord hasta ahora!" } }
+      cartoon: { title: [{ en: "RULES OF", es: "REGLAS DEL" }, { en: "THE GAME", es: "JUEGO" }], prop: "marquee", record: { en: "The record so far!", es: "¡El récord hasta ahora!" } }
     }
   ],
 
@@ -339,7 +339,7 @@
     },
     levels: {
       core: { en: "Core", es: "Principales" }, coreNote: { en: "years of use", es: "años de uso" }, strong: { en: "Strong", es: "Sólidas" },
-      ai: { en: "AI-assisted development", es: "Desarrollo asistido por IA" }, familiar: { en: "Familiar", es: "Familiares" },
+      ai: { en: "AI-assisted development", es: "Desarrollo asistido por IA" }, familiar: { en: "Familiar", es: "Conocidas" },
       legacy: { en: "Apps with XML Views", es: "Apps con vistas XML" }
     },
     // the third Own projects entry, after the builds: this site, as proof of the method (DECISIONS.md → This portfolio as
@@ -382,14 +382,14 @@
       description: { en: "Senior Android Developer in Mexico City: {careerYears}+ years of client apps in banking, telecom and consumer products, now building with AI agents inside a harness I designed.", es: "Senior Android Developer en Ciudad de México: {careerYears}+ años de apps cliente en banca, telecom y productos de consumo; ahora construyo con agentes de IA dentro de un harness que yo diseñé." }
     },
     nav: {
-      quick: ["Now building", "Skills", "Experience", "Contact"],
-      cartoon: ["Now showing", "Skills", "Experience", "Contact"]
+      quick: [{ en: "Now building", es: "Ahora construyo" }, { en: "Skills", es: "Habilidades" }, { en: "Experience", es: "Experiencia" }, { en: "Contact", es: "Contacto" }],
+      cartoon: [{ en: "Now showing", es: "En cartelera" }, { en: "Skills", es: "Habilidades" }, { en: "Experience", es: "Experiencia" }, { en: "Contact", es: "Contacto" }]
     },
     links: {
       toCartoon: { long: { en: "Watch the cartoon version", es: "Ver la versión caricatura" }, short: { en: "Cartoon", es: "Caricatura" } },
       toQuick: { long: { en: "Read the quick version", es: "Leer la versión rápida" }, short: { en: "Quick read", es: "Rápida" } }
     },
-    cta: { contact: "Get in touch", cv: "Download CV", cvIn: { en: "English", es: "Español" }, cvKind: "PDF", copied: "Copied" },
+    cta: { contact: { en: "Get in touch", es: "Contáctame" }, cv: { en: "Download CV", es: "Descargar CV" }, cvIn: { en: "English", es: "Español" }, cvKind: { en: "PDF", es: "PDF" }, copied: { en: "Copied", es: "Copiado" } },
     footer: {
       // CC BY 3.0 requires this credit wherever the Android robot appears, with the license's address (its §4a): the
       // license's name is the link, between the two texts
@@ -411,41 +411,41 @@
     },
     // home: Cartoon's name link reads "Alan Hernández, back to top", the visible name and then this
     aria: {
-      primary: "Primary", menu: "Menu", toLight: { en: "Switch to light mode", es: "Cambiar a modo claro" }, toDark: { en: "Switch to dark mode", es: "Cambiar a modo oscuro" },
-      home: "back to top", stack: "Current stack", copyEmail: "Copy email address",
-      episodes: { en: "All episodes, newest first", es: "Todos los episodios, del más nuevo al más antiguo" }, viewLarger: "View larger: ", close: "Close",
-      skip: "Skip to content", yes: "Yes"
+      primary: { en: "Primary", es: "Principal" }, menu: { en: "Menu", es: "Menú" }, toLight: { en: "Switch to light mode", es: "Cambiar a modo claro" }, toDark: { en: "Switch to dark mode", es: "Cambiar a modo oscuro" },
+      home: { en: "back to top", es: "volver arriba" }, stack: { en: "Current stack", es: "Stack actual" }, copyEmail: { en: "Copy email address", es: "Copiar la dirección de correo" },
+      episodes: { en: "All episodes, newest first", es: "Todos los episodios, del más nuevo al más antiguo" }, viewLarger: { en: "View larger: ", es: "Ver en grande: " }, close: { en: "Close", es: "Cerrar" },
+      skip: { en: "Skip to content", es: "Saltar al contenido" }, yes: { en: "Yes", es: "Sí" }
     },
-    education: { quick: "Education and languages", cartoon: "Education", languages: "Languages" },
+    education: { quick: { en: "Education and languages", es: "Educación e idiomas" }, cartoon: { en: "Education", es: "Educación" }, languages: { en: "Languages", es: "Idiomas" } },
     skills: {
       intro: { en: "Grouped by how well I know them, with AI and XML Views in rows of their own.", es: "Agrupadas según cuánto las domino, con la IA y las vistas XML en filas aparte." },
       levels: {
-        core: ["Core", { en: "My foundation, with years of use", es: "Mi base, con años de uso" }],
-        strong: ["Strong", { en: "Confident with it, in client apps or in my own builds", es: "Las manejo con confianza, en apps para clientes o en mis proyectos" }],
-        ai: ["AI-assisted development", { en: "Strong, with Claude Code agents in GameStack", es: "Sólidas, con agentes de Claude Code en GameStack" }], // the row of every ai: true skill
-        familiar: ["Familiar", { en: "Working knowledge, from hands-on use", es: "Conocimiento práctico, de haberlas usado" }],
+        core: [{ en: "Core", es: "Principales" }, { en: "My foundation, with years of use", es: "Mi base, con años de uso" }],
+        strong: [{ en: "Strong", es: "Sólidas" }, { en: "Confident with it, in client apps or in my own builds", es: "Las manejo con confianza, en apps para clientes o en mis proyectos" }],
+        ai: [{ en: "AI-assisted development", es: "Desarrollo asistido por IA" }, { en: "Strong, with Claude Code agents in GameStack", es: "Sólidas, con agentes de Claude Code en GameStack" }], // the row of every ai: true skill
+        familiar: [{ en: "Familiar", es: "Conocidas" }, { en: "Working knowledge, from hands-on use", es: "Conocimiento práctico, de haberlas usado" }],
         legacy: [{ en: "Apps with XML Views", es: "Apps con vistas XML" }, { en: "Patterns and libraries of the apps built before Compose", es: "Patrones y librerías de las apps anteriores a Compose" }]
       },
       toggle: { en: "See where I used each one", es: "Ver dónde usé cada una" },
-      hide: "Hide detail", // the same button while the detail is open, held under the bar
-      legend: { own: "Own builds", client: "Client work", part: { en: "Some of the time", es: "Parte del tiempo" } }
+      hide: { en: "Hide detail", es: "Ocultar detalle" }, // the same button while the detail is open, held under the bar
+      legend: { own: { en: "Own builds", es: "Proyectos propios" }, client: { en: "Client work", es: "Trabajo para clientes" }, part: { en: "Some of the time", es: "Parte del tiempo" } }
     },
     experience: {
-      heading: { quick: "Experience", cartoon: [{ en: "Experience · newest first", es: "Experiencia · lo más nuevo primero" }, "Episode guide"] },
+      heading: { quick: { en: "Experience", es: "Experiencia" }, cartoon: [{ en: "Experience · newest first", es: "Experiencia · lo más nuevo primero" }, { en: "Episode guide", es: "Guía de episodios" }] },
       intro: {
         quick: { en: "Newest first: my own builds, where Compose, MVI/MVVM and AI agents come in, then {careerYears}+ years of client apps, from Java to Kotlin.", es: "Lo más nuevo primero: mis proyectos, donde entran Compose, MVI/MVVM y los agentes de IA, y luego {careerYears}+ años de apps para clientes, de Java a Kotlin." },
         cartoon: { en: "Season 2 is my own builds, where Compose, MVI/MVVM and AI agents come in. Season 1 is {careerYears}+ years of client apps, from Java to Kotlin.", es: "La temporada 2 son mis proyectos, donde entran Compose, MVI/MVVM y los agentes de IA. La temporada 1 son {careerYears}+ años de apps para clientes, de Java a Kotlin." }
       },
-      groups: { own: "Own builds", client: "Client work", ownCartoon: { en: "Season 2 · Own builds", es: "Temporada 2 · Proyectos propios" }, clientCartoon: { en: "Season 1 · Client work", es: "Temporada 1 · Trabajo para clientes" } },
-      cartoonUi: { newer: "Newer", playAll: "Play all", pause: "Pause", older: "Older", next: "Next episodes", wholePath: { en: "The whole path", es: "El camino completo" }, here: "I'm here", goal: "Goal", inProduction: "in production",
-        // the episode card: "Episode 6 · Season 2", "ALAN in" (the first name, then starIn), its credits;
+      groups: { own: { en: "Own builds", es: "Proyectos propios" }, client: { en: "Client work", es: "Trabajo para clientes" }, ownCartoon: { en: "Season 2 · Own builds", es: "Temporada 2 · Proyectos propios" }, clientCartoon: { en: "Season 1 · Client work", es: "Temporada 1 · Trabajo para clientes" } },
+      cartoonUi: { newer: { en: "Newer", es: "Más nuevos" }, playAll: { en: "Play all", es: "Reproducir todo" }, pause: { en: "Pause", es: "Pausa" }, older: { en: "Older", es: "Más antiguos" }, next: { en: "Next episodes", es: "Próximos episodios" }, wholePath: { en: "The whole path", es: "El camino completo" }, here: { en: "I'm here", es: "Estoy aquí" }, goal: { en: "Goal", es: "Meta" }, inProduction: { en: "in production", es: "en producción" },
+        // the episode card: "Episode 6 · Season 2", "ALAN in" (the first name, then starIn), its credits (atPlace: "7 yrs at IRONBIT");
         // nowKick sits over "Now showing"
-        episode: "Episode", season: "Season", starIn: "in", about: "about", at: "at", highlights: "Episode highlights",
-        credits: { studio: "Studio", dates: "Dates", total: "Total", featuring: "Featuring" },
+        episode: { en: "Episode", es: "Episodio" }, season: { en: "Season", es: "Temporada" }, starIn: { en: "in", es: "en" }, about: { en: "about", es: "aprox." }, atPlace: { en: "at", es: "en" }, highlights: { en: "Episode highlights", es: "Lo mejor del episodio" },
+        credits: { studio: { en: "Studio", es: "Estudio" }, dates: { en: "Dates", es: "Fechas" }, total: { en: "Total", es: "Total" }, featuring: { en: "Featuring", es: "Con" } },
         nowKick: { en: "What I'm building now", es: "Lo que construyo ahora" } },
-      kind: { project: "Own build", "in-progress": "In progress", completed: "Completed" },
-      since: "since", // Quick, Now building: "Own build · since Jul 2026"
-      links: { caseStudy: "Case study", repo: "GitHub repo" },
+      kind: { project: { en: "Own build", es: "Proyecto propio" }, "in-progress": { en: "In progress", es: "En curso" }, completed: { en: "Completed", es: "Completado" } },
+      since: { en: "since", es: "desde" }, // Quick, Now building: "Own build · since Jul 2026"
+      links: { caseStudy: { en: "Case study", es: "Caso de estudio" }, repo: { en: "GitHub repo", es: "Repo en GitHub" } },
       shotsNote: { en: "Real screens from the app. Select one to see it full size.", es: "Capturas reales de la app. Elige una para verla en grande." } // Cartoon
     },
     path: {
@@ -454,26 +454,26 @@
       line: { en: "AI learning path: {done} of {total} blocks done, {now} in progress.", es: "Ruta de aprendizaje de IA: {done} de {total} bloques terminados, {now} en curso." },
       lineNone: { en: "AI learning path: {done} of {total} blocks done.", es: "Ruta de aprendizaje de IA: {done} de {total} bloques terminados." },
       block: { en: "Block {n}", es: "Bloque {n}" }, // the case's tag for each block
-      status: { done: "Completed", now: "In progress", designed: { en: "Designed", es: "Diseñada" }, next: "Coming up", goal: "Goal" },
+      status: { done: { en: "Completed", es: "Completado" }, now: { en: "In progress", es: "En curso" }, designed: { en: "Designed", es: "Diseñada" }, next: { en: "Coming up", es: "Próximo" }, goal: { en: "Goal", es: "Meta" } },
       updated: { en: "Updated {updated}", es: "Actualizada: {updated}" }
     },
     // the case-study pages: the bar, the section titles and the labels every case shares.
     // A section a case leaves out takes its label out of the bar too.
     case: {
-      nav: { overview: "Overview", why: "Why", architecture: "Architecture", decisions: "Decisions", tests: "Tests", ai: "AI", missing: "What’s missing", path: { en: "Learning path", es: "Ruta de aprendizaje" }, next: { en: "What’s next", es: "Qué sigue" } },
-      h: { why: "Why it exists", architecture: "Architecture", decisions: "Key decisions", tests: "Tests", ai: { en: "How AI was used", es: "Cómo se usó la IA" }, missing: { en: "What went wrong, what is missing", es: "Qué salió mal y qué falta" }, path: { en: "The learning path", es: "La ruta de aprendizaje" }, next: { en: "What comes next", es: "Lo que viene" } },
+      nav: { overview: { en: "Overview", es: "Resumen" }, why: { en: "Why", es: "Por qué" }, architecture: { en: "Architecture", es: "Arquitectura" }, decisions: { en: "Decisions", es: "Decisiones" }, tests: { en: "Tests", es: "Tests" }, ai: { en: "AI", es: "IA" }, missing: { en: "What’s missing", es: "Qué falta" }, path: { en: "Learning path", es: "Ruta de aprendizaje" }, next: { en: "What’s next", es: "Qué sigue" } },
+      h: { why: { en: "Why it exists", es: "Por qué existe" }, architecture: { en: "Architecture", es: "Arquitectura" }, decisions: { en: "Key decisions", es: "Decisiones clave" }, tests: { en: "Tests", es: "Tests" }, ai: { en: "How AI was used", es: "Cómo se usó la IA" }, missing: { en: "What went wrong, what is missing", es: "Qué salió mal y qué falta" }, path: { en: "The learning path", es: "La ruta de aprendizaje" }, next: { en: "What comes next", es: "Lo que viene" } },
       // How AI was used: the stages by actor, then the harness piece by piece (ai.harness in the case file)
       aiStages: { en: "How a change moves", es: "Cómo avanza un cambio" }, harness: { h: { en: "The harness, piece by piece", es: "El harness, pieza por pieza" },
         kinds: { blocks: { name: { en: "Blocks", es: "Bloquea" }, def: { en: "A hook, a deny rule or a required check stops it.", es: "Lo detiene un hook, una regla deny o un check obligatorio." } }, waits: { name: { en: "Waits for me", es: "Me espera" }, def: { en: "It needs my yes: a permission rule holds pull requests, instructions hold the rest.", es: "Necesita mi visto bueno: una regla de permisos sostiene los pull requests; instrucciones, lo demás." } }, guides: { name: { en: "Guides", es: "Guía" }, def: { en: "The agents read it, and can miss it.", es: "Los agentes lo leen, y pueden pasarlo por alto." } } } },
-      decisionCols: ["Decision", "Instead of", "Why", "Cost", "Code"],
-      back: "All work", glance: "At a glance", stack: "Stack", harnessTag: { en: "Harness", es: "Harness" }, demo: "Demo", walk: "Read the code", next: "Next case",
+      decisionCols: [{ en: "Decision", es: "Decisión" }, { en: "Instead of", es: "En lugar de" }, { en: "Why", es: "Por qué" }, { en: "Cost", es: "Costo" }, { en: "Code", es: "Código" }],
+      back: { en: "All work", es: "Todo el trabajo" }, glance: { en: "At a glance", es: "De un vistazo" }, stack: { en: "Stack", es: "Stack" }, harnessTag: { en: "Harness", es: "Harness" }, demo: { en: "Demo", es: "Demo" }, walk: { en: "Read the code", es: "Leer el código" }, next: { en: "Next case", es: "Siguiente caso" },
       pin: { en: "Each name opens its file.", es: "Cada nombre abre su archivo." },
       commit: { en: "Code links point to commit {commit} ({date}).", es: "Los enlaces al código apuntan al commit {commit} ({date})." },
-      readme: "README",
-      title: "{name} case study",
-      aria: { play: { en: "Play the demo", es: "Reproducir la demo" }, screens: "Screens", prevScreens: "Previous screens", nextScreens: "Next screens", viewLarger: "View larger: ",
-        prevScreen: "Previous screen", nextScreen: "Next screen", screen: "Screen", hash: { en: "Link to this section: ", es: "Enlace a esta sección: " }, decisions: "Key decisions",
-        pager: "Case studies" }
+      readme: { en: "README", es: "README" },
+      title: { en: "{name} case study", es: "Caso de estudio: {name}" },
+      aria: { play: { en: "Play the demo", es: "Reproducir la demo" }, screens: { en: "Screens", es: "Pantallas" }, prevScreens: { en: "Previous screens", es: "Pantallas anteriores" }, nextScreens: { en: "Next screens", es: "Pantallas siguientes" }, viewLarger: { en: "View larger: ", es: "Ver en grande: " },
+        prevScreen: { en: "Previous screen", es: "Pantalla anterior" }, nextScreen: { en: "Next screen", es: "Pantalla siguiente" }, screen: { en: "Screen", es: "Pantalla" }, hash: { en: "Link to this section: ", es: "Enlace a esta sección: " }, decisions: { en: "Key decisions", es: "Decisiones clave" },
+        pager: { en: "Case studies", es: "Casos de estudio" } }
     }
   }
 });

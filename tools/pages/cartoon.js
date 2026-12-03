@@ -105,7 +105,7 @@ const PROPS = {
 };
 const propOf = w => PROPS[w.cartoon && w.cartoon.prop] ? w.cartoon.prop : "slate";
 // the title as lettered on the prop, inside curly quotes
-const lines = w => { const t = (w.cartoon && w.cartoon.title) || [w.name]; return t.map((l, i) => `${i ? "" : "“"}${l}${i === t.length - 1 ? "”" : ""}`); };
+const lines = w => { const t = (w.cartoon && w.cartoon.title) || [w.name]; return t.map((l, i) => `${i ? "" : "“"}${en(l)}${i === t.length - 1 ? "”" : ""}`); };
 const propSVG = w => `<svg class="prop" viewBox="0 0 400 340" aria-hidden="true">${PROPS[propOf(w)](lines(w))}</svg>`;
 
 // the title card's sunburst and the color bars of the set warming up
@@ -142,7 +142,7 @@ module.exports = ctx => {
   const seasonOf = w => w.type === "project" ? 2 : 1;
   // the label on the card and the strip: "América Móvil · Claro Drive", "Globant · Citibanamex"
   const co = w => [w.company || (w.employer && data.employers[w.employer].name), w.name].filter(Boolean).join(" · ");
-  const plainTitle = w => ((w.cartoon && w.cartoon.title) || [w.name]).join(" ");
+  const plainTitle = w => ((w.cartoon && w.cartoon.title) || [w.name]).map(en).join(" ");
   // the calendar years of some places; marked for live.js while one of them is still running
   const years = list => { const v = C.yearSpan(list, now);
     return list.some(w => w.end == null) ? `<span data-calc="years" data-ids="${list.map(w => w.id).join(",")}">${v}</span>` : v; };
@@ -152,7 +152,7 @@ module.exports = ctx => {
     const n = C.episode(data, w.id), emp = w.employer && data.employers[w.employer], lp = C.lapseParts(w.start, w.end, now);
     // its length, in words for screen readers and as a sticker beside the company label; marked while it still runs
     const mark = k => w.end == null ? ` data-calc="${k}" data-id="${w.id}"` : "";
-    const about = `<span${mark("lapse")}${w.end == null ? ` data-about="${esc(ui.about)}"` : ""}>${C.lapse(w.start, w.end, now).replace("≈", ui.about)}</span>`;
+    const about = `<span${mark("lapse")}${w.end == null ? ` data-about="${esc(ui.about)}"` : ""}>${C.lapse(w.start, w.end, now).replace("≈", en(ui.about))}</span>`;
     const sticker = `<span class="dur" aria-hidden="true"><b${lp.n % 1 ? ' class="half"' : ""}${mark("dur")}>≈${lp.n}</b><small${mark("dur-unit")}>${lp.unit}</small></span>`;
     const head = `<div class="head"><span class="ep">${esc(ui.episode)} ${n} · ${mode === "feature" ? esc(ui.inProduction) : `${esc(ui.season)} ${seasonOf(w)}`}</span>
       <p class="star"><b>${esc(first.toUpperCase())}</b><i>${esc(ui.starIn)}</i></p>${mode === "feature" ? "" : `<p class="co-row" aria-hidden="true"><span class="co">${esc(co(w))}</span>${sticker}</p>`}<h3 class="sr">${esc(first)} ${esc(ui.starIn)} ${esc(plainTitle(w))}: ${esc(w.name)}, ${C.range(w.start, w.end)}, ${about}</h3></div>`;
@@ -173,7 +173,7 @@ module.exports = ctx => {
     const cr = ui.credits;
     return `${head}${propSVG(w)}
       <p class="what">${text(ctx, w.what.en)}</p>
-      <dl class="credits"><dt>${esc(cr.studio)}</dt><dd>${esc(studio)}</dd><dt>${esc(cr.dates)}</dt><dd>${dates}</dd>${emp ? `<dt>${esc(cr.total)}</dt><dd>${calc.lapse(ctx, w.employer)} ${esc(ui.at)} ${esc(emp.name)} (${C.range(emp.start, emp.end)})</dd>` : ""}<dt>${esc(cr.featuring)}</dt><dd>${stackHtml(w.stack)}</dd></dl>
+      <dl class="credits"><dt>${esc(cr.studio)}</dt><dd>${esc(studio)}</dd><dt>${esc(cr.dates)}</dt><dd>${dates}</dd>${emp ? `<dt>${esc(cr.total)}</dt><dd>${calc.lapse(ctx, w.employer)} ${esc(ui.atPlace)} ${esc(emp.name)} (${C.range(emp.start, emp.end)})</dd>` : ""}<dt>${esc(cr.featuring)}</dt><dd>${stackHtml(w.stack)}</dd></dl>
       <div class="hl"><p class="hl-h">${esc(ui.highlights)}</p><ul class="stars">${w.highlights.map(h => `<li>${STAR}${text(ctx, h.en)}</li>`).join("")}</ul></div>
       ${cardlinks(w.links)}`;
   };

@@ -82,7 +82,7 @@ module.exports = (cs, ctx) => {
   const mid = Math.floor(shots.length / 2);
   const strip = !shots.length && !cs.video ? "" : `<div class="strip" id="screens">
     <button class="sbtn prev" type="button" aria-label="${esc(cp.aria.prevScreens)}" hidden>${I.back}</button>
-    <div class="track" tabindex="0" role="group" aria-label="${esc(cp.aria.screens)}">${shots.map((s, i) => `${i === mid ? vid : ""}<figure class="it"><button class="shot" type="button" data-i="${i}" aria-label="${esc(cp.aria.viewLarger + en(s.label))}"><span class="phone"><img ${srcset(s.src, SIZES)} alt="${esc(s.alt || "")}" width="240" height="539"></span></button><figcaption>${esc(s.label)}</figcaption></figure>`).join("")}${shots.length ? "" : vid}</div>
+    <div class="track" tabindex="0" role="group" aria-label="${esc(cp.aria.screens)}">${shots.map((s, i) => `${i === mid ? vid : ""}<figure class="it"><button class="shot" type="button" data-i="${i}" aria-label="${esc(en(cp.aria.viewLarger) + en(s.label))}"><span class="phone"><img ${srcset(s.src, SIZES)} alt="${esc(s.alt || "")}" width="240" height="539"></span></button><figcaption>${esc(s.label)}</figcaption></figure>`).join("")}${shots.length ? "" : vid}</div>
     <button class="sbtn next" type="button" aria-label="${esc(cp.aria.nextScreens)}" hidden>${I.fwd}</button>
   </div>
   ${cs.shotsFoot ? `<p class="shotnote">${tx(cs.shotsFoot)}</p>` : ""}
@@ -163,7 +163,7 @@ module.exports = (cs, ctx) => {
     tests: () => `<ul class="items">${cs.tests.items.map(t => `<li><span>${tx(t.text)}</span>${links(t.files)}</li>`).join("")}</ul>`,
     ai: () => { const c = cs.ai.contrast, o = c && data.work.find(x => x.id === c.to);
       return `${cs.ai.stages ? stages() : ""}${G.harness ? harness() : ""}<div class="prose end">${(cs.ai.body || []).map(x => `<p>${tx(x)}</p>`).join("")}
-      ${c ? `<p>${tx(c.text)}</p>${o && o.links.caseStudy ? `<a class="tlink gs" href="${esc(o.links.caseStudy)}">${esc(cp.title.replace("{name}", o.name))}${I.fwd}</a>` : ""}` : ""}</div>`; },
+      ${c ? `<p>${tx(c.text)}</p>${o && o.links.caseStudy ? `<a class="tlink gs" href="${esc(o.links.caseStudy)}">${esc(en(cp.title).replace("{name}", o.name))}${I.fwd}</a>` : ""}` : ""}</div>`; },
     missing: () => `<ul class="items one">${cs.missing.items.map(g => `<li><b>${tx(g.title)}</b><span>${tx(g.text)}</span>${g.list ? `<ul class="sub">${g.list.map(x => `<li>${tx(x)}</li>`).join("")}</ul>` : ""}${links(g.files)}</li>`).join("")}</ul>${cs.missing.outro ? `<p class="outro">${tx(cs.missing.outro)}</p>` : ""}`
   };
   const sections = SECTIONS.slice(1).filter(has).map(id => `<section id="${id}" aria-labelledby="${id}-h">${h(id)}
@@ -182,7 +182,7 @@ module.exports = (cs, ctx) => {
   </nav>`;
 
   return {
-    head: head(ctx, { title: `${cp.title.replace("{name}", w.name)} · ${p.name}`, file, desc: en(cs.lede).replace(/`/g, ""), type: "article", person: false,
+    head: head(ctx, { title: `${en(cp.title).replace("{name}", w.name)} · ${p.name}`, file, desc: en(cs.lede).replace(/`/g, ""), type: "article", person: false,
       // its own preview (tools/og.js), or the landing's while it has no share
       ...(cs.share ? { image: `assets/projects/${file.replace(/\.html$/, "")}/og.jpg`, imageAlt: `${w.name} · ${en(cs.share.line).replace(/\*\*/g, "").replace(/\.$/, "")} · ${p.name}` } : {}), themeColor: { light: "#1F3FBF", dark: "#1A35A3" } }),
     nav, opening, strip, sections, source, after, shotsJson,
