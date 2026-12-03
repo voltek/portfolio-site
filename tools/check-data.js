@@ -49,14 +49,12 @@ const NAME = new RegExp("^(" + [
   String.raw`work\[[\w-]+\]\.(name|company|short|stack\.\d+)`, String.raw`skills\.\d+\.(name|cv)`,
   String.raw`cases\.[\w-]+\.((share\.)?stack\.\d+|libs\.\d+|roots\.\w+|architecture\.flow\.layers\[[\w-]+\]\.pkg)`
 ].join("|") + ")$");
-// a proof row keeps label and note plain, with their Spanish beside them in es: { label, note } (checked below)
-const PROOF = /^work\[[\w-]+\]\.proof\.\d+\.(es\.)?(label|note)$/;
 const CODE_NAME = /^([A-Z][a-z0-9]+){2,}$|^[a-z]+([A-Z][a-z0-9]*)+$|^[\w-]+(\.[\w-]+)*\.(md|kt|kts|js|json|yml|toml|xml)$/;
 const all = texts(data);
 for (const f of fs.readdirSync(path.join(root, "data", "cases")).filter(f => f.endsWith(".js")))
   texts(require(path.join(root, "data", "cases", f)), `cases.${f.replace(/\.js$/, "")}`, "", all);
 const isName = (k, s) => NAME.test(k) && (s in data.cv.terms || s.trim().split(/\s+/).length < 4);
-const english = all.filter(([k, t]) => t.es === undefined && !isName(k, t.en) && !PROOF.test(k) && !CODE_NAME.test(t.en)).map(([k, t]) => `${k}: ${t.en}`);
+const english = all.filter(([k, t]) => t.es === undefined && !isName(k, t.en) && !CODE_NAME.test(t.en)).map(([k, t]) => `${k}: ${t.en}`);
 if (english.length > SPANISH_DEBT) err(`${english.length} English-only texts in data/, more than the ${SPANISH_DEBT} allowed: give the new ones their Spanish (--english lists them)`);
 else if (english.length < SPANISH_DEBT) err(`${english.length} English-only texts in data/: lower SPANISH_DEBT in tools/check-data.js to ${english.length}`);
 if (process.argv.includes("--english")) english.forEach(t => console.log(`en    ${t}`));

@@ -39,3 +39,18 @@ test("diff: a change of English or Spanish in place, Spanish pending versus none
   assert.match(r, /es − \(Spanish pending\)\n {2}es \+ \(no Spanish yet\)/);
   assert.equal(report([]), "No text in data/ changed.");
 });
+
+test("texts: a proof row gives label and note each as a pair with its es, which is not walked on its own", () => {
+  const row = (es) => ({ work: [{ id: "gs", proof: [{ label: "Checks", note: "on every PR", es: { label: "Checks", note: es }, on: ["quick"], check: true }] }] });
+  const t = texts(row("en cada PR"));
+  assert.deepEqual(t, [["work[gs].proof.0.label", { en: "Checks", es: "Checks" }], ["work[gs].proof.0.note", { en: "on every PR", es: "en cada PR" }]]);
+  const d = diff(t, texts(row("en cada pull request")));
+  assert.deepEqual(d.map(c => `${c.kind} ${c.key}`), ["changed work[gs].proof.0.note"]);
+  assert.match(report(d), /en {3}on every PR\n {2}es − en cada PR\n {2}es \+ en cada pull request/);
+});
+
+test("texts: only a proof row pairs its es; any other es object, or an extra Spanish in a row, is still walked", () => {
+  assert.deepEqual(keys({ block: { en: { title: "Hi" }, es: { title: "Hola" } } }), ["block.en.title", "block.es.title"]);
+  const t = texts({ work: [{ id: "gs", proof: [{ label: "Checks", note: "on PRs", es: { label: "Checks", note: null, aria: "Comprobado" } }] }] });
+  assert.deepEqual(t.map(([k, v]) => `${k}=${v.es}`), ["work[gs].proof.0.label=Checks", "work[gs].proof.0.note=undefined", "work[gs].proof.0.es.aria=undefined"]);
+});
