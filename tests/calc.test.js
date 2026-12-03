@@ -96,6 +96,7 @@ test("fill: known templates filled, unknown ones left for check-data", () => {
 test("Spanish: lengths and fact dates", () => {
   assert.equal(C.lapse("2026-08", null, NOW, "es"), "≈ 4 meses");
   assert.equal(C.lapse("2026-01", "2026-02", NOW, "es"), "≈ 1 mes");
+  assert.equal(C.lapse("2026-11-20", null, NOW, "es"), "≈ 0.5 meses");
   assert.equal(C.lapse("2025-01", "2026-01", NOW, "es"), "≈ 1 año");
   assert.equal(C.lapse("2020-08", "2026-02", NOW, "es"), "≈ 5.5 años");
   assert.deepEqual(C.lapseParts("2026-08", null, NOW, "es"), { n: 4, unit: "meses" });

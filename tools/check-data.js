@@ -40,14 +40,14 @@ const both = (o, where) => {
 both(data, "");
 // The Spanish ratchet: a plain string of 4+ words in data/ is English with no Spanish yet. Their count may only fall: a
 // new text brings its Spanish, { en, es } ({ en: x, es: x } when it is the same in both). cv.terms is itself the
-// Spanish, and the one home of it for skill and stack names (a name not listed there is written alike), so those are
-// not counted. The count must equal SPANISH_DEBT: a translated text lowers it in the same change, so a new English one
+// Spanish, and the one home of it for skill and stack names, so a name listed there is not counted (a long one
+// written alike is listed with itself). The count must equal SPANISH_DEBT: a translated text lowers it in the same change, so a new English one
 // can never take its place. --english lists them.
 const SPANISH_DEBT = 49;
 const english = [];
 const NAME = /^(skills[.][0-9]+[.](name|cv)|work[.][0-9]+[.]stack[.][0-9]+)$/;
 const plain = (o, where) => {
-  if (NAME.test(where)) return;
+  if (NAME.test(where) && typeof o === "string" && o in data.cv.terms) return;
   if (typeof o === "string") { if (o.trim().split(/\s+/).length >= 4) english.push(`${where}: ${o}`); return; }
   if (!o || typeof o !== "object" || "es" in o) return;
   for (const [k, v] of Object.entries(o)) if (where !== "cv" || k !== "terms") plain(v, where ? `${where}.${k}` : k);
@@ -313,7 +313,7 @@ if (process.argv.includes("--calc")) {
   console.log("\nskills");
   for (const s of data.skills.filter(s => s.at.length)) console.log(`  ${s.name.padEnd(36)} ${C.skillSpan(s, data, now).padEnd(30)} pages: ${s.level === "core" && !s.legacy && s.pages !== false && C.skillLength(s, data, now) || "—"}`);
   const gs = data.work.find(w => w.learningPath);
-  if (gs) console.log(`\n${C.fill(gs.source, { pin: gs.pin })}\n${C.fill(data.copy.path.updated.en || data.copy.path.updated, { updated: gs.learningPath.updated })}`);
+  if (gs) console.log(`\n${C.fill(gs.source.en, { pin: gs.pin })}\n${C.fill(data.copy.path.updated.en || data.copy.path.updated, { updated: gs.learningPath.updated })}`);
   console.log(`\n${C.fill(data.copy.page.description.en, { careerYears: years })}`);
 }
 

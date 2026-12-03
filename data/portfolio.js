@@ -350,8 +350,12 @@
       what: { en: "The site and the pipeline that prints this CV, all code written by AI agents inside a harness I designed and kept refining. I directed the work, proposing changes and choosing among theirs, and approved every text and merge; nothing merges without its CI checks.", es: "El sitio y el pipeline que imprime este CV, con todo el código escrito por agentes de IA dentro de un harness que yo diseñé y fui afinando. Yo dirigí el trabajo, propuse cambios, elegí entre los suyos y aprobé cada texto y cada merge; nada entra sin pasar sus checks de CI." }
     },
     kind: { project: { en: "Own build", es: "Proyecto propio" }, "in-progress": { en: "In progress", es: "En curso" }, completed: { en: "Completed", es: "Completado" } },
-    // skill, stack and place names that change in Spanish; every other one is written alike (technical terms stay in English, Alan)
+    // skill, stack and place names that change in Spanish; every other one is written alike (technical terms stay in
+    // English, Alan). One of 4+ words written alike is listed with itself, so check-data counts it as done.
     terms: {
+      "Retrofit · REST APIs": "Retrofit · REST APIs", "Testing (JUnit, MockK, Turbine)": "Testing (JUnit, MockK, Turbine)",
+      "Agentic engineering · Claude Code": "Agentic engineering · Claude Code", "CI · GitHub Actions": "CI · GitHub Actions",
+      "Firebase Analytics · Crashlytics": "Firebase Analytics · Crashlytics", "Google Maps · Places": "Google Maps · Places",
       "Harness engineering (CLAUDE.md, path-scoped rules, Agent Skills, hooks, permissions, CI gates)": "Harness engineering (CLAUDE.md, path-scoped rules, Agent Skills, hooks, permisos, controles de CI)",
       "AI code review loops": "Ciclos de code review con IA",
       "Using subagents and MCP servers": "Uso de subagents y servidores MCP",
