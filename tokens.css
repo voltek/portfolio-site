@@ -40,7 +40,9 @@
    (it keeps the cool accents apart) and the Now building card rises above it as a lighter surface. */
 :root[data-world="read"]{
   --field:#1F3FBF; --field-2:#162E8F; --on-field:#F4EFE6; --on-field-2:#BDCBFA; --field-rule:rgba(244,239,230,.3);
-  --go:#FF6F5E; --go-hover:#FF8576; --go-ink:#0E1A4F; --go-line:#FF6F5E; --link:var(--paper-ink);
+  --go:#FF6F5E; --go-hover:#FF8576; --go-ink:#0E1A4F; --go-line:#E8503F; --link:var(--paper-ink);
+  /* --go-line: the underline that marks a link in ink on paper, a deeper coral so it holds 3:1 on paper, sheet and cell
+     (the link's only mark); the cobalt field sets it back to --go, which holds 3:1 there */
   --paper:#F5F6FA; --sheet:#FFFFFF; --sheet-line:transparent; --paper-ink:#141A33; --paper-muted:#4F5672;
   --rule:#C3C9DC; --head-rule:#141A33; --cell:#E6E9F2;
   --rule-raised:var(--rule); --cell-raised:var(--cell);   /* inside the raised Now building card */
@@ -59,6 +61,7 @@
 }
 :root[data-world="read"][data-theme="dark"]{
   --field:#1A35A3; --field-2:#122877; --on-field-2:#D5DEFF;
+  --go-line:var(--go);                                      /* the underline on the dark paper: the coral itself holds 3:1 */
   --paper:#0A1029; --sheet:#141E46; --sheet-line:rgba(255,255,255,.14); --paper-ink:#E7EAF7; --paper-muted:#B4BCDB;
   --rule:#323E76; --head-rule:#E7EAF7; --cell:#1C2652;
   --rule-raised:#3A4782; --cell-raised:#273370;
