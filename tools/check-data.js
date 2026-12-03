@@ -300,7 +300,7 @@ for (const [name, t, need] of [["line", pathLine, ["done", "now", "total"]], ["l
 // the case labels fill their own blanks in tools/pages/case.js: {name} (a project), {commit} and {date} (the pin)
 JSON.stringify(caseCopy).replace(/\{(\w+)\}/g, (m, k) => { if (!["name", "commit", "date"].includes(k)) err(`copy.case: unknown template ${m}`); return m; });
 
-// computed values, for review against copy-deck section 9
+// computed values, for review (their formats: tests/calc.test.js)
 if (process.argv.includes("--calc")) {
   const day = now.toISOString().slice(0, 10), years = C.careerYears(data, now);
   console.log(`Computed against ${day}\n\ncareer: ${years}+ years`);

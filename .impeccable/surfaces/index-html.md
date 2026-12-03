@@ -25,4 +25,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Unresolved
 
-- The header link to the expressive version says plainly that it leads to the cartoon version (copy deck: `link.toCartoon`; Alan).
+- The header link to the expressive version says plainly that it leads to the cartoon version (`copy.links.toCartoon`; Alan).

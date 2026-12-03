@@ -1,6 +1,6 @@
 // The ModernNotes case study (modernnotes.html): what only the case page says. Its header (name, status, dates,
 // highlights, screens, repo) comes from the project's entry in data/portfolio.js (id "mn"); the bar, the section
-// titles and the labels from copy.case there. Text: copy deck §10, approved 10-22 and 10-27. English only.
+// titles and the labels from copy.case there.
 //
 // Conventions
 // · `…` in a text becomes code. Texts are escaped: no HTML here.
@@ -21,7 +21,7 @@ module.exports = {
   lede: "A small offline-first notes app for Android, written entirely by hand to show I can design and build a modern app end to end without AI writing the code.",
   role: "Sole developer: design, code and tests.",
   // the link preview (tools/og.js → assets/projects/<page>/og.jpg): a line that holds whatever the status, its **…**
-  // highlighted, the stack's line and the screen that stands on the rule. Copy deck §10.1.
+  // highlighted, the stack's line and the screen that stands on the rule.
   share: {
     line: { en: "A notes app **written entirely by hand**.", es: "App de notas **escrita completamente a mano**." },
     stack: ["Kotlin", "Compose", "Room", "MVVM", "Clean Architecture"],

@@ -32,6 +32,9 @@ large one is its own session.
    - One count line: "N findings, all fixed", or "N findings: X fixed, Y need your call"; "No findings" when none.
    - A `| Problem | Fix |` table, a few words per cell; a rejected finding's fix reads "Not fixed: <why>".
    - Under it, only each finding that needs his call: the problem, the options and a recommendation.
+   - If any text in `data/` changed: the output of `node tools/copy.js` as is (every text added, changed or removed,
+     EN beside ES), and under it the source of each changed claim (a `FACTS.md` code or a repo link). His yes approves
+     them, and git is the record: what is on `main` is approved.
 6. **On his yes**, which covers the PR and the merge:
    - `gh pr create --base main --title "<commit-style title>" --body-file <scratch file>`. The PR is squash-merged:
      its title and body become the one commit on `main` (GitHub appends the branch commits' co-authors).

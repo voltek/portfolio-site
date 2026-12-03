@@ -9,7 +9,7 @@
 //   es: null = Spanish still to approve (check-data lists them).
 // · **…** marks the words a page highlights. {careerYears}, {lapse}, {pinDate} and {updated} are filled
 //   (lib/calc.js); never write a length, a number of years or an episode number by hand.
-// · Approved copy only: every text here passed _private/sources/copy-deck.md.
+// · Approved copy only: a text enters main with Alan's yes on its delivery note (tools/copy.js lists it EN beside ES).
 (function (root, data) {
   if (typeof module === "object" && module.exports) module.exports = data;
   else root.PORTFOLIO = data;
@@ -35,7 +35,7 @@
     stack: ["Kotlin", "Jetpack Compose", "MVI", "MVVM", "Clean Architecture"],
     aiLine: { en: "AI agents inside a harness I designed", es: "agentes de IA dentro de un harness que yo diseñé" },
     // the landings' share image (tools/og.js): its AI line, **…** the highlight. Quick bolds the phrase whole; the
-    // image marks only what is Alan's (Alan, 12-02). Copy deck §1.
+    // image marks only what is Alan's (Alan, 12-02).
     share: { line: { en: "AI agents inside **a harness I designed**", es: "agentes de IA dentro de **un harness que yo diseñé**" } },
     lede: {
       quick: "{careerYears}+ years of Android client apps in banking, telecom and consumer products. In 2026 I wrote a modern Android app by hand; now I build the next one with **AI agents inside a harness I designed**: rules and checks they can't skip.",
@@ -321,7 +321,7 @@
     { name: "Glide", level: "familiar", legacy: true, at: ["cd"] }
   ],
 
-  // The CV's own copy (copy deck §11), both languages; the rest of it is read from the entries above.
+  // The CV's own copy, both languages; the rest of it is read from the entries above.
   // siteLink: the site's address joins the contact line at launch, not before.
   cv: {
     siteLink: false,
@@ -366,7 +366,7 @@
     ]
   },
 
-  // Page copy that is not about one entry (copy-deck sections 1 and 5–8). Site only, so English strings.
+  // Page copy that is not about one entry. Site only, so English strings until the site in Spanish.
   copy: {
     page: {
       title: {
@@ -452,7 +452,7 @@
       status: { done: "Completed", now: "In progress", designed: { en: "Designed", es: "Diseñada" }, next: "Coming up", goal: "Goal" },
       updated: { en: "Updated {updated}", es: "Actualizada: {updated}" }
     },
-    // the case-study pages (copy deck §10.9): the bar, the section titles and the labels every case shares.
+    // the case-study pages: the bar, the section titles and the labels every case shares.
     // A section a case leaves out takes its label out of the bar too.
     case: {
       nav: { overview: "Overview", why: "Why", architecture: "Architecture", decisions: "Decisions", tests: "Tests", ai: "AI", missing: "What’s missing", path: { en: "Learning path", es: "Ruta de aprendizaje" }, next: { en: "What’s next", es: "Qué sigue" } },
