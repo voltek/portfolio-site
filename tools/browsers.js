@@ -15,13 +15,16 @@
 const fs = require("fs"), os = require("os"), path = require("path"), { spawn } = require("child_process");
 let pw; try { pw = require("playwright"); } catch (e) { console.log("no Playwright: run npm install, then npm run browsers:install"); process.exit(2); }
 
-const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || "").split("=")[1] || d;
+const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || "").slice(k.length + 3) || d;
 const engines = arg("engine", "firefox,webkit").split(","), port = +arg("port", 8095);
 const out = path.resolve(arg("out", path.join(os.tmpdir(), "browsers")));
 const site = path.join(__dirname, "..", "_site");
 if (!fs.existsSync(site)) { console.log("no _site/ yet: run node tools/build.js first"); process.exit(2); }
 if (engines.some(e => !["firefox", "webkit"].includes(e))) { console.log("--engine takes firefox, webkit or both"); process.exit(2); }
+if (!Number.isInteger(port) || port < 1) { console.log("--port takes a number"); process.exit(2); }
+// a run's captures replace the last run's: an old one left beside them would look current
 fs.mkdirSync(out, { recursive:true });
+for (const f of fs.readdirSync(out)) if (f.endsWith(".png")) fs.rmSync(path.join(out, f));
 
 const base = `http://localhost:${port}/`;
 const pages = [...fs.readdirSync(site).filter(f => f.endsWith(".html") && f !== "404.html"),
@@ -49,7 +52,7 @@ async function sweep(browser, engine) {
     for (const p of [...pages, "missing", "es/missing"]) {
       const page = await ctx.newPage(), where = `${engine} ${p} ${width} ${theme}`, missing = p.endsWith("missing");
       page.on("pageerror", e => fail(where, `JS error: ${e.message}`));
-      page.on("console", m => { if (m.type() === "error" && !/404|Not Found/.test(m.text())) fail(where, `console: ${m.text()}`); });
+      page.on("console", m => { if (m.type() === "error" && !(missing && /404|Not Found/.test(m.text()))) fail(where, `console: ${m.text()}`); });
       page.on("requestfailed", r => { const why = r.failure()?.errorText || "";
         if (!/abort|cancel/i.test(why)) fail(where, `request failed: ${r.url()} (${why})`); });
       page.on("response", r => { if (r.status() >= 400 && !(missing && r.url().split("?")[0] === base + p)) fail(where, `${r.status()} ${r.url()}`); });
@@ -69,7 +72,7 @@ async function sweep(browser, engine) {
 }
 
 async function theme(browser, engine) {
-  for (const p of pages) {
+  for (const p of [...pages, "missing", "es/missing"]) {
     const ctx = await browser.newContext({ viewport:{ width:1440, height:900 }, colorScheme:"light" }), page = await ctx.newPage();
     await page.goto(base + p, { waitUntil:"load" });
     const before = await page.evaluate(() => [document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor]);
@@ -162,7 +165,8 @@ async function video(browser, engine) {
     for (const engine of engines) {
       const browser = await pw[engine].launch();
       for (const [name, step] of Object.entries({ sweep, theme, finale, raised, viewer, video })) {
-        const n = found.length; await step(browser, engine);
+        // a step that breaks (a timeout, a missing element) is a finding; the pass goes on with the next one
+        const n = found.length; try { await step(browser, engine); } catch (e) { fail(`${engine} ${name}`, `the step broke: ${e.message.split("\n")[0]}`); }
         console.log(`${engine} ${name}: ${found.length - n ? `${found.length - n} found` : "ok"}`);
       }
       await browser.close();

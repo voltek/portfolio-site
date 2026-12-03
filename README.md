@@ -65,7 +65,7 @@ fonts or outlines ([`DESIGN.md`](DESIGN.md)).
 
 ## 🏗️ How it is built
 
-Plain HTML, CSS and JavaScript, no framework and no npm dependencies. One data file feeds every page and both CVs,
+Plain HTML, CSS and JavaScript, no framework, and the site ships no npm code. One data file feeds every page and both CVs,
 and one build step in plain Node turns them into static files.
 
 ```mermaid
@@ -127,7 +127,7 @@ flowchart LR
 
 | Decision | Why | Cost, accepted |
 |---|---|---|
-| No framework, no npm dependencies | A static portfolio needs neither, and there is nothing to update or audit | The templates, the renderers and the build are our own code, kept in this repo |
+| No framework, no npm code in the site | A static portfolio needs neither, and there is nothing to update or audit in what ships | The templates, the renderers and the build are our own code, kept in this repo; the one npm package, Playwright, is a local dev tool for a Firefox and WebKit pass ([`tools/browsers.js`](tools/browsers.js)) |
 | One data file for every page and the CV | Quick, Cartoon and the CV can never disagree | A new kind of section means a renderer change, not just data |
 | Dates computed, never typed | The site never goes stale between deploys | The same file must run in Node and in the browser |
 | One landing in two versions, Quick as the main door | Recruiters decide in seconds; Cartoon is for getting to know me | Every visual change touches both |

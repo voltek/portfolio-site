@@ -35,7 +35,7 @@ A landing page (`index.html`) that a recruiter can scan top to bottom, plus one 
 ## Capabilities and Constraints
 
 - Site copy in English; the CV also ships in Spanish.
-- No framework and no npm dependencies: plain HTML/CSS/JS, filled by one plain-Node build step.
+- No framework and no npm code in the site (Playwright is a local dev tool only): plain HTML/CSS/JS, filled by one plain-Node build step.
 - One shared data file (profile, jobs, projects, skills, learning path, roadmap; texts as `{en, es}`) feeds Quick, the expressive version and both CVs. Spans and durations are computed from the dates, never typed. Each case-study page is drawn from its own data file (`data/cases/`). Finishing a project or starting a new one is a data change (status, a new entry, a new case-study page), never a landing redesign.
 - Every claim about a project is checked against its public repo at a pinned commit, carries that date, and links to its source. No counts (ADRs, Skills, PRs): the system is the proof, not the quantity; a measured result appears once, dated.
 - Phone number appears only in the CV, never on the site.
