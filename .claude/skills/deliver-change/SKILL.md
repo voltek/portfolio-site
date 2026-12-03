@@ -13,8 +13,10 @@ large one is its own session.
    whenever useful: pushing needs no yes.
 2. **Before the review.** UI changes were checked in the `screenshots` mode that fits (its table). Finished visual
    work in `src/`, `tokens.css` or `assets/` went through `.claude/rules/design.md`'s finish, the
-   `impeccable-finish-reviewer` agent included; if it did not, the note says why. The steps of
-   `.github/workflows/checks.yml` pass locally, so the PR's checks should need no file change.
+   `impeccable-finish-reviewer` agent included; if it did not, the note says why. `node tools/build.js`,
+   `node --test "tests/*.test.js"`, `node tools/check-repo.js`, `node tools/check-links.js` and `cv.js --check` pass
+   locally, and `shots.js --check` on the built pages after UI changes, so the PR's checks should need no file change
+   (title, body and branch format are checked in CI only).
 3. **Review the branch**: `/code-review <level> <branch>`, run yourself with the session's model. The level follows
    the diff against `main`: `low` for data, skill or rule text, a one-spot fix or a line or two of logic; `medium` for new or changed
    logic in `tools/`, `lib/`, `src/*.js`, hooks or settings; `high` for `tools/build.js`, `lib/calc.js`,

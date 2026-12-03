@@ -49,7 +49,7 @@ const slug = h => h.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").repl
 
 const check = async (url) => {
   const u = new URL(url), [owner, repo, kind, ref, ...rest] = u.pathname.split("/").filter(Boolean).map(decodeURIComponent);
-  const full = `${owner}/${repo}`, hash = u.hash.slice(1);
+  const full = `${owner}/${repo}`, hash = decodeURIComponent(u.hash.slice(1));
   if (!repo) return (await get(`https://api.github.com/users/${owner}`)) ? null : "no such GitHub account";
   if (!kind) {
     if (!(await get(`https://api.github.com/repos/${full}`))) return "no such public repo";
@@ -89,7 +89,10 @@ const check = async (url) => {
       try { const bad = await check(url); if (bad) errors.push(`${url}\n    ${bad} (on ${links.get(url).join(", ")})`); }
       catch (e) { warnings.push(`not checked, GitHub did not answer: ${e.message}`); }
     }));
-  for (const w of warnings) console.log(process.env.GITHUB_ACTIONS ? `::warning title=GitHub links::${w}` : `warn  ${w}`);
+  // a workflow command's message escapes %, CR and LF
+  const esc = s => s.replace(/%/g, "%25").replace(//g, "%0D").replace(/
+/g, "%0A");
+  for (const w of warnings) console.log(process.env.GITHUB_ACTIONS ? `::warning title=GitHub links::${esc(w)}` : `warn  ${w}`);
   for (const e of errors) console.log(`ERROR ${e}`);
   console.log(`${errors.length} errors · ${warnings.length} warnings · ${urls.length} GitHub links on ${pages.length} pages`);
   process.exit(errors.length ? 1 : 0);
