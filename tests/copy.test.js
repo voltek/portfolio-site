@@ -48,3 +48,9 @@ test("texts: a proof row gives label and note each as a pair with its es, which 
   assert.deepEqual(d.map(c => `${c.kind} ${c.key}`), ["changed work[gs].proof.0.note"]);
   assert.match(report(d), /en {3}on every PR\n {2}es − en cada PR\n {2}es \+ en cada pull request/);
 });
+
+test("texts: only a proof row pairs its es; any other es object, or an extra Spanish in a row, is still walked", () => {
+  assert.deepEqual(keys({ block: { en: { title: "Hi" }, es: { title: "Hola" } } }), ["block.en.title", "block.es.title"]);
+  const t = texts({ work: [{ id: "gs", proof: [{ label: "Checks", note: "on PRs", es: { label: "Checks", note: null, aria: "Comprobado" } }] }] });
+  assert.deepEqual(t.map(([k, v]) => `${k}=${v.es}`), ["work[gs].proof.0.label=Checks", "work[gs].proof.0.note=undefined", "work[gs].proof.0.es.aria=undefined"]);
+});

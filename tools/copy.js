@@ -23,12 +23,14 @@ function texts(o, p = "", key = "", out = []) {
   if (typeof o.en === "string" && "es" in o) { if (!CODE.has(key)) out.push([p, { en: o.en, es: o.es }]); return out; }
   // cv.terms maps an English name to its Spanish: each entry is one pair
   if (p === "cv.terms") { for (const [en, es] of Object.entries(o)) out.push([`${p}.${en}`, { en, es }]); return out; }
-  // a proof row keeps its strings plain with their Spanish beside them in es: { label, note }: each is one pair
-  const side = !Array.isArray(o) && o.es && typeof o.es === "object" && !Array.isArray(o.es) ? o.es : null;
+  // a proof row keeps label and note plain with their Spanish beside them in es: { label, note }: each is one pair (a
+  // Spanish that is not a string counts as none yet); any other string in its es is walked as usual
+  const side = /^work\[[\w-]+\]\.proof\.\d+$/.test(p) && o.es && typeof o.es === "object" ? o.es : null;
+  const paired = k => side && (k === "label" || k === "note") && typeof o[k] === "string" && isText(o[k], k);
   const named = Array.isArray(o) && o.every(x => x && typeof x === "object" && typeof x.id === "string");
   for (const [k, v] of Object.entries(o)) {
-    if (side && k === "es") continue;
-    if (side && k in side && typeof v === "string") { out.push([`${p}.${k}`, { en: v, es: side[k] }]); continue; }
+    if (paired(k)) { out.push([`${p}.${k}`, { en: v, es: typeof side[k] === "string" ? side[k] : undefined }]); continue; }
+    if (side && k === "es") { for (const [sk, sv] of Object.entries(v)) if (!paired(sk)) texts(sv, `${p}.es.${sk}`, sk, out); continue; }
     texts(v, named ? `${p}[${v.id}]` : `${p}${p ? "." : ""}${k}`, Array.isArray(o) ? key : k, out);
   }
   return out;
