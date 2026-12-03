@@ -126,7 +126,8 @@ const walk = async () => {
         if (method === "Runtime.exceptionThrown") { const d = params.exceptionDetails;
           errors.add(`${(d.exception?.description || d.text).split("\n")[0]} @${d.lineNumber + 1}`); }
         if (method === "Runtime.consoleAPICalled" && params.type === "error") errors.add("console.error: " + params.args.map(a => a.value ?? a.description).join(" "));
-        if (method === "Log.entryAdded" && params.entry.level === "error") errors.add(`${params.entry.text} ${params.entry.url || ""}`.trim());
+        // an address's own status is not an error of the page (a missing address answers 404 with 404.html, on purpose)
+        if (method === "Log.entryAdded" && params.entry.level === "error" && !(isUrl(page) && (params.entry.url || "").split("?")[0] === page)) errors.add(`${params.entry.text} ${params.entry.url || ""}`.trim());
       });
       for (const d of ["Page", "Runtime", "Log"]) await cdp(`${d}.enable`);
       await cdp("Page.setLifecycleEventsEnabled", { enabled:true });

@@ -50,4 +50,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node tools/check-links.js
       - name: Pages in a browser (JS errors, failed loads, sideways overflow, blurry images)
-        run: node .claude/skills/screenshots/shots.js _site/*.html _site/es/*.html --check --width=390,1440 --theme=light,dark
+        # 404.html loads from the root, as Pages serves it at any address: it is checked served, at a missing address in
+        # each language; every other page as a file
+        run: |
+          node tools/serve.js >/dev/null & sleep 1
+          node .claude/skills/screenshots/shots.js $(ls _site/*.html | grep -v '/404\.html$') _site/es/*.html \
+            http://localhost:8080/missing http://localhost:8080/es/missing --check --width=390,1440 --theme=light,dark
