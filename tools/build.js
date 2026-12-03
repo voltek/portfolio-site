@@ -59,6 +59,14 @@ for (const l of LANGS) withLang(l, () => {
     BUILT.push(f);
   }
 });
+// 404.html: once, in both languages (tools/pages/notfound.js). GitHub Pages shows it at any missing address, at any
+// depth, so what it loads starts at the root ("/tokens.css"), as do its links home. Not in the sitemap.
+const rooted = html => html
+  .replace(new RegExp(String.raw`(\s(?:href|src)=")${SHARED}`, "g"), "$1/")
+  .replace(new RegExp(String.raw`(url\(['"]?)${SHARED}`, "g"), "$1/");
+fs.writeFileSync(path.join(out, "404.html"), rooted(withLang("en", () => fillTemplate(fs.readFileSync(path.join(root, "src/404.html"), "utf8"),
+  data, { initials: esc(initials(data.profile.name)), ...require("./pages/notfound.js")(context(data, now)) }, "404.html"))));
+BUILT.push("404.html");
 
 // 3) what the pages load: the shared tokens, the date functions and their browser runner, and the assets. An original
 // with WebP copies (tools/images.js) stays out: the pages load the copies only.

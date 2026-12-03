@@ -1,6 +1,7 @@
 // Captures and checks pages with Edge headless (Chrome on Linux), at real phone widths. Plain Node (22+, for WebSocket),
 // no npm. The checks step of .github/workflows/checks.yml runs it with --check on every built page.
-//   node .claude/skills/screenshots/shots.js <page.html>... [options]
+//   node .claude/skills/screenshots/shots.js <page.html or http://…>... [options]
+//   (an address, for a page served by tools/serve.js: 404.html loads from the root, which a file cannot)
 //   --width=390,1440  --theme=light,dark (default light)  --height=900  --query="open&today=2027-09-15"
 //   --click=<css>   click it before capturing (repeatable, in order)
 //   --el=<css>      capture only that element        --full   whole page, in pieces that stay readable
@@ -22,7 +23,8 @@ for (const a of process.argv.slice(2)) {
   else opt[m[1]] = m[2] ?? true;
   if (m && !["full", "check"].includes(m[1]) && !m[2]) stop(`--${m[1]} needs a value`);
 }
-const missing = pages.filter(p => !fs.existsSync(p));
+const isUrl = p => /^https?:\/\//.test(p);
+const missing = pages.filter(p => !isUrl(p) && !fs.existsSync(p));
 if (!EDGE) stop("no Edge found: set CHROME_PATH");
 if (!pages.length) stop("which page?");
 if (missing.length) stop(`no such page: ${missing.join(", ")}`);
@@ -30,7 +32,9 @@ const widths = (opt.width || "390,1440").split(",").map(Number), themes = (opt.t
 const out = path.resolve(opt.out || "."), PIECE = 1600;
 if (themes.some(t => !["light", "dark"].includes(t))) stop("--theme takes light, dark or both");
 // images are named after the page, and after its folder too when two pages share the name
-const base = p => path.basename(p, ".html"), names = new Map(pages.map(p => [p, pages.some(q => path.resolve(q) !== path.resolve(p) && base(q) === base(p))
+// (an address: its path, "es/missing" → "es-missing")
+const base = p => path.basename(p, ".html"), urlName = p => new URL(p).pathname.replace(/^\/|\.html$|\/$/g, "").replace(/\//g, "-") || "index";
+const names = new Map(pages.map(p => [p, isUrl(p) ? urlName(p) : pages.some(q => !isUrl(q) && path.resolve(q) !== path.resolve(p) && base(q) === base(p))
   ? `${path.basename(path.dirname(path.resolve(p)))}-${base(p)}` : base(p)]));
 if (new Set(names.values()).size < names.size) stop("two pages would save over each other: capture them with different --out");
 if (widths.some(w => !(w > 0)) || !(height > 0)) stop("--width and --height take numbers");
@@ -132,7 +136,7 @@ const walk = async () => {
       const close = () => { listeners.delete(sessionId); return send("Target.disposeBrowserContext", { browserContextId }); };
       // the walk is skipped for a capture of the first screen: it adds nothing there
       const ready = async (scroll = true) => {
-        const { loaderId, errorText } = await cdp("Page.navigate", { url:`${pathToFileURL(path.resolve(page)).href}?${[`theme=${theme}`, opt.query].filter(Boolean).join("&")}` });
+        const { loaderId, errorText } = await cdp("Page.navigate", { url:`${isUrl(page) ? page : pathToFileURL(path.resolve(page)).href}?${[`theme=${theme}`, opt.query].filter(Boolean).join("&")}` });
         if (errorText) throw Error(`the page did not open: ${errorText}`);
         // this navigation's load, never a late one of the blank page
         await limit(new Promise(r => { onLoad = () => seen.has(loaderId) && r(); onLoad(); }), 15000, "loading the page");

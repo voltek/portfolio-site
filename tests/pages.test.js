@@ -5,8 +5,8 @@ const fs = require("fs"), path = require("path");
 
 const site = path.join(__dirname, "..", "_site");
 const SITE_URL = "https://alanhernandez.dev/";
-// English at the root, Spanish in es/ at the same names
-const html = dir => fs.existsSync(path.join(site, dir)) ? fs.readdirSync(path.join(site, dir)).filter(f => f.endsWith(".html")).map(f => dir + f) : [];
+// English at the root, Spanish in es/ at the same names; 404.html, one page in both languages, has its own test
+const html = dir => fs.existsSync(path.join(site, dir)) ? fs.readdirSync(path.join(site, dir)).filter(f => f.endsWith(".html") && f !== "404.html").map(f => dir + f) : [];
 const pages = [...html(""), ...html("es/")];
 
 test("the site is built", () => {
@@ -67,3 +67,16 @@ for (const page of pages) {
     }
   });
 }
+
+// the page GitHub Pages shows at any missing address, at any depth: both languages, nothing to index, every address
+// from the root (a relative one would break under es/ or deeper)
+test("404.html", () => {
+  const html = fs.readFileSync(path.join(site, "404.html"), "utf8");
+  assert.ok(/<meta name="robots" content="noindex">/.test(html), "not marked noindex");
+  assert.ok(!/rel="canonical"|property="og:/.test(html), "a canonical or share card on the 404");
+  assert.ok(!fs.readFileSync(path.join(site, "sitemap.xml"), "utf8").includes("404"), "the 404 is in the sitemap");
+  for (const l of ["en", "es"]) assert.ok(html.includes(`class="msg" lang="${l}"`), `no ${l} message`);
+  const rel = [...html.matchAll(/\s(?:href|src)="([^"#]+)"/g)].map(m => m[1]).filter(u => !/^(\/|[a-z]+:)/i.test(u));
+  assert.deepEqual(rel, [], "addresses that do not start at the root");
+  assert.ok(!/url\(['"]?(?!\/|data:|#)/.test(html), "a CSS url() that does not start at the root");
+});
