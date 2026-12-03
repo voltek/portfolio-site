@@ -44,7 +44,8 @@
     },
     contact: {
       quick: "Let's talk.",
-      cartoon: { en: "So once again, the episode ends… and the next one begins with **your team!**", es: "Así que, una vez más, el episodio termina… y el siguiente empieza con **¡tu equipo!**" },
+      // after the Powerpuff Girls' sign-off, in each language's wording (Alan): he is the one joining the reader's team
+      cartoon: { en: "So once again, the day is saved, thanks to… **the newest member of your team!**", es: "Y una vez más, todo está bajo control, gracias a… **¡el nuevo integrante de tu equipo!**" },
       body: { en: "Looking for Senior Android or Android + AI roles. Available now, for remote work or relocation, based in Mexico City (UTC−6): full overlap with US hours and European afternoons.", es: "Busco puestos de Senior Android o Android + IA. Disponible de inmediato, para trabajo remoto o reubicación, desde Ciudad de México (UTC−6): coincidencia total con el horario de EE. UU. y las tardes de Europa." } //  : the time zone never sits alone on a line
     },
     education: {
