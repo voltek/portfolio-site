@@ -41,7 +41,8 @@ both(data, "");
 // The Spanish ratchet: every text in data/ a page shows is { en, es } ({ en: x, es: x } when it is the same in both),
 // whatever its length. A plain string is English with no Spanish yet, unless it is a name: a skill, a stack or library
 // item, a person, employer or project, a source path, a file, or a code identifier (GetNotesUseCase, flatMapLatest).
-// A name whose Spanish differs ("Unit testing") has it in cv.terms, the one home of it. What counts as a text is
+// A name whose Spanish differs ("Unit testing") has it in cv.terms, the one home of it, and a name of 4+ words counts
+// until it is listed there (with itself when it is written alike). What counts as a text is
 // copy.js's texts() (ids, dates, addresses and other code keys are not). The count must equal SPANISH_DEBT: a
 // translated text lowers it in the same change, so a new English one can never take its place. --english lists them.
 const SPANISH_DEBT = 65;
@@ -57,7 +58,8 @@ const CODE_NAME = /^([A-Z][a-z0-9]+){2,}$|^[a-z]+([A-Z][a-z0-9]*)+$|^[\w-]+(\.[\
 const all = texts(data);
 for (const f of fs.readdirSync(path.join(root, "data", "cases")).filter(f => f.endsWith(".js")))
   texts(require(path.join(root, "data", "cases", f)), `cases.${f.replace(/\.js$/, "")}`, "", all);
-const english = all.filter(([k, t]) => t.es === undefined && !NAME.test(k) && !PROOF.test(k) && !CODE_NAME.test(t.en)).map(([k, t]) => `${k}: ${t.en}`);
+const isName = (k, s) => NAME.test(k) && (s in data.cv.terms || s.trim().split(/\s+/).length < 4);
+const english = all.filter(([k, t]) => t.es === undefined && !isName(k, t.en) && !PROOF.test(k) && !CODE_NAME.test(t.en)).map(([k, t]) => `${k}: ${t.en}`);
 if (english.length > SPANISH_DEBT) err(`${english.length} English-only texts in data/, more than the ${SPANISH_DEBT} allowed: give the new ones their Spanish (--english lists them)`);
 else if (english.length < SPANISH_DEBT) err(`${english.length} English-only texts in data/: lower SPANISH_DEBT in tools/check-data.js to ${english.length}`);
 if (process.argv.includes("--english")) english.forEach(t => console.log(`en    ${t}`));

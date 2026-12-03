@@ -13,7 +13,8 @@ numbers and "Now building" are computed (`lib/calc.js`); never type them. After 
   shows it. A plain string is a site text still without Spanish; `es: null` means the Spanish still needs approval
   (until then the Spanish CV shows the English). Every shown plain string is counted, whatever its length; names are
   not (skills, stack and library items, people, employers, projects, source paths, files, code identifiers such as
-  `GetNotesUseCase`), and a name whose Spanish differs has it in `cv.terms`. `check-data` stops the build unless the
+  `GetNotesUseCase`), and a name whose Spanish differs has it in `cv.terms` (one of 4+ words counts until it is
+  listed there, with itself when written alike). `check-data` stops the build unless the
   count equals `SPANISH_DEBT`, so translating one lowers it in the same change; a text the same in both languages is
   `{ en: x, es: x }`. A page reads a text through `en()` (`tools/pages/common.js`), never directly.
 

@@ -438,9 +438,9 @@
       },
       groups: { own: { en: "Own builds", es: "Proyectos propios" }, client: { en: "Client work", es: "Trabajo para clientes" }, ownCartoon: { en: "Season 2 · Own builds", es: "Temporada 2 · Proyectos propios" }, clientCartoon: { en: "Season 1 · Client work", es: "Temporada 1 · Trabajo para clientes" } },
       cartoonUi: { newer: { en: "Newer", es: "Más nuevos" }, playAll: { en: "Play all", es: "Reproducir todo" }, pause: { en: "Pause", es: "Pausa" }, older: { en: "Older", es: "Más antiguos" }, next: { en: "Next episodes", es: "Próximos episodios" }, wholePath: { en: "The whole path", es: "El camino completo" }, here: { en: "I'm here", es: "Estoy aquí" }, goal: { en: "Goal", es: "Meta" }, inProduction: { en: "in production", es: "en producción" },
-        // the episode card: "Episode 6 · Season 2", "ALAN in" (the first name, then starIn), its credits;
+        // the episode card: "Episode 6 · Season 2", "ALAN in" (the first name, then starIn), its credits (atPlace: "7 yrs at IRONBIT");
         // nowKick sits over "Now showing"
-        episode: { en: "Episode", es: "Episodio" }, season: { en: "Season", es: "Temporada" }, starIn: { en: "in", es: "en" }, about: { en: "about", es: "sobre" }, at: { en: "at", es: "en" }, highlights: { en: "Episode highlights", es: "Lo mejor del episodio" },
+        episode: { en: "Episode", es: "Episodio" }, season: { en: "Season", es: "Temporada" }, starIn: { en: "in", es: "en" }, about: { en: "about", es: "aprox." }, atPlace: { en: "at", es: "en" }, highlights: { en: "Episode highlights", es: "Lo mejor del episodio" },
         credits: { studio: { en: "Studio", es: "Estudio" }, dates: { en: "Dates", es: "Fechas" }, total: { en: "Total", es: "Total" }, featuring: { en: "Featuring", es: "Con" } },
         nowKick: { en: "What I'm building now", es: "Lo que construyo ahora" } },
       kind: { project: { en: "Own build", es: "Proyecto propio" }, "in-progress": { en: "In progress", es: "En curso" }, completed: { en: "Completed", es: "Completado" } },
