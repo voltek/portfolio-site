@@ -7,9 +7,6 @@ const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, ".."), dir = path.join(root, "_site", "es");
 const { texts } = require(path.join(root, "tools", "copy.js"));
 
-// a feature's name the Spanish case prose cites as is, while its own roadmap step is translated
-const CITED = new Set(["Game Detail"]);
-
 const data = require(path.join(root, "data", "portfolio.js"));
 const cases = fs.readdirSync(path.join(root, "data", "cases")).filter(f => f.endsWith(".js")).map(f => require(path.join(root, "data", "cases", f)));
 const all = [data, ...cases].flatMap(o => texts(o));
@@ -37,6 +34,6 @@ test("the Spanish pages are built", () => assert.ok(pages.length, "no pages in _
 for (const page of pages) test(`es/${page} shows no English text of data/`, () => {
   let text = shown(fs.readFileSync(path.join(dir, page), "utf8"));
   for (const s of alike) text = text.split(s).join(" · ");
-  const misses = english.map(([p, en]) => [p, piece(en)]).filter(([, s]) => s.length >= 8 && !CITED.has(s) && re(s).test(text));
+  const misses = english.map(([p, en]) => [p, piece(en)]).filter(([, s]) => s.length >= 8 && re(s).test(text));
   assert.deepEqual(misses.map(([p, s]) => `${p}: "${s.slice(0, 70)}"`), []);
 });

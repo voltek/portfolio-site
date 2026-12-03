@@ -224,7 +224,8 @@
       // on the landing); the pin lands before the first step not done
       roadmap: {
         lane: { en: "App", es: "App" },
-        steps: [[{ en: "Search", es: "Búsqueda" }, "done"], [{ en: "Game Detail", es: "Detalle" }, "designed"], [{ en: "Library", es: "Biblioteca" }, "designed"], [{ en: "Home", es: "Inicio" }, "designed"], [{ en: "Ratings", es: "Calificaciones" }, "next"]],
+        // Search and Game Detail are the features' names, as the repo and the case's Spanish prose cite them (Alan)
+        steps: [[{ en: "Search", es: "Search" }, "done"], [{ en: "Game Detail", es: "Game Detail" }, "designed"], [{ en: "Library", es: "Biblioteca" }, "designed"], [{ en: "Home", es: "Inicio" }, "designed"], [{ en: "Ratings", es: "Calificaciones" }, "next"]],
         goal: { en: "On Google Play", es: "En Google Play" }
       },
       // The learning path lives on the project it proves: the case study draws it whole, in its own section (#path);

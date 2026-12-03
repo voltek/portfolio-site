@@ -17,6 +17,8 @@
   .mast nav a[aria-current="true"]{border-bottom-color:var(--on-field)}
   .mast .full{font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--field-rule);border-radius:4px;padding:6px 12px;white-space:nowrap}
   .mast .full:hover{border-color:var(--go)}
+  /* a case's Contact, once the page reaches it: the box in the ink the sections' current line takes */
+  .mast .full[aria-current="true"]{border-color:var(--on-field);box-shadow:inset 0 -2px 0 var(--on-field)}
   .full .short{display:none}
   .theme{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:999px;border:1.5px solid var(--field-rule);background:none;color:var(--on-field);cursor:pointer}
   .theme:hover{border-color:var(--go)}
