@@ -1,7 +1,7 @@
 // Cartoon (cartoon.html): the parts of src/cartoon.html that come from the data. Each key fills a {{@key}} of the template.
 // Everything the prototype drew in the browser is drawn here: every episode card (the remote only switches which one
 // shows), the strip, the skills place matrix, the title card's rays and color bars.
-const { C, tr, esc, landingStatus, skillName, skillRows, calc, matrix, text, calcData, stackHtml, head, srcset, status, ICON, cvMenu } = require("./common.js");
+const { initials: mono, C, tr, esc, landingStatus, skillName, skillRows, calc, matrix, text, calcData, stackHtml, head, srcset, status, ICON, cvMenu } = require("./common.js");
 const IMG = require("../../lib/images.js");
 
 /* ---------- props: one painted object per episode, its title lettered on it (show.prop in the data) ---------- */
@@ -128,7 +128,7 @@ module.exports = ctx => {
   const { data, now } = ctx, cp = data.copy, p = data.profile, ui = cp.experience.cartoonUi;
   const live = data.work.findLast(w => w.status === "in-progress"); // "Now showing": the newest build; none = the section and its link leave
   const [first, ...rest] = p.name.split(" ");
-  const initials = first[0] + rest.join(" ")[0];
+  const initials = mono(p.name);
   const STATUS = { "in-progress": [cp.experience.kind["in-progress"], "var(--wip)"], completed: [cp.experience.kind.completed, "var(--done)"] };
   const chip = s => `<span class="chip"><i style="background:${STATUS[s][1]}" aria-hidden="true"></i>${esc(STATUS[s][0])}</span>`;
   const cardlinks = l => l ? `<p class="cardlinks">${l.caseStudy ? `<a class="go" href="${esc(l.caseStudy)}">${esc(cp.experience.links.caseStudy)}</a>` : ""}<a href="${esc(l.repo)}">${ICON.github}${esc(cp.experience.links.repo)}</a></p>` : "";

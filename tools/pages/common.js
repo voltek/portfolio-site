@@ -54,6 +54,9 @@ const calc = {
     return w.end == null ? `<span data-calc="years-short" data-ids="${w.id}">${v}</span>` : v; }
 };
 
+// "AH": the bar's mark where the name does not fit (Cartoon on phones, Quick's world at the narrowest)
+const initials = name => { const [first, ...rest] = name.split(" "); return first[0] + rest.join(" ")[0]; };
+
 // A roadmap step's status on the landing: "designed" is drawn as "next" there; only the case tells them apart.
 const landingStatus = s => s === "designed" ? "next" : s;
 
@@ -197,4 +200,4 @@ const cvMenu = (ctx, cls, stroke) => { const cta = ctx.data.copy.cta;
 const pathCount = (copy, L) => { const count = s => L.blocks.filter(b => b.status === s).length, now = count("now");
   return tr(now ? copy.path.line : copy.path.lineNone).replace("{done}", count("done")).replace("{now}", now).replace("{total}", L.blocks.length); };
 
-module.exports = { LANGS, lang, withLang, pageUrl, shareFile, pathCount, CV_FILES, cvMenu, C, tr, esc, landingStatus, skillName, skillRows, md, stackLine, stackHtml, context, open, lapseOf, calc, matrix, text, calcData, head, fillTemplate, srcset, status, ICON };
+module.exports = { initials, LANGS, lang, withLang, pageUrl, shareFile, pathCount, CV_FILES, cvMenu, C, tr, esc, landingStatus, skillName, skillRows, md, stackLine, stackHtml, context, open, lapseOf, calc, matrix, text, calcData, head, fillTemplate, srcset, status, ICON };

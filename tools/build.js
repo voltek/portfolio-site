@@ -6,7 +6,7 @@
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
 const root = path.join(__dirname, ".."), out = path.join(root, "_site");
 const data = require(path.join(root, "data", "portfolio.js"));
-const { C, LANGS, withLang, esc, pageUrl, context, fillTemplate } = require("./pages/common.js");
+const { C, LANGS, withLang, initials, esc, pageUrl, context, fillTemplate } = require("./pages/common.js");
 const { printCv } = require("./cv.js");
 
 const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || "").split("=")[1];
@@ -47,7 +47,7 @@ for (const l of LANGS) withLang(l, () => {
   const ctx = context(data, now);
   for (const p of PAGES) {
     const f = dirOf(l) + p.file;
-    const html = fillTemplate(fs.readFileSync(path.join(root, p.template), "utf8"), data, { ...p.render(ctx), lang: l, twin: twin(l, p.file) }, f);
+    const html = fillTemplate(fs.readFileSync(path.join(root, p.template), "utf8"), data, { initials: esc(initials(data.profile.name)), ...p.render(ctx), lang: l, twin: twin(l, p.file) }, f);
     fs.writeFileSync(path.join(out, f), l === "en" ? html : html.replace(SHARED, "$1../"));
     BUILT.push(f);
   }
