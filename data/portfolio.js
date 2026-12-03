@@ -19,7 +19,7 @@
     name: "Alan Hernández",
     alternateName: "Alan Hernandez", // JSON-LD, so a search without the accent finds it too
     title: { en: "Senior Android Developer", es: "Senior Android Developer" },
-    status: "Open to work · Mexico City (UTC−6) · remote or relocation",
+    status: { en: "Open to work · Mexico City (UTC−6) · remote or relocation", es: "Disponible · Ciudad de México (UTC−6) · remoto o reubicación" },
     timeZone: "America/Mexico_City", // the live clock after "(UTC−6)" in the hero pill (computed in the browser)
     email: "hello@alanhernandez.dev", // forwards to Alan's Gmail, which is never published
     links: {
@@ -28,7 +28,7 @@
       site: "https://alanhernandez.dev/" // canonical address, sitemap and share previews
     },
     // the phone lives only in the CV Alan sends himself, never in this public file (phase 7)
-    photo: { src: "assets/alan.png", alt: "Portrait of Alan Hernández" },
+    photo: { src: "assets/alan.png", alt: { en: "Portrait of Alan Hernández", es: "Retrato de Alan Hernández" } },
     // the same shot cut out (transparent): Quick's hero and Cartoon's sticker. Its alpha under 8 is zeroed: faint specks
     // that Cartoon's drop-shadows would turn black (tools/images.js keeps a zero alpha at zero)
     cutout: { src: "assets/alan-cutout.png" },
@@ -38,18 +38,19 @@
     // image marks only what is Alan's (Alan, 12-02).
     share: { line: { en: "AI agents inside **a harness I designed**", es: "agentes de IA dentro de **un harness que yo diseñé**" } },
     lede: {
-      quick: "{careerYears}+ years of Android client apps in banking, telecom and consumer products. In 2026 I wrote a modern Android app by hand; now I build the next one with **AI agents inside a harness I designed**: rules and checks they can't skip.",
+      quick: { en: "{careerYears}+ years of Android client apps in banking, telecom and consumer products. In 2026 I wrote a modern Android app by hand; now I build the next one with **AI agents inside a harness I designed**: rules and checks they can't skip.", es: "{careerYears}+ años de apps Android cliente en banca, telecom y productos de consumo. En 2026 escribí a mano una app Android moderna; ahora construyo la siguiente con **agentes de IA dentro de un harness que yo diseñé**: reglas y controles que no pueden saltarse." },
       // the lede's first idea; the AI pill under it carries the AI phrase
       cartoon: { en: "{careerYears}+ years of Android client apps · banking, telecom and consumer products", es: "{careerYears}+ años de apps Android cliente · banca, telecom y productos de consumo" }
     },
     contact: {
       quick: "Let's talk.",
-      cartoon: "So once again, the episode ends… and the next one begins with **your team!**",
-      body: "Looking for Senior Android or Android + AI roles. Available now, for remote work or relocation, based in Mexico City (UTC−6): full overlap with US hours and European afternoons." //  : the time zone never sits alone on a line
+      // after the Powerpuff Girls' sign-off, in each language's wording (Alan): he is the one joining the reader's team
+      cartoon: { en: "So once again, the day is saved, thanks to… **the newest member of your team!**", es: "Y una vez más, todo está bajo control, gracias a… **¡el nuevo integrante de tu equipo!**" },
+      body: { en: "Looking for Senior Android or Android + AI roles. Available now, for remote work or relocation, based in Mexico City (UTC−6): full overlap with US hours and European afternoons.", es: "Busco puestos de Senior Android o Android + IA. Disponible de inmediato, para trabajo remoto o reubicación, desde Ciudad de México (UTC−6): coincidencia total con el horario de EE. UU. y las tardes de Europa." } //  : the time zone never sits alone on a line
     },
     education: {
       degree: { en: "Computer Systems Engineering", es: "Ingeniería en Sistemas Computacionales" },
-      school: "Universidad de Cuautitlán Izcalli",
+      school: { en: "Universidad de Cuautitlán Izcalli", es: "Universidad de Cuautitlán Izcalli" },
       start: "2013", end: "2016" // no degree status, on the site or the CV
     },
     languages: [
@@ -65,7 +66,7 @@
       name: "Globant", start: "2020-02", end: "2026-05-21",
       role: { en: "Senior Android Developer", es: "Senior Android Developer" },
       place: { en: "Mexico City", es: "Ciudad de México" }, // CV
-      note: "**{lapse} in total**, across the two clients below"
+      note: { en: "**{lapse} in total**, across the two clients below", es: "**{lapse} en total**, entre los dos clientes de abajo" }
     },
     // its own agency work, then a full-time assignment to América Móvil (Claro Drive)
     ironbit: {
@@ -218,7 +219,7 @@
           files: ["repo:.github/workflows/gate.yml", "repo:.github/workflows/commits.yml"],
           es: { label: "Controles que ningún agente puede saltarse", note: "build, tests, lint y reglas de commit en cada PR, tras una protección de rama que también me obliga a mí" } },
       ],
-      source: "Checked against the public repo, {pinDate}",
+      source: { en: "Checked against the public repo, {pinDate}", es: "Verificado con el repo público, {pinDate}" },
       // where the app goes next (status: "done" · "now" · "designed" · "next"; designed = an approved mockup, drawn as next
       // on the landing); the pin lands before the first step not done
       roadmap: {
@@ -270,7 +271,7 @@
             note: { en: "Where the whole path leads", es: "Adonde lleva toda la ruta" } }
         ]
       },
-      cartoon: { title: ["RULES OF", "THE GAME"], prop: "marquee", record: "The record so far!" }
+      cartoon: { title: ["RULES OF", "THE GAME"], prop: "marquee", record: { en: "The record so far!", es: "¡El récord hasta ahora!" } }
     }
   ],
 
@@ -285,34 +286,34 @@
     { name: "Kotlin", level: "core", at: ["gs", "mn", "ob", "cb", { id: "ag", end: "2017-12" }] }, // none in 2018–19
     { name: "Java", level: "core", at: ["ob", "cb", "cd", "ag", "et"] },
     { name: "Android SDK", level: "core", at: ["gs", "mn", "ob", "cb", "cd", "ag", "et"] },
-    { name: "Retrofit · REST APIs", level: "core", at: ["gs", "mn", "ob", "cb", "cd", "ag", "et"], note: "REST APIs at every client job. In GameStack, IGDB queries written in its Apicalypse language" },
+    { name: "Retrofit · REST APIs", level: "core", at: ["gs", "mn", "ob", "cb", "cd", "ag", "et"], note: { en: "REST APIs at every client job. In GameStack, IGDB queries written in its Apicalypse language", es: "REST APIs en todos los trabajos para clientes. En GameStack, consultas a IGDB escritas en su lenguaje Apicalypse" } },
     { name: "Jetpack Compose", level: "strong", at: ["gs", "mn"] },
-    { name: "Coroutines", level: "strong", at: ["gs", "mn", "ob"], note: "In my own builds, a search where each new query cancels the one running (GameStack) and tests on a test dispatcher in both; at Openbank, simple use inside an existing codebase" },
+    { name: "Coroutines", level: "strong", at: ["gs", "mn", "ob"], note: { en: "In my own builds, a search where each new query cancels the one running (GameStack) and tests on a test dispatcher in both; at Openbank, simple use inside an existing codebase", es: "En mis proyectos, una búsqueda en la que cada consulta nueva cancela la que está en curso (GameStack) y pruebas con un test dispatcher en ambos; en Openbank, uso sencillo dentro de una base de código existente" } },
     { name: "Flow", level: "strong", at: ["gs", "mn"] },
-    { name: "MVI · MVVM", level: "strong", at: ["gs", "mn"], note: "MVI in GameStack, MVVM in ModernNotes" },
-    { name: "Testing", cv: "Testing (JUnit, MockK, Turbine)", level: "strong", at: ["gs", "mn", "cb", { id: "ob", part: true }], note: "JUnit, MockK, Turbine and coroutines-test in both builds, MockWebServer in ModernNotes, Robolectric screen tests in GameStack; unit tests at Citibanamex and, now and then, at Openbank" },
+    { name: "MVI · MVVM", level: "strong", at: ["gs", "mn"], note: { en: "MVI in GameStack, MVVM in ModernNotes", es: "MVI en GameStack, MVVM en ModernNotes" } },
+    { name: "Testing", cv: "Testing (JUnit, MockK, Turbine)", level: "strong", at: ["gs", "mn", "cb", { id: "ob", part: true }], note: { en: "JUnit, MockK, Turbine and coroutines-test in both builds, MockWebServer in ModernNotes, Robolectric screen tests in GameStack; unit tests at Citibanamex and, now and then, at Openbank", es: "JUnit, MockK, Turbine y coroutines-test en ambos proyectos, MockWebServer en ModernNotes y pruebas de pantalla con Robolectric en GameStack; pruebas unitarias en Citibanamex y, de vez en cuando, en Openbank" } },
     { name: "Hilt", level: "strong", at: ["gs", "mn"] },
-    { name: "Gradle", level: "strong", at: ["gs", "mn"], note: "Version catalogs and KSP in both builds", pages: false },
+    { name: "Gradle", level: "strong", at: ["gs", "mn"], note: { en: "Version catalogs and KSP in both builds", es: "Version catalogs y KSP en ambos proyectos" }, pages: false },
     { name: "Room", level: "strong", at: ["mn"] },
     { name: "DataStore", level: "strong", at: ["mn"] },
     { name: "Material 3", level: "strong", at: ["gs", "mn"], pages: false },
-    { name: "Clean Architecture", level: "strong", at: ["gs", "mn", "cb"], note: "Designed by hand in ModernNotes and kept in GameStack; at Citibanamex, inside an existing codebase" },
+    { name: "Clean Architecture", level: "strong", at: ["gs", "mn", "cb"], note: { en: "Designed by hand in ModernNotes and kept in GameStack; at Citibanamex, inside an existing codebase", es: "Diseñada a mano en ModernNotes y mantenida en GameStack; en Citibanamex, dentro de una base de código existente" } },
     { name: "Navigation Compose", level: "strong", at: ["gs", "mn"], pages: false },
-    { name: "Compose & Views interop", level: "strong", at: ["ob"], len: false, note: "At Openbank, Compose modules from other teams inside an app with XML Views" },
-    { name: "Architecture decisions · ADRs", level: "strong", at: ["gs"], note: "Decisions recorded as ADRs in GameStack, each naming what enforces it" },
+    { name: "Compose & Views interop", level: "strong", at: ["ob"], len: false, note: { en: "At Openbank, Compose modules from other teams inside an app with XML Views", es: "En Openbank, módulos Compose de otros equipos dentro de una app con vistas XML" } },
+    { name: "Architecture decisions · ADRs", level: "strong", at: ["gs"], note: { en: "Decisions recorded as ADRs in GameStack, each naming what enforces it", es: "Decisiones registradas como ADRs en GameStack, cada una diciendo qué la hace cumplir" } },
     { name: "kotlinx.serialization", level: "strong", at: ["gs", "mn"], pages: false },
     { name: "Coil", level: "strong", at: ["gs"], pages: false },
-    { name: "Git", level: "strong", at: ["gs", "mn", "ob", "cb", "cd", "ag", "et"], note: "At every job; in GameStack, pull requests behind branch protection", pages: false },
-    { name: "Agentic engineering · Claude Code", level: "strong", ai: true, at: ["gs"], note: "Claude Code agents build inside a harness I designed, with a human in the loop: I confirm every review triage and every merge. In ModernNotes, AI never wrote the code" },
+    { name: "Git", level: "strong", at: ["gs", "mn", "ob", "cb", "cd", "ag", "et"], note: { en: "At every job; in GameStack, pull requests behind branch protection", es: "En todos los trabajos; en GameStack, pull requests tras una protección de rama" }, pages: false },
+    { name: "Agentic engineering · Claude Code", level: "strong", ai: true, at: ["gs"], note: { en: "Claude Code agents build inside a harness I designed, with a human in the loop: I confirm every review triage and every merge. In ModernNotes, AI never wrote the code", es: "Los agentes de Claude Code construyen dentro de un harness que yo diseñé, con human in the loop: yo confirmo cada triage de revisión y cada merge. En ModernNotes, la IA nunca escribió el código" } },
     { name: "Spec-Driven Development", cv: "Spec-Driven Development (OpenSpec)", level: "strong", ai: true, at: ["gs"], note: { en: "A living product requirements document (PRD) and OpenSpec, each scenario naming what verifies it, a drift checklist and session checkpoints, from my learning path, applied in GameStack", es: "Un documento vivo de requisitos del producto (PRD) y OpenSpec, donde cada escenario dice qué lo verifica, un checklist de drift y checkpoints de sesión, de mi ruta de aprendizaje, aplicados en GameStack" } },
-    { name: "AI code review loops", level: "strong", ai: true, at: ["gs"], note: "Capped review rounds per branch, every finding triaged in a table I confirm, then one Codex round on the pull request" },
-    { name: "Harness engineering", cv: "Harness engineering (CLAUDE.md, path-scoped rules, Agent Skills, hooks, permissions, CI gates)", level: "strong", ai: true, at: ["gs"], note: "CLAUDE.md and rules loaded by path, Skills, hooks, permissions and two required CI checks" },
+    { name: "AI code review loops", level: "strong", ai: true, at: ["gs"], note: { en: "Capped review rounds per branch, every finding triaged in a table I confirm, then one Codex round on the pull request", es: "Rondas de revisión con tope por rama, cada hallazgo clasificado en una tabla que yo confirmo y, después, una ronda de Codex en el pull request" } },
+    { name: "Harness engineering", cv: "Harness engineering (CLAUDE.md, path-scoped rules, Agent Skills, hooks, permissions, CI gates)", level: "strong", ai: true, at: ["gs"], note: { en: "CLAUDE.md and rules loaded by path, Skills, hooks, permissions and two required CI checks", es: "CLAUDE.md y reglas que se cargan por ruta, Skills, hooks, permisos y dos checks de CI obligatorios" } },
     { name: "Using subagents and MCP servers", level: "familiar", ai: true, at: [], pages: false }, // used, none built: never without "using"
-    { name: "CI · GitHub Actions", level: "familiar", at: ["gs"], note: "Two required checks on every GameStack PR: build, test and lint; and the commit, title and branch rules" },
-    { name: "Code review", level: "familiar", at: ["gs", { id: "ob", part: true }, { id: "cb", part: true }, { id: "cd", part: true }], len: false, note: "Every GameStack pull request before it merges; teammates' pull requests now and then at Globant (Citibanamex, Openbank) and Claro Drive" },
+    { name: "CI · GitHub Actions", level: "familiar", at: ["gs"], note: { en: "Two required checks on every GameStack PR: build, test and lint; and the commit, title and branch rules", es: "Dos checks obligatorios en cada PR de GameStack: build, tests y lint; y las reglas de commits, títulos y ramas" } },
+    { name: "Code review", level: "familiar", at: ["gs", { id: "ob", part: true }, { id: "cb", part: true }, { id: "cd", part: true }], len: false, note: { en: "Every GameStack pull request before it merges; teammates' pull requests now and then at Globant (Citibanamex, Openbank) and Claro Drive", es: "Cada pull request de GameStack antes del merge; pull requests de compañeros de vez en cuando en Globant (Citibanamex, Openbank) y Claro Drive" } },
     { name: "Firebase Analytics · Crashlytics", level: "familiar", at: ["ag"] },
     { name: "Google Maps · Places", level: "familiar", at: ["ag"] },
-    { name: "Robolectric", level: "familiar", at: ["gs"], note: "Screen tests in GameStack", pages: false },
+    { name: "Robolectric", level: "familiar", at: ["gs"], note: { en: "Screen tests in GameStack", es: "Pruebas de pantalla en GameStack" }, pages: false },
     { name: "Dagger 2", level: "core", legacy: true, at: ["ob", "cd", { id: "ag", part: true }], note: { en: "Also in the agency apps, toward the end. Citibanamex wired its dependencies by hand", es: "También en las apps de la agencia, hacia el final. En Citibanamex las dependencias se conectaban a mano" } },
     { name: "RxJava", level: "familiar", legacy: true, at: ["cb", "cd"] },
     { name: "SQLite · Realm", level: "familiar", legacy: true, at: ["ag", "et"], note: { en: "SQLite by hand for offline catalogs at Estrategia; Realm in the agency apps", es: "SQLite a mano para catálogos sin conexión en Estrategia; Realm en las apps de la agencia" } },
@@ -350,8 +351,12 @@
       what: { en: "The site and the pipeline that prints this CV, all code written by AI agents inside a harness I designed and kept refining. I directed the work, proposing changes and choosing among theirs, and approved every text and merge; nothing merges without its CI checks.", es: "El sitio y el pipeline que imprime este CV, con todo el código escrito por agentes de IA dentro de un harness que yo diseñé y fui afinando. Yo dirigí el trabajo, propuse cambios, elegí entre los suyos y aprobé cada texto y cada merge; nada entra sin pasar sus checks de CI." }
     },
     kind: { project: { en: "Own build", es: "Proyecto propio" }, "in-progress": { en: "In progress", es: "En curso" }, completed: { en: "Completed", es: "Completado" } },
-    // skill, stack and place names that change in Spanish; every other one is written alike (technical terms stay in English, Alan)
+    // skill, stack and place names that change in Spanish; every other one is written alike (technical terms stay in
+    // English, Alan). One of 4+ words written alike is listed with itself, so check-data counts it as done.
     terms: {
+      "Retrofit · REST APIs": "Retrofit · REST APIs", "Testing (JUnit, MockK, Turbine)": "Testing (JUnit, MockK, Turbine)",
+      "Agentic engineering · Claude Code": "Agentic engineering · Claude Code", "CI · GitHub Actions": "CI · GitHub Actions",
+      "Firebase Analytics · Crashlytics": "Firebase Analytics · Crashlytics", "Google Maps · Places": "Google Maps · Places",
       "Harness engineering (CLAUDE.md, path-scoped rules, Agent Skills, hooks, permissions, CI gates)": "Harness engineering (CLAUDE.md, path-scoped rules, Agent Skills, hooks, permisos, controles de CI)",
       "AI code review loops": "Ciclos de code review con IA",
       "Using subagents and MCP servers": "Uso de subagents y servidores MCP",
@@ -366,15 +371,15 @@
     ]
   },
 
-  // Page copy that is not about one entry. Site only, so English strings until the site in Spanish.
+  // Page copy that is not about one entry.
   copy: {
     page: {
       title: {
-        quick: "Alan Hernández · Senior Android Developer",
+        quick: { en: "Alan Hernández · Senior Android Developer", es: "Alan Hernández · Senior Android Developer" },
         cartoon: { en: "Alan Hernández · Senior Android Developer · Cartoon version", es: "Alan Hernández · Senior Android Developer · Versión caricatura" },
-        cv: "Alan Hernández · CV"
+        cv: { en: "Alan Hernández · CV", es: "Alan Hernández · CV" }
       },
-      description: "Senior Android Developer in Mexico City: {careerYears}+ years of client apps in banking, telecom and consumer products, now building with AI agents inside a harness I designed."
+      description: { en: "Senior Android Developer in Mexico City: {careerYears}+ years of client apps in banking, telecom and consumer products, now building with AI agents inside a harness I designed.", es: "Senior Android Developer en Ciudad de México: {careerYears}+ años de apps cliente en banca, telecom y productos de consumo; ahora construyo con agentes de IA dentro de un harness que yo diseñé." }
     },
     nav: {
       quick: ["Now building", "Skills", "Experience", "Contact"],
@@ -406,42 +411,42 @@
     },
     // home: Cartoon's name link reads "Alan Hernández, back to top", the visible name and then this
     aria: {
-      primary: "Primary", menu: "Menu", toLight: "Switch to light mode", toDark: "Switch to dark mode",
+      primary: "Primary", menu: "Menu", toLight: { en: "Switch to light mode", es: "Cambiar a modo claro" }, toDark: { en: "Switch to dark mode", es: "Cambiar a modo oscuro" },
       home: "back to top", stack: "Current stack", copyEmail: "Copy email address",
-      episodes: "All episodes, newest first", viewLarger: "View larger: ", close: "Close",
+      episodes: { en: "All episodes, newest first", es: "Todos los episodios, del más nuevo al más antiguo" }, viewLarger: "View larger: ", close: "Close",
       skip: "Skip to content", yes: "Yes"
     },
     education: { quick: "Education and languages", cartoon: "Education", languages: "Languages" },
     skills: {
-      intro: "Grouped by how well I know them, with AI and XML Views in rows of their own.",
+      intro: { en: "Grouped by how well I know them, with AI and XML Views in rows of their own.", es: "Agrupadas según cuánto las domino, con la IA y las vistas XML en filas aparte." },
       levels: {
-        core: ["Core", "My foundation, with years of use"],
-        strong: ["Strong", "Confident with it, in client apps or in my own builds"],
-        ai: ["AI-assisted development", "Strong, with Claude Code agents in GameStack"], // the row of every ai: true skill
-        familiar: ["Familiar", "Working knowledge, from hands-on use"],
-        legacy: ["Apps with XML Views", "Patterns and libraries of the apps built before Compose"]
+        core: ["Core", { en: "My foundation, with years of use", es: "Mi base, con años de uso" }],
+        strong: ["Strong", { en: "Confident with it, in client apps or in my own builds", es: "Las manejo con confianza, en apps para clientes o en mis proyectos" }],
+        ai: ["AI-assisted development", { en: "Strong, with Claude Code agents in GameStack", es: "Sólidas, con agentes de Claude Code en GameStack" }], // the row of every ai: true skill
+        familiar: ["Familiar", { en: "Working knowledge, from hands-on use", es: "Conocimiento práctico, de haberlas usado" }],
+        legacy: [{ en: "Apps with XML Views", es: "Apps con vistas XML" }, { en: "Patterns and libraries of the apps built before Compose", es: "Patrones y librerías de las apps anteriores a Compose" }]
       },
-      toggle: "See where I used each one",
+      toggle: { en: "See where I used each one", es: "Ver dónde usé cada una" },
       hide: "Hide detail", // the same button while the detail is open, held under the bar
-      legend: { own: "Own builds", client: "Client work", part: "Some of the time" }
+      legend: { own: "Own builds", client: "Client work", part: { en: "Some of the time", es: "Parte del tiempo" } }
     },
     experience: {
-      heading: { quick: "Experience", cartoon: ["Experience · newest first", "Episode guide"] },
+      heading: { quick: "Experience", cartoon: [{ en: "Experience · newest first", es: "Experiencia · lo más nuevo primero" }, "Episode guide"] },
       intro: {
-        quick: "Newest first: my own builds, where Compose, MVI/MVVM and AI agents come in, then {careerYears}+ years of client apps, from Java to Kotlin.",
-        cartoon: "Season 2 is my own builds, where Compose, MVI/MVVM and AI agents come in. Season 1 is {careerYears}+ years of client apps, from Java to Kotlin."
+        quick: { en: "Newest first: my own builds, where Compose, MVI/MVVM and AI agents come in, then {careerYears}+ years of client apps, from Java to Kotlin.", es: "Lo más nuevo primero: mis proyectos, donde entran Compose, MVI/MVVM y los agentes de IA, y luego {careerYears}+ años de apps para clientes, de Java a Kotlin." },
+        cartoon: { en: "Season 2 is my own builds, where Compose, MVI/MVVM and AI agents come in. Season 1 is {careerYears}+ years of client apps, from Java to Kotlin.", es: "La temporada 2 son mis proyectos, donde entran Compose, MVI/MVVM y los agentes de IA. La temporada 1 son {careerYears}+ años de apps para clientes, de Java a Kotlin." }
       },
-      groups: { own: "Own builds", client: "Client work", ownCartoon: "Season 2 · Own builds", clientCartoon: "Season 1 · Client work" },
+      groups: { own: "Own builds", client: "Client work", ownCartoon: { en: "Season 2 · Own builds", es: "Temporada 2 · Proyectos propios" }, clientCartoon: { en: "Season 1 · Client work", es: "Temporada 1 · Trabajo para clientes" } },
       cartoonUi: { newer: "Newer", playAll: "Play all", pause: "Pause", older: "Older", next: "Next episodes", wholePath: { en: "The whole path", es: "El camino completo" }, here: "I'm here", goal: "Goal", inProduction: "in production",
         // the episode card: "Episode 6 · Season 2", "ALAN in" (the first name, then starIn), its credits;
         // nowKick sits over "Now showing"
         episode: "Episode", season: "Season", starIn: "in", about: "about", at: "at", highlights: "Episode highlights",
         credits: { studio: "Studio", dates: "Dates", total: "Total", featuring: "Featuring" },
-        nowKick: "What I'm building now" },
+        nowKick: { en: "What I'm building now", es: "Lo que construyo ahora" } },
       kind: { project: "Own build", "in-progress": "In progress", completed: "Completed" },
       since: "since", // Quick, Now building: "Own build · since Jul 2026"
       links: { caseStudy: "Case study", repo: "GitHub repo" },
-      shotsNote: "Real screens from the app. Select one to see it full size." // Cartoon
+      shotsNote: { en: "Real screens from the app. Select one to see it full size.", es: "Capturas reales de la app. Elige una para verla en grande." } // Cartoon
     },
     path: {
       // Quick, a card with a learning path: {done} and {now} count its blocks, {total} all of them, the goal too;
@@ -456,18 +461,18 @@
     // A section a case leaves out takes its label out of the bar too.
     case: {
       nav: { overview: "Overview", why: "Why", architecture: "Architecture", decisions: "Decisions", tests: "Tests", ai: "AI", missing: "What’s missing", path: { en: "Learning path", es: "Ruta de aprendizaje" }, next: { en: "What’s next", es: "Qué sigue" } },
-      h: { why: "Why it exists", architecture: "Architecture", decisions: "Key decisions", tests: "Tests", ai: "How AI was used", missing: "What went wrong, what is missing", path: { en: "The learning path", es: "La ruta de aprendizaje" }, next: { en: "What comes next", es: "Lo que viene" } },
+      h: { why: "Why it exists", architecture: "Architecture", decisions: "Key decisions", tests: "Tests", ai: { en: "How AI was used", es: "Cómo se usó la IA" }, missing: { en: "What went wrong, what is missing", es: "Qué salió mal y qué falta" }, path: { en: "The learning path", es: "La ruta de aprendizaje" }, next: { en: "What comes next", es: "Lo que viene" } },
       // How AI was used: the stages by actor, then the harness piece by piece (ai.harness in the case file)
       aiStages: { en: "How a change moves", es: "Cómo avanza un cambio" }, harness: { h: { en: "The harness, piece by piece", es: "El harness, pieza por pieza" },
         kinds: { blocks: { name: { en: "Blocks", es: "Bloquea" }, def: { en: "A hook, a deny rule or a required check stops it.", es: "Lo detiene un hook, una regla deny o un check obligatorio." } }, waits: { name: { en: "Waits for me", es: "Me espera" }, def: { en: "It needs my yes: a permission rule holds pull requests, instructions hold the rest.", es: "Necesita mi visto bueno: una regla de permisos sostiene los pull requests; instrucciones, lo demás." } }, guides: { name: { en: "Guides", es: "Guía" }, def: { en: "The agents read it, and can miss it.", es: "Los agentes lo leen, y pueden pasarlo por alto." } } } },
       decisionCols: ["Decision", "Instead of", "Why", "Cost", "Code"],
       back: "All work", glance: "At a glance", stack: "Stack", harnessTag: { en: "Harness", es: "Harness" }, demo: "Demo", walk: "Read the code", next: "Next case",
-      pin: "Each name opens its file.",
-      commit: "Code links point to commit {commit} ({date}).",
+      pin: { en: "Each name opens its file.", es: "Cada nombre abre su archivo." },
+      commit: { en: "Code links point to commit {commit} ({date}).", es: "Los enlaces al código apuntan al commit {commit} ({date})." },
       readme: "README",
       title: "{name} case study",
       aria: { play: { en: "Play the demo", es: "Reproducir la demo" }, screens: "Screens", prevScreens: "Previous screens", nextScreens: "Next screens", viewLarger: "View larger: ",
-        prevScreen: "Previous screen", nextScreen: "Next screen", screen: "Screen", hash: "Link to this section: ", decisions: "Key decisions",
+        prevScreen: "Previous screen", nextScreen: "Next screen", screen: "Screen", hash: { en: "Link to this section: ", es: "Enlace a esta sección: " }, decisions: "Key decisions",
         pager: "Case studies" }
     }
   }

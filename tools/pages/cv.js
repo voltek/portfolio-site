@@ -45,7 +45,7 @@ module.exports = ({ data, now, careerYears }, lang, { phone, fullName } = {}) =>
 
   const projects = newest.filter(w => w.type === "project").map(w => entry(w, "own",
     `${esc(t(cv.kind.project))} · ${esc(t(cv.kind[w.status]))}${w.links && w.links.repo ? DOT + link(w.links.repo) : ""}`,
-    (w.proof || []).filter(r => r.es && r.on.includes("quick")).map(r => lang === "es" ? r.es : r).map(r => C.fill(`**${r.label}**: ${r.note}`, { careerYears, pin: w.pin, updated: w.learningPath && w.learningPath.updated }))));
+    (w.proof || []).filter(r => r.es && r.on.includes("quick")).map(r => lang === "es" ? r.es : r).map(r => C.fill(`**${r.label}**: ${r.note}`, { careerYears, pin: w.pin, updated: w.learningPath && w.learningPath.updated, lang }))));
 
   // this site, after the builds: one line of what it is, no dates, highlights or stack (it is proof of the method, not web skill)
   const site = cv.thisSite;
@@ -75,7 +75,7 @@ ${jobs.filter(x => x.employer === w.employer).map(job).join("\n")}
     `<section>${h("projects")}${projects.join("\n")}</section>`,
     `<section>${h("experience")}${experience.filter(Boolean).join("\n")}</section>`,
     `<section class="how">${h("how")}${bullets(cv.how.map(t))}</section>`,
-    `<div class="last"><section>${h("education")}<p>${esc(t(ed.degree))} · ${esc(ed.school)} · ${ed.start}–${ed.end}</p></section>`,
+    `<div class="last"><section>${h("education")}<p>${esc(t(ed.degree))} · ${esc(t(ed.school))} · ${ed.start}–${ed.end}</p></section>`,
     `<section>${h("languages")}<p>${p.languages.map(l => `${esc(t(l.name))}, ${esc(t(l.level))}`).join(" · ")}</p></section></div>`
   ].join("\n");
   return { body, lang };

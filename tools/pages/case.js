@@ -47,7 +47,7 @@ module.exports = (cs, ctx) => {
   const links = (refs = []) => refs.length ? `<span class="files">${refs.map(f).map(l => `<a class="fl" href="${esc(l.href)}">${l.out ? ICON.github : I.code}<span>${esc(l.label)}</span></a>`).join("")}</span>` : "";
   const has = id => id === "overview" || cs[id] != null;
   // the line beside a section's title (decisions is a list, so its line is decisionsNote)
-  const h = (id, line = id === "decisions" ? cs.decisionsNote : cs[id].intro) => `<div class="head"><h2 id="${id}-h">${esc(cp.h[id])}<a class="hash" href="#${id}" aria-label="${esc(cp.aria.hash + en(cp.h[id]))}">#</a></h2>${line ? `<p>${tx(line)}</p>` : "<span></span>"}</div>`;
+  const h = (id, line = id === "decisions" ? cs.decisionsNote : cs[id].intro) => `<div class="head"><h2 id="${id}-h">${esc(cp.h[id])}<a class="hash" href="#${id}" aria-label="${esc(en(cp.aria.hash) + en(cp.h[id]))}">#</a></h2>${line ? `<p>${tx(line)}</p>` : "<span></span>"}</div>`;
   const repoLinks = `<div class="links"><a class="tlink" href="${esc(repo)}">${ICON.github}${esc(data.copy.experience.links.repo)}</a><a class="tlink" href="${esc(f(cs.readme).href)}">${ICON.doc}${esc(cp.readme)}</a></div>`;
 
   // the bar: the sections this case has, then Contact (outside the menu, in the template)
