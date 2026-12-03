@@ -1,5 +1,5 @@
-// No English text of data/ shows on a Spanish page: every text whose Spanish differs (tools/copy.js's pairs, the proof
-// rows' es, cv.terms) is looked for, as a whole phrase, in what each built es/ page shows and says (text, alt, aria-label,
+// No English text of data/ shows on a Spanish page: every text whose Spanish differs (tools/copy.js's pairs: the { en, es }
+// texts, the proof rows, cv.terms) is looked for, as a whole phrase, in what each built es/ page shows and says (text, alt, aria-label,
 // title, share tags). A text that only sits inside a name written alike in both languages ("Architecture" inside
 // "Clean Architecture") is not a miss. Run after the build: node --test "tests/*.test.js"
 const test = require("node:test"), assert = require("node:assert/strict");
@@ -11,10 +11,8 @@ const data = require(path.join(root, "data", "portfolio.js"));
 const cases = fs.readdirSync(path.join(root, "data", "cases")).filter(f => f.endsWith(".js")).map(f => require(path.join(root, "data", "cases", f)));
 const all = [data, ...cases].flatMap(o => texts(o));
 const english = all.filter(([, t]) => typeof t.es === "string" && t.es !== t.en).map(([p, t]) => [p, t.en]);
-for (const w of data.work) for (const r of w.proof || []) for (const k of ["label", "note"])
-  if (r.es && r.es[k] !== r[k]) english.push([`work[${w.id}].proof.${k}`, r[k]]);
 // what is written alike in both languages (names, and texts the same in both), longest first; a plain string with a
-// Spanish elsewhere (a proof row, a name in cv.terms) is not
+// Spanish elsewhere (a name in cv.terms) is not
 const translated = new Set(english.map(([, en]) => en));
 const alike = [...new Set(all.filter(([, t]) => t.es === undefined || t.es === t.en).map(([, t]) => t.en))]
   .filter(s => s.length >= 4 && !translated.has(s)).sort((a, b) => b.length - a.length);

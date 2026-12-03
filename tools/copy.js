@@ -23,9 +23,14 @@ function texts(o, p = "", key = "", out = []) {
   if (typeof o.en === "string" && "es" in o) { if (!CODE.has(key)) out.push([p, { en: o.en, es: o.es }]); return out; }
   // cv.terms maps an English name to its Spanish: each entry is one pair
   if (p === "cv.terms") { for (const [en, es] of Object.entries(o)) out.push([`${p}.${en}`, { en, es }]); return out; }
+  // a proof row keeps its strings plain with their Spanish beside them in es: { label, note }: each is one pair
+  const side = !Array.isArray(o) && o.es && typeof o.es === "object" && !Array.isArray(o.es) ? o.es : null;
   const named = Array.isArray(o) && o.every(x => x && typeof x === "object" && typeof x.id === "string");
-  for (const [k, v] of Object.entries(o))
+  for (const [k, v] of Object.entries(o)) {
+    if (side && k === "es") continue;
+    if (side && k in side && typeof v === "string") { out.push([`${p}.${k}`, { en: v, es: side[k] }]); continue; }
     texts(v, named ? `${p}[${v.id}]` : `${p}${p ? "." : ""}${k}`, Array.isArray(o) ? key : k, out);
+  }
   return out;
 }
 
