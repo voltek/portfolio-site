@@ -86,5 +86,7 @@ const kb = f => (fs.statSync(path.join(out, f)).size / 1024).toFixed(1) + " KB";
 console.log(`built _site/ against ${day} · data: ${summary}`);
 for (const p of PAGES) console.log(`  ${p.file.padEnd(16)} ${kb(p.file)}`);
 for (const f of cvs) console.log(`  ${f.file.padEnd(24)} ${f.pages} pages · ${f.kb} KB${f.long ? `  warn: ${f.long}` : ""}`);
+// a CV past its pages is never an error (tools/cv.js, MAX_PAGES): in the Action it shows on the pull request instead
+if (process.env.GITHUB_ACTIONS) for (const f of cvs.filter(f => f.long)) console.log(`::warning title=CV::${f.file}: ${f.long}`);
 if (missing.size) console.log(`not there yet (a page or file still to make):\n${[...missing].map(m => `  ${m}`).join("\n")}`);
 if (broken.size) { console.error(`broken (a local link or file that does not exist):\n${[...broken].map(m => `  ${m}`).join("\n")}`); process.exit(1); }
