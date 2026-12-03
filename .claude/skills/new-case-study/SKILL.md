@@ -20,6 +20,7 @@ This only orders the work; each step lives where it points. Point to headings, n
 5. **Landings:** not yet in `work` → `DATA.md` → *I started a project* (one entry feeds Quick and Cartoon). "Now
    building" and "Now showing" follow the newest project in progress on their own; if another one is still in progress,
    tell Alan it leaves "Now" and ask whether it stays in progress.
-6. **The page:** `DATA.md` → *New case study*; screens and video by *New app screenshots* and *New demo video*.
+6. **The page:** `DATA.md` → *New case study*; screens and video by *New app screenshots* and *New demo video*;
+   its share image by *The share images* (its `share.line` goes through step 4's copy stop).
 7. **Verify:** `node tools/build.js`; the `screenshots` skill on the case and on both landings (Quick and Cartoon move
    together). Then the PR as `CLAUDE.md` says.
