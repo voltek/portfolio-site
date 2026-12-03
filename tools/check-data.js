@@ -28,13 +28,10 @@ const bi = (t, where) => {
   if (t == null || typeof t !== "object") return err(`${where}: expected { en, es }`);
   if (!t.en) err(`${where}: missing en`);
 };
-// an { en } anywhere, the CV's or the site's, says its Spanish too; es null = pending
+// an { en } anywhere, the CV's or the site's, says its Spanish too: every page is built in Spanish under /es/
 const both = (o, where) => {
   if (!o || typeof o !== "object") return;
-  if (typeof o.en === "string") {
-    if (o.es === null) warn(`${where}: Spanish pending`);
-    else if (!o.es) err(`${where}: missing es (use null while pending)`);
-  }
+  if (typeof o.en === "string" && !o.es) err(`${where}: missing es (the /es/ pages draw it)`);
   for (const [k, v] of Object.entries(o)) both(v, where ? `${where}.${k}` : k);
 };
 both(data, "");
@@ -289,7 +286,9 @@ for (const { src, large } of IMG.sourcesOf(data)) {
 // share images (made by node tools/og.js): each one drawn from the inputs it has now
 const OG = require(path.join(root, "tools", "og.js"));
 const ogLock = fs.existsSync(path.join(root, OG.LOCK)) ? JSON.parse(fs.readFileSync(path.join(root, OG.LOCK), "utf8")) : {};
-for (const { out, print } of OG.shareImages(data)) if (ogLock[out] !== print) warn(`${out}: its data, screen or styles changed since it was made; run node tools/og.js`);
+// a text the images draw may be the one an error above names: report it, never stop here
+try { for (const { out, print } of OG.shareImages(data)) if (ogLock[out] !== print) warn(`${out}: its data, screen or styles changed since it was made; run node tools/og.js`); }
+catch (e) { err(`share images: ${e.message}`); }
 
 // page copy
 const walk = (o, k) => typeof o === "string" ? tokens(o, k) : o && typeof o === "object" && Object.entries(o).forEach(([kk, v]) => walk(v, `${k}.${kk}`));

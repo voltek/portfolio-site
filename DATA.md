@@ -10,9 +10,9 @@ numbers and "Now building" are computed (`lib/calc.js`); never type them. After 
 - **Dates:** `"2026-07"` (counts from the month's first day) or `"2026-07-15"`; `end: null` while ongoing. `work` stays
   oldest first: that order is the episode order.
 - **An English text written or changed brings its Spanish** in the same change: `{ en, es }`, also where only the site
-  shows it. A plain string is a site text still without Spanish; `es: null` means the Spanish still needs approval
-  (until then the Spanish CV shows the English). Every shown plain string is counted, whatever its length; names are
-  not (skills, stack and library items, people, employers, projects, source paths, files, code identifiers such as
+  shows it: the build draws every page in Spanish too, under `/es/`. A plain string is a site text still without
+  Spanish; Alan approves both languages together in the delivery note (`tools/copy.js`). Every shown plain string is
+  counted, whatever its length; names are not (skills, stack and library items, people, employers, projects, source paths, files, code identifiers such as
   `GetNotesUseCase`), and a name whose Spanish differs has it in `cv.terms` (one of 4+ words counts until it is
   listed there, with itself when written alike). `check-data` stops the build unless the
   count equals `SPANISH_DEBT`, so translating one lowers it in the same change; a text the same in both languages is

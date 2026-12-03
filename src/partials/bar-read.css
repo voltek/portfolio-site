@@ -45,5 +45,6 @@
     .full .long{display:none} .full .short{display:inline}
   }
   /* the narrowest phones (320 px): the name, the page's action, theme and menu still fit one line */
-  /* there the name gives way to "AH" (the hero shows it just below); the link's name stays the full name */
+  /* there the name gives way to "AH", on Quick (whose hero shows it just below) and the cases (whose bar has no room
+     for it either); the link's name stays the full name */
   @media (max-width:380px){ .who .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .who .ini{display:inline;font-size:17px;letter-spacing:.02em} .mast .who{font-size:14px} .mast .right{gap:6px} .mast{gap:8px} .mast .full{padding:6px 8px;font-size:13px} .theme{width:36px;height:36px} .menu{width:40px} }

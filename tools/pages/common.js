@@ -121,8 +121,8 @@ const head = (ctx, { title, file, themeColor, desc: own, type = "profile", perso
   const imgFile = shareFile(img || "assets/og.jpg");
   const image = site + imgFile + "?v=" + IMG.hashOf(require("path").join(__dirname, "..", "..", imgFile)).slice(0, 8);
   const person = {
-    "@context": "https://schema.org", "@type": "Person",
-    name: p.name, alternateName: p.alternateName, jobTitle: tr(p.title), url: pageUrl(site, "index.html"),
+    "@context": "https://schema.org", "@type": "Person", "@id": `${site}#person`, // one person in both languages
+    name: p.name, alternateName: p.alternateName, jobTitle: tr(p.title), url: site,
     image: site + IMG.copiesOf(p.photo.src).full, email: `mailto:${p.email}`,
     sameAs: [p.links.linkedin, p.links.github], knowsAbout: p.stack
   };

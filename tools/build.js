@@ -36,7 +36,14 @@ const PAGES = [
 // Every page once per language (DECISIONS.md → The site in Spanish): English at the root, Spanish in es/ at the same
 // name. What a Spanish page shares with its twin (the styles, scripts, assets and CVs, all at the root) it reaches one
 // folder up; its links to the other pages stay in es/. The bar links each page to its twin.
-const SHARED = /(["'(]|, )(?=assets\/|tokens\.css|lib\/calc\.js|live\.js|favicon\.ico|alan-hernandez-cv)/g;
+// Only addresses change, never a text: an attribute that holds one, each candidate of a srcset, a CSS url() and the
+// screens' addresses a case's viewer reads from its JSON ("src":).
+const SHARED = String.raw`(?=assets\/|tokens\.css|lib\/calc\.js|live\.js|favicon\.ico|alan-hernandez-cv)`;
+const upOne = html => html
+  .replace(new RegExp(String.raw`(\s(?:href|src|poster|data-full)=")${SHARED}`, "g"), "$1../")
+  .replace(/(\ssrcset=")([^"]*)"/g, (m, a, v) => `${a}${v.replace(new RegExp(String.raw`(^|,\s*)${SHARED}`, "g"), "$1../")}"`)
+  .replace(new RegExp(String.raw`(url\(['"]?)${SHARED}`, "g"), "$1../")
+  .replace(new RegExp(String.raw`("src":")${SHARED}`, "g"), "$1../");
 const dirOf = l => l === "en" ? "" : `${l}/`;
 const twin = (l, file) => { const o = LANGS.find(x => x !== l), t = data.copy.links.twin;
   return `<a class="theme lang" href="${l === "en" ? "" : "../"}${dirOf(o)}${file}" hreflang="${o}" lang="${o}">${esc(t.short)}<span class="sr"> ${esc(t.name)}</span></a>`; };
@@ -48,7 +55,7 @@ for (const l of LANGS) withLang(l, () => {
   for (const p of PAGES) {
     const f = dirOf(l) + p.file;
     const html = fillTemplate(fs.readFileSync(path.join(root, p.template), "utf8"), data, { initials: esc(initials(data.profile.name)), ...p.render(ctx), lang: l, twin: twin(l, p.file) }, f);
-    fs.writeFileSync(path.join(out, f), l === "en" ? html : html.replace(SHARED, "$1../"));
+    fs.writeFileSync(path.join(out, f), l === "en" ? html : upOne(html));
     BUILT.push(f);
   }
 });
@@ -87,7 +94,7 @@ for (const file of BUILT) {
   // a link to a place on another built page (a case's "All work" → index.html#mn) needs that id there
   for (const [, ref, id] of html.matchAll(/href="([\w.-]+\.html)#([\w-]+)"/g)) {
     const to = path.join(dir, ref);
-    if (fs.existsSync(to) && !fs.readFileSync(to, "utf8").match(new RegExp(`\\sid="${id}"`))) broken.add(`${file} →${ref}#${id} (no such id)`);
+    if (fs.existsSync(to) && !fs.readFileSync(to, "utf8").match(new RegExp(`\\sid="${id}"`))) broken.add(`${file} → ${ref}#${id} (no such id)`);
   }
 }
 // an exception only while a page is being made: once built, it must leave PENDING so its links fail like any other
