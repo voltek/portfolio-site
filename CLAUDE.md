@@ -3,7 +3,7 @@
 ## What this is
 
 Portfolio of Alan Hernández (Senior Android Developer) for technical recruiters (scan) and hiring managers (audit), at
-`alanhernandez.dev`. Plain HTML/CSS/JS, no framework, no npm dependencies. `tools/build.js` fills `src/` from
+`alanhernandez.dev`. Plain HTML/CSS/JS, no framework; the site ships no npm code. `tools/build.js` fills `src/` from
 `data/portfolio.js` into `_site/`; dated numbers come from `lib/calc.js`, never hard-coded.
 
 - **Quick** (`index.html` from `src/quick.html`): the quick read and main door. **Cartoon** (`cartoon.html`): the expressive one.
@@ -14,6 +14,7 @@ Portfolio of Alan Hernández (Senior Android Developer) for technical recruiters
 node tools/build.js        # runs tools/check-data.js and check-copies.js first, then src/ + data → _site/
 node --test "tests/*.test.js"   # after the build
 node tools/serve.js        # http://localhost:8080/  (--port=N)
+node tools/browsers.js     # Firefox + WebKit pass (Playwright, local only): before delivering interaction, theme or motion
 ```
 
 Recipes for data changes: `DATA.md`. Visual rules: `DESIGN.md`. Product truth: `PRODUCT.md`.
@@ -33,8 +34,8 @@ Keep shell output short: pipe build, detector, Lighthouse and git output through
   must be defensible in an interview. Source precedence: public repo > `_private/handoff/FACTS.md`.
 - `data/` is the one home of every text. A text enters `main` only with Alan's yes on the
   delivery note, which shows it EN beside ES (`tools/copy.js`) with the source of each claim; git is the record.
-- Every English text written or changed (site, cases, CV) brings its Spanish in the same change, even where only the
-  English shows: the site in Spanish is planned.
+- Every English text written or changed (site, cases, CV) brings its Spanish in the same change: every page and the
+  CV ship in both (Spanish under `/es/`).
 - ModernNotes is "100% hand-written": Claude never writes code in that repo, only guides and audits.
 - Nothing private enters this public repo: phone, salary, personal email, interview notes stay in `_private/`.
 - Everything committed to either repo is in English (the CV also ships in Spanish), except `_private/sources/`:
