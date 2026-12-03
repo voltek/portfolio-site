@@ -27,6 +27,8 @@
   .btn.copy{width:50px;padding:0;justify-content:center;background:none;cursor:pointer}
   .copied{position:absolute;right:0;bottom:calc(100% + 5px);background:var(--paper);color:var(--paper-ink);border-radius:4px;padding:2px 9px;font-size:14px;font-weight:700;white-space:nowrap}
   .copied:empty{display:none}
+  /* below 360 px (only reflow is checked there) the address and its copy button still fit one line without sideways scroll */
+  @media (max-width:359px){ .mail{gap:4px} .mail .btn.go{padding:0 12px;gap:6px} .btn.copy{width:44px} }
   .contact{background:var(--field);color:var(--on-field);padding:80px 16px 72px}
   .contact .wrap{width:min(1240px,100%)}
   .contact h2{font-family:var(--display);font-weight:800;font-size:clamp(44px,6vw,88px);letter-spacing:-.035em;line-height:.95}

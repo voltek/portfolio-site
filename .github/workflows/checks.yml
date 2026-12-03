@@ -55,12 +55,12 @@ jobs:
         run: |
           node tools/serve.js >/dev/null &
           for i in $(seq 50); do curl -s -o /dev/null localhost:8080/ && break; sleep 0.2; done
-          node .claude/skills/screenshots/shots.js $(ls _site/*.html | grep -v '/404\.html$') _site/es/*.html --check --width=390,1440 --theme=light,dark
-          node .claude/skills/screenshots/shots.js http://localhost:8080/missing http://localhost:8080/es/missing --missing --check --width=390,1440 --theme=light,dark
+          node .claude/skills/screenshots/shots.js $(ls _site/*.html | grep -v '/404\.html$') _site/es/*.html --check --width=320,390,1440 --theme=light,dark
+          node .claude/skills/screenshots/shots.js http://localhost:8080/missing http://localhost:8080/es/missing --missing --check --width=320,390,1440 --theme=light,dark
       - name: A year ahead (the numbers that grow with the date still fit and read)
         run: |
           ahead=$(date -u -d '+1 year' +%F)
           node tools/build.js --today=$ahead
           node --test "tests/*.test.js"
           node tools/cv.js --check --today=$ahead
-          node .claude/skills/screenshots/shots.js $(ls _site/*.html | grep -v '/404\.html$') _site/es/*.html --check --width=390,1440 --theme=light --query="today=$ahead"
+          node .claude/skills/screenshots/shots.js $(ls _site/*.html | grep -v '/404\.html$') _site/es/*.html --check --width=320,390,1440 --theme=light --query="today=$ahead"
