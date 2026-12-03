@@ -80,7 +80,7 @@
   .shotnote{text-align:center;padding-inline:16px;font-size:14px;color:var(--paper-muted);margin-top:4px}
   /* the viewer: a dark veil in both themes, so its ink is fixed cream */
   .lb{margin:auto;border:0;background:none;max-width:min(440px,92vw);max-height:96vh;overflow:visible}
-  .lb::backdrop{background:rgba(5,10,30,.82)}
+  .lb::backdrop{background:var(--scrim)}
   .lb figure{display:flex;flex-direction:column;align-items:center;touch-action:pan-y}
   .lb img{max-height:84vh;width:auto;max-width:100%;border-radius:20px;border:5px solid var(--screen)}
   .lb figcaption{margin-top:10px;color:#F4EFE6;font-weight:700}
@@ -105,7 +105,7 @@
 
   /* ---------- the architecture: the data's way to the screen; diagram tokens checked at ≥ 3:1 in both themes ---------- */
   .dg{--r-line:#1F3FBF;--r-no:#1F3FBF;--r-no-ink:#FFFFFF;--r-band:var(--cell);--r-piece:#FFFFFF;--r-edge:#4F5672;--focus:var(--paper-ink)}
-  :root[data-theme="dark"] .dg{--r-line:#8FA8FF;--r-no:#8FA8FF;--r-no-ink:#0A1029;--r-band:#161F47;--r-piece:#25306B;--r-edge:#A3AEDB}
+  :root[data-theme="dark"] .dg{--r-line:#8FA8FF;--r-no:#8FA8FF;--r-no-ink:var(--paper);--r-band:var(--dg-band);--r-piece:var(--dg-piece);--r-edge:#A3AEDB}
   /* the edge columns narrow on mid widths so each name keeps its box; below 1000 px the flow turns vertical */
   .flow{--fe-w:116px;display:grid;grid-template-rows:auto auto auto;margin-top:40px;position:relative}
   .fband{grid-row:1 / 4;background:var(--r-band);border-radius:8px;margin:0 6px}
@@ -166,7 +166,7 @@
   /* ---------- how AI was used: the stages as columns, one lane per actor. Who acts is said by the lane and by its name;
      the fill only repeats it: cobalt for my decisions, pale blue for the agents, an outline for what runs by itself */
   .stages{--me:#1F3FBF;--me-ink:#FFFFFF;--ai:#C3D1FB;--ai-ink:var(--paper-ink);--auto-line:#4F5672;--lane:var(--cell);--head:var(--rule);display:grid;grid-template-columns:126px minmax(0,1fr);grid-template-rows:auto repeat(var(--rows),auto);row-gap:6px;margin-top:18px}
-  :root[data-theme="dark"] .stages{--me:#8FA8FF;--me-ink:#0A1029;--ai:#2C3A86;--auto-line:#A3AEDB;--lane:#161F47;--head:#323E76}
+  :root[data-theme="dark"] .stages{--me:#8FA8FF;--me-ink:var(--paper);--ai:var(--dg-piece-ai);--auto-line:#A3AEDB;--lane:var(--dg-band);--head:var(--rule)}
   .lane{grid-column:1/-1;display:flex;align-items:center;padding:0 8px 0 14px;background:var(--lane);border-radius:8px}
   .lane b{width:108px;font-family:var(--display);font-weight:800;font-size:17px;line-height:1.15;letter-spacing:-.01em}
   .stages ol{grid-column:2;grid-row:1/-1;display:grid;grid-template-rows:subgrid;list-style:none;position:relative;column-gap:6px;padding-right:6px}
@@ -189,7 +189,7 @@
   /* ---------- the harness piece by piece: a column per group, each piece filled by how it holds (the strip's colors:
      cobalt waits for my yes, pale blue guides, an outline blocks) and marked by an icon and a hidden word too ---------- */
   .hx{--me:#1F3FBF;--me-ink:#FFFFFF;--ai:#C3D1FB;--ai-ink:var(--paper-ink);--auto-line:#4F5672;--head:var(--rule)}
-  :root[data-theme="dark"] .hx{--me:#8FA8FF;--me-ink:#0A1029;--ai:#2C3A86;--auto-line:#A3AEDB;--head:#323E76}
+  :root[data-theme="dark"] .hx{--me:#8FA8FF;--me-ink:var(--paper);--ai:var(--dg-piece-ai);--auto-line:#A3AEDB;--head:var(--rule)}
   .hi{margin-top:10px;max-width:66ch;font-size:16px}
   .hi .fl{display:inline;font-size:inherit;font-weight:400}
   .ki{width:17px;height:17px;flex:none}

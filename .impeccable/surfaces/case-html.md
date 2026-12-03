@@ -48,5 +48,5 @@ FINISH: Lighthouse mobile and desktop, impeccable `audit` with the detector, `po
 - "Next case" runs newest to oldest and wraps (Alan, 2026-11-25); with five cases or more, a list of all of them.
   The comp's "NEXT CASE" label stays above the name, an exception to
   the kicker ban accepted by Alan on 2026-10-28 (reviewers: do not flag it again).
-- Dark mode of the cases is reviewed with Quick's in phase 9 (diagram surfaces at 1.2–1.3:1).
+- Dark mode: bands and lanes of the diagrams sit a step above the paper (`--dg-band`), their pieces in the cobalt's blue (`--dg-piece`, `--dg-piece-ai`), all from `tokens.css`.
 - A share image per case (today the landing's `og.jpg`).

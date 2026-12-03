@@ -36,8 +36,9 @@
 }
 
 /* ---------- Quick (index.html) and the CV (src/cv.html) ----------
-   Light: a cobalt field with paper panels. Dark, "Noche azul": the cobalt band dims a little, the paper goes blue-black
-   (it keeps the cool accents apart) and the Now building card rises above it as a lighter surface. */
+   Light: a cobalt field with paper panels. Dark, "Tinta": the cobalt band dims a little and the paper goes to a low-chroma
+   blue ink, so the blue pieces (chips, diagrams) and the coral part from it by color, not by lightness alone; surfaces
+   rise in tone steps, and the Now building card carries a visible edge on the cobalt. */
 :root[data-world="read"]{
   --field:#1F3FBF; --field-2:#162E8F; --on-field:#F4EFE6; --on-field-2:#BDCBFA; --field-rule:rgba(244,239,230,.3);
   --go:#FF6F5E; --go-hover:#FF8576; --go-ink:#0E1A4F; --go-line:#E8503F; --link:var(--paper-ink);
@@ -52,6 +53,7 @@
   --screen:#0A0A0A;                                         /* the phone frame around a screenshot */
   --bar-shadow:0 10px 24px -14px rgba(5,10,30,.7);
   --lift:0 18px 40px -18px rgba(5,10,30,.55);
+  --scrim:rgba(5,10,30,.82);                                /* behind the open screenshot viewer */
   /* level chips: cobalt, pale cobalt, white with a cobalt line */
   --lv1:#1F3FBF; --lv1-ink:#FFFFFF;
   --lv2:#D6DFFB; --lv2-ink:var(--paper-ink); --lv2-line:transparent;
@@ -62,9 +64,12 @@
 :root[data-world="read"][data-theme="dark"]{
   --field:#1A35A3; --field-2:#122877; --on-field-2:#D5DEFF;
   --go-line:var(--go);                                      /* the underline on the dark paper: the coral itself holds 3:1 */
-  --paper:#0A1029; --sheet:#141E46; --sheet-line:rgba(255,255,255,.14); --paper-ink:#E7EAF7; --paper-muted:#B4BCDB;
-  --rule:#323E76; --head-rule:#E7EAF7; --cell:#1C2652;
-  --rule-raised:#3A4782; --cell-raised:#273370;
+  --paper:#0B0F18; --sheet:#1A202D; --sheet-line:rgba(231,234,247,.32); --paper-ink:#E6E9F0; --paper-muted:#B3B9C7;
+  --rule:#353D4E; --head-rule:#E6E9F0; --cell:#222939;
+  --rule-raised:#424A5C; --cell-raised:#2D3445;
+  /* the case diagrams: bands and lanes a step above the paper, pieces in the cobalt's own blue so they part by color */
+  --dg-band:#252E42; --dg-piece:#2C4382; --dg-piece-ai:#2E4690;
+  --scrim:rgba(11,15,24,.82);                               /* behind the open screenshot viewer */
   --own:#A99BFF; --client:#4F6AD2; --client-mark:#6E8BF0;
   --select:#3653D6; --select-ink:#FFFFFF;
   --lv1:#6E93FF; --lv1-ink:#0B1022;
