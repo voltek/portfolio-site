@@ -27,7 +27,7 @@ module.exports = {
   // the link preview (tools/og.js → assets/projects/<page>/og.jpg): a line that holds whatever the status, its **…**
   // highlighted, the stack's line and the screen that stands on the rule. Copy deck §12.2.
   share: {
-    line: { en: "A game library app, built with **AI agents inside a harness I designed**.", es: "App de biblioteca de videojuegos, hecha con **agentes de IA dentro de un harness que yo diseñé**." },
+    line: { en: "A game library app, built with AI agents inside **a harness I designed**.", es: "App de biblioteca de videojuegos, hecha con agentes de IA dentro de **un harness que yo diseñé**." },
     stack: ["Kotlin", "Compose", "MVI", "Clean Architecture", "Claude Code agents"],
     shot: "assets/projects/gamestack/search_results.png"
   },
