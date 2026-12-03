@@ -90,8 +90,7 @@ const check = async (url) => {
       catch (e) { warnings.push(`not checked, GitHub did not answer: ${e.message}`); }
     }));
   // a workflow command's message escapes %, CR and LF
-  const esc = s => s.replace(/%/g, "%25").replace(//g, "%0D").replace(/
-/g, "%0A");
+  const esc = s => s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
   for (const w of warnings) console.log(process.env.GITHUB_ACTIONS ? `::warning title=GitHub links::${esc(w)}` : `warn  ${w}`);
   for (const e of errors) console.log(`ERROR ${e}`);
   console.log(`${errors.length} errors · ${warnings.length} warnings · ${urls.length} GitHub links on ${pages.length} pages`);
