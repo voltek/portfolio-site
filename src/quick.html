@@ -31,9 +31,9 @@
   .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border:1px solid var(--field-rule);border-radius:999px;padding:4px 12px}
   .status i{width:8px;height:8px;border-radius:50%;background:var(--done);flex:none}
   .deck{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:44ch;margin-top:18px}
-  /* the highlight moves whole to the next line; the Spanish one is wider than a phone, so there it breaks (clone keeps
-     each line's box) */
-  @media (max-width:640px){ :lang(es) .deck em{white-space:normal} }
+  /* the English highlight moves whole to the next line; the Spanish one is too long for that (it would leave a short
+     line before it, or overflow a phone), so it breaks like the text around it (clone keeps each line's box) */
+  :lang(es) .deck em{white-space:normal}
   .deck em{white-space:nowrap;font-style:normal;background:var(--on-field);color:var(--field);padding:.04em .1em .04em .2em;margin-left:-.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
   .stack{list-style:none;margin-top:20px;font-weight:600;font-size:15px;line-height:1.9;color:var(--on-field-2);max-width:56ch}
   /* the dot goes before each item; the one that starts a line falls outside the clip, so no line ends or starts with it */
@@ -65,7 +65,8 @@
     .rise .cut{position:absolute;right:var(--bleed);bottom:0;height:calc(100% + 24px);width:auto;max-height:600px;max-width:min(800px, calc(80vw - 60px));object-fit:contain;object-position:right bottom}
   }
   @media (min-width:901px) and (max-width:1060px){
-    .open{--bleed:-8vw}
+    /* below 960 px the photo slides further right, so the hair clears the one-line "Open to work" pill (0 at 960 px, no jump) */
+    .open{--bleed:calc(-8vw - max(0px, (960px - 100vw) * 1.2))}
     .lead > :not(h1){max-width:56%} .lead .deck{max-width:48%}
     /* 500 px (the box counts the hidden first dot) keeps today's stack on one line down to 901 px, ~60 px short of the
        shoulder; a longer one wraps */
@@ -258,7 +259,7 @@
   .emp .when b{line-height:34px}
   .job.client{border-bottom:0;--mid:34px;--d:10px}
   .emp,.client{position:relative}
-  .employer .when{padding-left:var(--in);white-space:nowrap}
+  .employer .when{padding-left:var(--in)}
   .client::after{content:"";position:absolute;bottom:0;left:var(--in);right:0;height:1px;background:var(--rule)}
   .client:last-child::after{left:0}
   .emp::before,.client::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--client-mark)}

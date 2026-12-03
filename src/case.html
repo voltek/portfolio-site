@@ -24,6 +24,8 @@
   .back:hover{text-decoration-thickness:3px}
   .back svg{width:16px;height:16px}
   h1{font-family:var(--display);font-weight:800;font-size:clamp(52px,7.4vw,96px);line-height:.92;letter-spacing:-.035em;margin-top:22px}
+  /* below 360 px a one-word name ("ModernNotes") is wider than the column at 52 px; a step down keeps it whole without sideways scroll */
+  @media (max-width:359px){ h1{font-size:46px} }
   .meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px;font-size:15px;font-weight:600;color:var(--on-field-2)}
   .chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border:1px solid var(--field-rule);border-radius:999px;padding:3px 11px;white-space:nowrap;color:var(--on-field)}
   .chip i{width:8px;height:8px;border-radius:50%;flex:none}
