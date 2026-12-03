@@ -82,7 +82,7 @@ const PROPS = {
     <rect x="66" y="44" width="268" height="272" rx="10" fill="#FFE98A" ${ink()}/>
     ${[110, 140, 170, 200, 230, 260, 290].map(y => `<path d="M70 ${y}H330" stroke="#7FB3D5" stroke-width="2.5"/>`).join("")}<path d="M112 48V312" stroke="#E57373" stroke-width="2.5"/>
     ${Array.from({ length: 9 }, (_, i) => { const x = 92 + i * 27; return `<rect x="${x - 6}" y="26" width="12" height="34" rx="6" fill="none" stroke="#111" stroke-width="5"/><rect x="${x - 6}" y="26" width="12" height="34" rx="6" fill="none" stroke="#B0B6BC" stroke-width="2"/>`; }).join("")}
-    <g transform="rotate(-4 210 170)">${T(214, 158, 56, "Gochi Hand", "#1F4E9E", t[0])}${T(214, 220, 56, "Gochi Hand", "#1F4E9E", t[1])}</g>
+    <g transform="rotate(-4 210 170)">${T(214, 158, 56, "Notepad Hand", "#1F4E9E", t[0])}${T(214, 220, 56, "Notepad Hand", "#1F4E9E", t[1])}</g>
     ${[252, 282].map((y, k) => `<rect x="126" y="${y - 14}" width="16" height="16" rx="2" fill="#fff" ${ink(3)}/><path class="tick t${k + 1}" pathLength="1" d="M129 ${y - 7}l4 5 8-11" fill="none" stroke="#1F4E9E" stroke-width="3.5" stroke-linecap="round"/><path d="M152 ${y - 6}q12-8 24 0t24 0t24 0" fill="none" stroke="#1F4E9E" stroke-width="3" stroke-linecap="round"/>`).join("")}
     ${pencil(296, 300, -48)}`,
 
