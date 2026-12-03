@@ -638,6 +638,8 @@
     .card .head{order:-1}
     .card .what,.card .credits,.card .hl,.card .cardlinks,.card .road,.card .credline,.card .featline{order:1}
   }
+  /* a narrow phone: a one-word label ("Búsqueda") is wider than its shot, so the stickers tighten and the side ones lean outward to stay clear of each other */
+  @media (max-width:380px){ .shot .lbl{padding:1px 5px;font-size:11px} .shot:nth-child(1) .lbl{translate:-6px 0} .shot:nth-child(3) .lbl{translate:6px 0} }
   /* the narrowest phones: the menu keeps only its icon so the bar fits (the word stays as its accessible name) */
   @media (max-width:420px){ .menu{width:46px;padding:0;justify-content:center;font-size:0;gap:0} .menu svg{width:20px;height:20px}
     nav.top .wrap{gap:8px} .quick{padding:0 10px;gap:6px} .theme,.menu{width:42px}
