@@ -31,7 +31,8 @@ const base = `http://localhost:${port}/`;
 const pages = [...fs.readdirSync(site).filter(f => f.endsWith(".html") && f !== "404.html"),
   ...fs.readdirSync(path.join(site, "es")).filter(f => f.endsWith(".html") && f !== "404.html").map(f => `es/${f}`)];
 const cases = pages.filter(p => fs.readFileSync(path.join(site, p), "utf8").includes('class="lb'));
-// below FLOOR a page is checked for errors and sideways scroll only: a look that crowds there stays (DESIGN.md)
+// below FLOOR a page is checked for errors and sideways scroll only: a look that crowds there stays (DESIGN.md →
+// Layout; shots.js keeps the same FLOOR)
 const WIDTHS = [320, 390, 1440], FLOOR = 360, THEMES = ["light", "dark"], found = [];
 const fail = (where, what) => { found.push(`${where}: ${what}`); };
 const shotName = s => s.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
