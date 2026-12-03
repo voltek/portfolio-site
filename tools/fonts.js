@@ -1,18 +1,29 @@
 // Trims Cartoon's two display faces to the glyphs their few fixed words use: Pacifico sets "in"/"en", the years and
-// the suitcase prop's “Bon Voyage”, Gochi Hand letters the notepad prop. The full fonts stay in git at FULL; each run
-// subsets from them again, so a glyph added to KEEP only needs `node tools/fonts.js` (needs Python with fonttools and
-// brotli: `py -m pip install --user fonttools brotli`). It writes data/fonts.lock.json (each file's characters and
-// hash); tests/fonts.test.js fails if a page shows a character a face lacks, or a file is not the one KEEP makes.
+// the suitcase prop's “Bon Voyage”, Gochi Hand letters the notepad prop. Gochi Hand's license (OFL) reserves its
+// name, so its trimmed copy, a modified font, is renamed (`rename`: in the file and as the CSS family). The full
+// fonts stay in git at FULL; each run subsets from them again, so a glyph added to KEEP only needs
+// `node tools/fonts.js` (needs Python with fonttools and brotli: `py -m pip install --user fonttools brotli`). It
+// writes data/fonts.lock.json (each file's characters and hash); tests/fonts.test.js fails if a page shows a
+// character a face lacks, or a file is not the one KEEP makes.
 const fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto");
 const { execFileSync } = require("child_process");
 
 const FULL = "06c1cc6"; // the commit that holds the untrimmed files
 const DIGITS = "0123456789";
-// per file: every character the pages may set in that face, in both languages, and the face's name
+// per file served: the full file it comes from, every character the pages may set in it (both languages), its CSS
+// family, and for a reserved name, the name it had
 const KEEP = {
-  "pacifico-latin.woff2": { chars: "ein –“”BonVyag" + DIGITS, family: "Pacifico" },
-  "gochi-hand-latin.woff2": { chars: "“” WrittenbyHandEscritoamo", family: "Gochi Hand" },
+  "pacifico-latin.woff2": { from: "pacifico-latin.woff2", chars: "ein –“”BonVyag" + DIGITS, family: "Pacifico" },
+  "notepad-hand.woff2": { from: "gochi-hand-latin.woff2", chars: "“” WrittenbyHandEscritoamo", family: "Notepad Hand",
+    rename: "Gochi Hand" },
 };
+// writes the new family name over the reserved one in every name record (family, full and PostScript names)
+const RENAME = `import sys
+from fontTools.ttLib import TTFont
+f = TTFont(sys.argv[1]); old, new = sys.argv[2], sys.argv[3]
+for r in f["name"].names:
+    r.string = r.toUnicode().replace(old, new).replace(old.replace(" ", ""), new.replace(" ", ""))
+f.flavor = "woff2"; f.save(sys.argv[1])`;
 const root = path.join(__dirname, ".."), LOCK = path.join(root, "data/fonts.lock.json");
 const hash = file => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 
@@ -20,11 +31,13 @@ if (require.main === module) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "fonts-")), lock = {};
   try {
     // every subset is made first; the files move into place only once all of them succeeded
-    for (const [file, { chars }] of Object.entries(KEEP)) {
-      const src = path.join(tmp, "full-" + file), out = path.join(tmp, file);
-      fs.writeFileSync(src, execFileSync("git", ["show", `${FULL}:assets/fonts/${file}`], { cwd: root }));
-      execFileSync(process.platform === "win32" ? "py" : "python3", ["-m", "fontTools.subset", src, `--text=${chars}`,
+    const py = process.platform === "win32" ? "py" : "python3";
+    for (const [file, { from, chars, family, rename }] of Object.entries(KEEP)) {
+      const src = path.join(tmp, "full-" + from), out = path.join(tmp, file);
+      fs.writeFileSync(src, execFileSync("git", ["show", `${FULL}:assets/fonts/${from}`], { cwd: root }));
+      execFileSync(py, ["-m", "fontTools.subset", src, `--text=${chars}`,
         "--flavor=woff2", "--layout-features=*", `--output-file=${out}`], { stdio: "inherit" });
+      if (rename) execFileSync(py, ["-c", RENAME, out, rename, family], { stdio: "inherit" });
       lock[file] = { chars, sha256: hash(out) };
       console.log(`${file}  ${(fs.statSync(src).size / 1024).toFixed(1)} KB → ${(fs.statSync(out).size / 1024).toFixed(1)} KB`);
     }

@@ -15,7 +15,7 @@ const svg = (family, html) => [...html.matchAll(new RegExp(`font-family="${famil
 const shown = {
   Pacifico: html => [...[...html.matchAll(/class="star"[^>]*>[\s\S]*?<i>([\s\S]*?)<\/i>/g),
     ...html.matchAll(/class="inter[^"]*"[^>]*>[\s\S]*?<small>([\s\S]*?)<\/small>/g)].map(m => text(m[1])), ...svg("Pacifico", html)],
-  "Gochi Hand": html => svg("Gochi Hand", html),
+  "Notepad Hand": html => svg("Notepad Hand", html),
 };
 
 test("each trimmed font is the one KEEP makes: run node tools/fonts.js after changing KEEP", () => {
