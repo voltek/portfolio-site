@@ -76,7 +76,9 @@ test("404.html", () => {
   assert.ok(!/rel="canonical"|property="og:/.test(html), "a canonical or share card on the 404");
   assert.ok(!fs.readFileSync(path.join(site, "sitemap.xml"), "utf8").includes("404"), "the 404 is in the sitemap");
   for (const l of ["en", "es"]) assert.ok(html.includes(`class="msg" lang="${l}"`), `no ${l} message`);
-  const rel = [...html.matchAll(/\s(?:href|src)="([^"#]+)"/g)].map(m => m[1]).filter(u => !/^(\/|[a-z]+:)/i.test(u));
+  const rel = [...html.matchAll(/\s(?:href|src|poster|data-full)="([^"#?]+)/g)].map(m => m[1])
+    .concat([...html.matchAll(/srcset="([^"]+)"/g)].flatMap(m => m[1].split(",").map(c => c.trim().split(/\s+/)[0])))
+    .filter(u => !/^(\/|[a-z]+:)/i.test(u));
   assert.deepEqual(rel, [], "addresses that do not start at the root");
   assert.ok(!/url\(['"]?(?!\/|data:|#)/.test(html), "a CSS url() that does not start at the root");
 });

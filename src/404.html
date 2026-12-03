@@ -49,6 +49,8 @@
 </div></main>
 <script>
   const root = document.documentElement, $ = id => document.getElementById(id);
+  // the shared bar buttons bring the menu button: this page has no sections for it
+  $("menu").remove();
 {{>theme-toggle.js}}
   if (root.lang === "es") { const es = {{@es}}, btn = $("theme");
     $("msgs").prepend($("msgs").querySelector('[lang="es"]')); document.querySelector(".who").href = "/es/";
