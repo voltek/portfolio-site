@@ -92,3 +92,13 @@ test("fill: known templates filled, unknown ones left for check-data", () => {
   assert.equal(C.fill("Updated {updated}", { updated: "2026-10-16" }), "Updated Oct 16, 2026");
   assert.equal(C.fill("{pinDate} {other}", {}), "{pinDate} {other}");
 });
+
+test("Spanish: lengths and fact dates", () => {
+  assert.equal(C.lapse("2026-08", null, NOW, "es"), "≈ 4 meses");
+  assert.equal(C.lapse("2026-01", "2026-02", NOW, "es"), "≈ 1 mes");
+  assert.equal(C.lapse("2025-01", "2026-01", NOW, "es"), "≈ 1 año");
+  assert.equal(C.lapse("2020-08", "2026-02", NOW, "es"), "≈ 5.5 años");
+  assert.deepEqual(C.lapseParts("2026-08", null, NOW, "es"), { n: 4, unit: "meses" });
+  assert.equal(C.factDate("2026-11-12", "es"), "12 nov 2026");
+  assert.equal(C.fill("{pinDate} · {updated}", { pin: { date: "2026-11-12" }, updated: "2026-01-05", lang: "es" }), "12 nov 2026 · 5 ene 2026");
+});
