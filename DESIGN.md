@@ -19,7 +19,7 @@ Each world brings its own palette (see its surface brief). Shared across both:
 - Status colors (in progress, completed) appear only on status.
 
 ### Named Rules
-**The One-Clickable-Color Rule.** Whatever the palette, exactly one color role means "you can click this". An accent color used for emphasis or evidence is never clickable, and the clickable color is never used as decoration (text selection uses a pale blue, not the clickable color).
+**The One-Clickable-Color Rule.** Whatever the palette, exactly one color role means "you can click this" (in Quick's world `--go`, whose underline on light paper is the deeper `--go-line`, so it holds 3:1). An accent color used for emphasis or evidence is never clickable, and the clickable color is never used as decoration (text selection uses a pale blue, not the clickable color).
 
 **The Status-Means-Status Rule.** In-progress and completed colors appear only on status (project state, availability). They never double as brand or decoration.
 
@@ -32,7 +32,7 @@ Faces belong to each world (see its surface brief). Half years are written "5.5"
 
 ## Layout
 
-Works from 360 px phones to wide desktop with no horizontal scroll (16 px side gutters on phones), and the first viewport is about Alan, never one project. Both pages have a sticky top bar with the current section marked, and each links to the other version from it.
+Designed and polished from 360 px phones to wide desktop (16 px side gutters on phones). At 320 px the only rule is no horizontal scroll (WCAG 1.4.10 Reflow, checked in CI); a look that crowds there stays. The first viewport is about Alan, never one project. Both pages have a sticky top bar with the current section marked, and each links to the other version from it.
 The jump to a section is set in one place only: `scroll-padding-top` on `html` = the bar's height + about 16 px (smaller
 on phones). Never add a `scroll-margin-top` on the sections as well: the two add up and the previous section shows.
 
@@ -69,7 +69,7 @@ Alan, 10-28).** "Let's talk" is one piece, never rebuilt: its markup `src/partia
 `.contact{margin-top:88px}`) and must give its renderer `githubIcon` (`ICON.github`). Cartoon ends with its own "finale" in its
 own world, reading the same `profile` data.
 
-**Text links (Quick's world).** Every text link is underlined from the start in the clickable color (2 px; 3 px for a
+**Text links (Quick's world).** Every text link is underlined from the start in `--go-line` (2 px; 3 px for a
 large title link) and the underline thickens on hover; it never appears only on hover. Bar items (a 2 px border under the
 current one) and the diagram's pieces (the box says it is clickable) are the exceptions.
 
@@ -85,7 +85,8 @@ Material and depth belong to each world. Colored glow is not a default hover eff
 - **Do** tilt objects (props, badges, stickers) if the world tilts anything; lists, panels and text blocks stay straight.
 - **Do** give every image (avatar, screenshots) a designed empty state, so paths can be declared before the files exist.
 - **Do** switch every animation off under `prefers-reduced-motion`. An animation missing from that block is unfinished.
-- **Do** hold WCAG 2.2 AA contrast for text and UI components in every state, including hover and focus.
+- **Do** hold WCAG 2.2 AA: contrast for text and UI components in every state, including hover and focus; touch targets
+  of 24 px or their spacing (not 44 px); a link's accessible name contains its visible text.
 - **Do** compute anything time-based from the dates (axis end, spans, "now"); never hard-code the current year.
 
 ### Don't:
