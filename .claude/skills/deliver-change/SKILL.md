@@ -40,13 +40,16 @@ large one is its own session.
 6. **On his yes**, which opens the PR (and approves the copy in the note):
    - `gh pr create --base main --title "<commit-style title>" --body-file <scratch file>`. The PR is squash-merged:
      its title and body become the one commit on `main` (GitHub appends the branch commits' co-authors).
-   - `gh pr checks <n> --watch`; fix and push until they pass. A `BLOCKED` PR whose newest `checks` run on the head
+   - `gh pr checks <n> --watch`; fix and push until they pass. A fix that would need his call under step 4 asks
+     before it is pushed. A `BLOCKED` PR whose newest `checks` run on the head
      is `cancelled` (a push and a body edit raced) needs `gh run rerun <id>`, never `--admin`; a PR with no run at
      all, `gh pr close` and `reopen`.
-   - **The merge message**, then end the turn: the checks passed, one line per fix that changed a file since his yes,
-     and one question. After the session's last planned block: "Merge and close the session?"; with blocks left:
-     "Merge and go on to block X?". One yes either way; a session never closes midway.
-   - If he declines, the branch stays; `close-session` records it.
+   - **The merge message**, then end the turn: the checks passed, one line per fix that changed a file since his yes
+     (with the `copy.js` output and sources, as in step 5, if it changed text in `data/`), and one question. After
+     the session's last planned block: "Merge and close the session?"; with blocks left: "Merge and go on to block
+     X?". One yes either way; the question never offers to close while planned blocks remain.
+   - If he declines either question, the branch (and its PR, if open) stays; `close-session` records it. A yes to
+     the merge alone merges and stops there.
 7. **On the merge yes**: `gh pr merge <n> --squash`. GitHub deletes the remote branch; then `git switch main &&
    git pull --ff-only && git fetch --prune`, and delete each local branch whose remote is gone (`git branch -vv`,
    `: gone]`; `-D`, since squash leaves it unmerged to git). Then start block X, or invoke `close-session`.

@@ -148,8 +148,8 @@ and choosing among the agent's; the agent wrote them:
   design, harness).
 - **Skills:** [`screenshots`](.claude/skills/screenshots/SKILL.md) to see and check pages,
   [`sync-project`](.claude/skills/sync-project/SKILL.md) to re-check a project's claims against its repo,
-  [`deliver-change`](.claude/skills/deliver-change/SKILL.md) to review a finished change before its PR and merge it on
-  my yes, [`close-session`](.claude/skills/close-session/SKILL.md) to record where things stand.
+  [`deliver-change`](.claude/skills/deliver-change/SKILL.md) to review a finished change, open its PR on my yes and
+  merge it on a second, [`close-session`](.claude/skills/close-session/SKILL.md) to record where things stand.
 - **Hooks and permissions:** [`settings.json`](.claude/settings.json) denies force pushes, skipped git hooks and
   a `find` over a whole disk, and asks before any merge; a session-start hook loads the state of the work, and another
   refuses a code review the agent launches without a level.
