@@ -46,6 +46,17 @@ const rebase = (html, to) => html
   .replace(new RegExp(String.raw`(url\(['"]?)${SHARED}`, "g"), "$1" + to)
   .replace(new RegExp(String.raw`("src":")${SHARED}`, "g"), "$1" + to);
 const upOne = html => rebase(html, "../");
+// strip(html): the source comments stay in src/, out of what ships. HTML comments, CSS and JS block comments and
+// whole-line JS `//` comments go; a trailing `//` stays (URLs and strings carry it), and so do the data scripts
+// (JSON-LD, calc-data) and <pre>. A line left empty by a comment goes with it.
+const strip = html => html.split(/(<(script|style|pre)\b[^>]*>[\s\S]*?<\/\2>)/).map((part, i, all) => {
+  if (i % 3 === 2) return "";   // the tag name split() captures
+  const tag = i % 3 === 1 && part.match(/^<(\w+)([^>]*)>/);
+  if (tag && (tag[1] === "pre" || /type="application\//.test(tag[2]))) return part;
+  const marked = !tag ? part.replace(/<!--[\s\S]*?-->/g, "\0")
+    : part.replace(/\/\*[\s\S]*?\*\//g, "\0").replace(tag[1] === "script" ? /^[ \t]*\/\/.*$/gm : /(?!)/, "\0");
+  return marked.replace(/^[ \t\0]*\0[ \t\0]*(\r?\n|$)/gm, "").replace(/[ \t]*\0/g, "");
+}).join("");
 const dirOf = l => l === "en" ? "" : `${l}/`;
 const twin = (l, file) => { const o = LANGS.find(x => x !== l), t = data.copy.links.twin;
   return `<a class="theme lang" href="${l === "en" ? "" : "../"}${dirOf(o)}${file}" hreflang="${o}" lang="${o}">${esc(t.short)}<span class="sr"> ${esc(t.name)}</span></a>`; };
@@ -57,14 +68,14 @@ for (const l of LANGS) withLang(l, () => {
   for (const p of PAGES) {
     const f = dirOf(l) + p.file;
     const html = fillTemplate(fs.readFileSync(path.join(root, p.template), "utf8"), data, { initials: esc(initials(data.profile.name)), ...p.render(ctx), lang: l, twin: twin(l, p.file) }, f);
-    fs.writeFileSync(path.join(out, f), l === "en" ? html : upOne(html));
+    fs.writeFileSync(path.join(out, f), strip(l === "en" ? html : upOne(html)));
     BUILT.push(f);
   }
 });
 // 404.html: once, in both languages (tools/pages/notfound.js). GitHub Pages shows it at any missing address, at any
 // depth, so what it loads starts at the root ("/tokens.css"), as do its links home. Not in the sitemap.
-fs.writeFileSync(path.join(out, "404.html"), rebase(withLang("en", () => fillTemplate(fs.readFileSync(path.join(root, "src/404.html"), "utf8"),
-  data, { initials: esc(initials(data.profile.name)), ...require("./pages/notfound.js")(context(data, now)) }, "404.html")), "/"));
+fs.writeFileSync(path.join(out, "404.html"), strip(rebase(withLang("en", () => fillTemplate(fs.readFileSync(path.join(root, "src/404.html"), "utf8"),
+  data, { initials: esc(initials(data.profile.name)), ...require("./pages/notfound.js")(context(data, now)) }, "404.html")), "/")));
 BUILT.push("404.html");
 
 // 3) what the pages load: the shared tokens, the date functions and their browser runner, and the assets. An original
