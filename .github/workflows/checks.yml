@@ -1,5 +1,6 @@
 # The required check on every pull request into main: data, build, tests, the CV as a tracker reads it, the GitHub
-# links, nothing private, title/body/branch format. Free: a public repo's Actions minutes cost nothing.
+# links, every page in headless Chrome, nothing private, title/body/branch format. Free: a public repo's Actions
+# minutes cost nothing.
 name: checks
 
 on:
@@ -48,3 +49,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node tools/check-links.js
+      - name: Pages in a browser (JS errors, failed loads, sideways overflow, blurry images)
+        run: node .claude/skills/screenshots/shots.js _site/*.html --check --width=390,1440 --theme=light,dark
