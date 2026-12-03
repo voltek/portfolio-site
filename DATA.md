@@ -10,13 +10,14 @@ numbers and "Now building" are computed (`lib/calc.js`); never type them. After 
 - **Dates:** `"2026-07"` (counts from the month's first day) or `"2026-07-15"`; `end: null` while ongoing. `work` stays
   oldest first: that order is the episode order.
 - **An English text written or changed brings its Spanish** in the same change: `{ en, es }`, also where only the site
-  shows it. A plain string is a site text still without Spanish; `es: null` means the Spanish still needs approval
-  (until then the Spanish CV shows the English). Every shown plain string is counted, whatever its length; names are
-  not (skills, stack and library items, people, employers, projects, source paths, files, code identifiers such as
+  shows it: the build draws every page in Spanish too, under `/es/`. A plain string is a site text still without
+  Spanish; Alan approves both languages together in the delivery note (`tools/copy.js`). Every shown plain string is
+  counted, whatever its length; names are not (skills, stack and library items, people, employers, projects, source paths, files, code identifiers such as
   `GetNotesUseCase`), and a name whose Spanish differs has it in `cv.terms` (one of 4+ words counts until it is
   listed there, with itself when written alike). `check-data` stops the build unless the
   count equals `SPANISH_DEBT`, so translating one lowers it in the same change; a text the same in both languages is
-  `{ en: x, es: x }`. A page reads a text through `en()` (`tools/pages/common.js`), never directly.
+  `{ en: x, es: x }`. A page reads a text through `tr()` (`tools/pages/common.js`), never directly: the build draws
+  every page twice, English at the root and Spanish under `es/`, and `tr()` gives the page's language.
 
 ## I finished a project
 
@@ -80,7 +81,7 @@ file's `video` (`data/cases/<page>.js`), in the middle of the screens strip.
 
 ## The share images (assets/og.jpg, assets/projects/<page>/og.jpg)
 
-1200×630 each, no date and no status. The landings' `assets/og.jpg` is made from `profile` (name, `title`, `share.line`
+1200×630 each, no date and no status, each with its Spanish twin beside it (`og-es.jpg`, for the `/es/` pages). The landings' `assets/og.jpg` is made from `profile` (name, `title`, `share.line`
 with its `**…**` highlight, `stack`, `links.site`, the cut-out's full copy). A case's is made from `profile` (name, `title`, `links.site`), its project's `name` and its case file's `share`:
 `line` (`{ en, es }`, a sentence that holds whatever the status, its `**…**` the highlight), `stack` (the footer's names)
 and `shot` (one of the project's `shots`, standing on the rule); a case without `share` shares the landings' image.

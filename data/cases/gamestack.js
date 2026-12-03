@@ -53,11 +53,11 @@ module.exports = {
     body: [
       {
         en: "GameStack is two things built together: an app headed for Google Play, and a harness (the rules, procedures and automatic checks AI agents work inside) that is meant to be taken to other projects.",
-        es: "GameStack son dos cosas construidas juntas: una app con destino a Google Play y un harness (las reglas, los procedimientos y los controles automáticos dentro de los que trabajan los agentes de IA), pensado para llevarse a otros proyectos."
+        es: "GameStack son dos cosas construidas juntas: una app con destino a Google Play y un harness (las reglas, los procedimientos y los checks automáticos dentro de los que trabajan los agentes de IA), pensado para llevarse a otros proyectos."
       },
       {
         en: "When serving users more fully and learning that whole path pull apart, learning wins. The rule is written down, because it explains choices that would look odd in a normal product.",
-        es: "Cuando servir mejor al usuario y aprender todo ese camino se contradicen, gana el aprendizaje. La regla está escrita porque explica decisiones que se verían raras en un producto normal."
+        es: "Cuando servir mejor al usuario y aprender toda esa ruta se contradicen, gana el aprendizaje. La regla está escrita porque explica decisiones que se verían raras en un producto normal."
       }
     ]
   },
@@ -136,7 +136,7 @@ module.exports = {
       cost: { en: "20 of the 151 defects measured appeared only in round 3 or later. I decide the findings that need judgment; the rest stand unless I reopen them.", es: "20 de los 151 defectos medidos aparecieron apenas en la ronda 3 o después. Yo decido los hallazgos que requieren criterio; los demás quedan firmes salvo que los reabra." },
       files: ["repo:.claude/skills/review-round/SKILL.md", "adr:0049-review-rounds-are-capped-and-the-human-confirms-the-triage.md"] },
     { what: { en: "Session state lives outside the repository", es: "El estado de cada sesión vive fuera del repositorio" },
-      instead: { en: "Committing the handoff note", es: "Hacer commit de la nota de relevo" },
+      instead: { en: "Committing the session handoff", es: "Hacer commit del handoff de sesión" },
       why: { en: "Every pull request would carry one person's live state.", es: "Cada pull request cargaría con el estado en curso de una persona." },
       cost: { en: "A team would need a shared place for it, which is still open (#159).", es: "Un equipo necesitaría un lugar compartido, que sigue pendiente (#159)." },
       files: ["repo:.claude/skills/checkpoint/SKILL.md", "adr:0045-the-session-handoff-is-kept-by-a-committed-skill-and-hook.md", "issue:159"] }
@@ -162,7 +162,7 @@ module.exports = {
   ai: {
     intro: {
       en: "AI agents write the code and the documents. I choose the work, decide what the rules don't settle, and nothing merges without my yes.",
-      es: "Los agentes de IA escriben el código y los documentos. Yo elijo el trabajo, decido lo que las reglas no resuelven y nada se fusiona sin mi visto bueno."
+      es: "Los agentes de IA escriben el código y los documentos. Yo elijo el trabajo, decido lo que las reglas no resuelven y no se hace merge de nada sin mi visto bueno."
     },
     // the stages by actor (at most 8 and 3): what each one does in each; an actor left out does nothing there
     actors: [
@@ -193,10 +193,10 @@ module.exports = {
         auto: { en: "build, test, lint and commit checks", es: "build, tests, lint y reglas de commit" } },
       { name: { en: "Merge", es: "Merge" },
         me: { en: "say yes", es: "lo autorizo" },
-        ai: { en: "merge it", es: "lo fusiona" },
+        ai: { en: "merge it", es: "hace el merge" },
         auto: { en: "branch protection holds it until the checks pass", es: "la protección de rama lo detiene hasta que pasan los checks" } },
       { name: { en: "Checkpoint", es: "Checkpoint" },
-        ai: { en: "write the note the next session starts from", es: "escribe la nota con la que empieza la siguiente sesión" } }
+        ai: { en: "write the handoff the next session starts from", es: "escribe el handoff con el que empieza la siguiente sesión" } }
     ],
     // the harness piece by piece: grouped by what it controls; kind is how it holds,
     // "blocks", "waits" (for my yes) or "guides", named in copy.case.harness
@@ -221,13 +221,13 @@ module.exports = {
           files: ["repo:.claude/skills/"] },
         { name: { en: "Decision records (ADRs)", es: "Registros de decisión (ADR)" }, kind: "guides", text: { en: "each one states what enforces it: a test, a CI check, a setting, or prose only", es: "cada uno indica qué lo hace cumplir: un test, un check de CI, una configuración o solo texto" },
           files: ["adr:README.md"] },
-        { name: { en: "Session note", es: "Nota de sesión" }, kind: "guides", text: { en: "a hook opens each session with where the work stands; the checkpoint Skill rewrites the note", es: "un hook abre cada sesión con el estado del trabajo; la Skill checkpoint reescribe la nota" },
+        { name: { en: "Session handoff", es: "Handoff de sesión" }, kind: "guides", text: { en: "a hook opens each session with where the work stands; the checkpoint Skill rewrites the handoff", es: "un hook abre cada sesión con el estado del trabajo; la Skill checkpoint reescribe el handoff" },
           files: ["repo:.claude/hooks/session-start.sh", "repo:.claude/skills/checkpoint/SKILL.md"] }
       ] },
       { name: { en: "What they may do", es: "Qué pueden hacer" }, pieces: [
         { name: { en: "Deny rules", es: "Reglas deny" }, kind: "blocks", text: { en: "refuse the common ways to skip a git hook, push to main or change branch protection", es: "rechazan las formas comunes de saltarse un hook de git, hacer push a main o cambiar la protección de rama" },
           files: ["repo:.claude/settings.json"] },
-        { name: { en: "Ask rules", es: "Reglas ask" }, kind: "waits", text: { en: "opening, editing or merging a pull request stops for my yes", es: "abrir, editar o fusionar un pull request se detiene hasta mi visto bueno" },
+        { name: { en: "Ask rules", es: "Reglas ask" }, kind: "waits", text: { en: "opening, editing or merging a pull request stops for my yes", es: "abrir, editar o hacer merge de un pull request espera mi visto bueno" },
           files: ["repo:.claude/settings.json"] },
         { name: { en: "Memory hook", es: "Hook de memoria" }, kind: "blocks", text: { en: "stops the first write to each agent memory file, so the agent asks whether the lesson belongs in the repo", es: "detiene la primera escritura en cada archivo de memoria del agente, para que se pregunte si la lección va en el repo" },
           files: ["repo:.claude/hooks/memory-gate.mjs", "adr:0066-agent-memory-holds-only-what-is-personal.md"] }
@@ -287,6 +287,6 @@ module.exports = {
       en: "Where the app goes next, screen by screen, on its way to Google Play.",
       es: "Hacia dónde va la app, pantalla por pantalla, camino a Google Play."
     },
-    designed: { en: "Designed: the screen has an approved mockup, which may still change.", es: "Diseñada: la pantalla tiene un mockup aprobado, que aún puede cambiar." }
+    designed: { en: "Designed: the screen has an approved mockup, which may still change.", es: "Diseñado: la pantalla tiene un mockup aprobado, que aún puede cambiar." }
   }
 };

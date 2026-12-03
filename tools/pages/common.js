@@ -3,9 +3,28 @@
 const C = require("../../lib/calc.js");
 const IMG = require("../../lib/images.js");
 
-// a site text: a plain string, or { en, es }, of which the pages show the English
-const en = s => s && typeof s === "object" && typeof s.en === "string" ? s.en : s;
-const esc = s => String(en(s)).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// The language of the page being drawn: build.js draws each page once per language inside withLang(); outside it
+// (the CV, og.js) it is English. A site text is a plain string (a name), or { en, es }, of which tr() gives the page's
+// language; a Spanish page with a text still missing its Spanish stops the build (check-data counts them).
+const LANGS = ["en", "es"];
+let LANG = "en";
+const lang = () => LANG;
+const withLang = (l, f) => { const was = LANG; LANG = l; try { return f(); } finally { LANG = was; } };
+const tr = s => {
+  if (!(s && typeof s === "object" && typeof s.en === "string")) return s;
+  if (typeof s[LANG] !== "string") throw new Error(`no ${LANG} for "${s.en.slice(0, 60)}"`);
+  return s[LANG];
+};
+// a proof row keeps its label and note plain, their Spanish beside them in es: { label, note } (check-data): the row in
+// the page's language
+const proofRow = r => { if (LANG === "en") return r;
+  if (!r.es) throw new Error(`no ${LANG} for the proof row "${r.label}"`);
+  return { ...r, ...r[LANG] }; };
+// a name in the page's language: cv.terms holds the Spanish of every skill, stack or place name that changes (DATA.md)
+const TERMS = require("../../data/portfolio.js").cv.terms;
+const term = s => LANG === "es" && typeof s === "string" && TERMS[s] || s;
+// every text a page draws goes through esc(): the page's language, then its name in that language, escaped
+const esc = s => String(term(tr(s))).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // a skill's name: "Google Maps · Places" never breaks before its dot
 const skillName = s => esc(s).replace(/ · /g, "&nbsp;· ");
 // a stack in one line, plain text (the CV: an ATS reads it) or HTML for the pages, where no name breaks in two and no line
@@ -16,7 +35,7 @@ const stackHtml = list => list.map((t, i) => `<span class="nb">${esc(t)}${i < li
 const md = (s, tag = "em") => s.replace(/\*\*(.+?)\*\*/g, `<${tag}>$1</${tag}>`);
 
 // The context of one build: the data, the build day and what is computed once from both.
-const context = (data, now) => ({ data, now, careerYears: C.careerYears(data, now) });
+const context = (data, now) => ({ data, now, careerYears: C.careerYears(data, now), lang: LANG });
 
 // is this place (or employer) still running? Only then can its length change after the build.
 const open = (data, id) => {
@@ -25,7 +44,7 @@ const open = (data, id) => {
 };
 const lapseOf = (ctx, id) => {
   const w = ctx.data.work.find(x => x.id === id) || ctx.data.employers[id];
-  return C.lapse(w.start, w.end, ctx.now);
+  return C.lapse(w.start, w.end, ctx.now, ctx.lang);
 };
 
 // A computed value as HTML: the build-day value, marked so live.js recomputes it on the reading day.
@@ -35,7 +54,7 @@ const calc = {
   lapse: (ctx, id) => open(ctx.data, id) ? `<span data-calc="lapse" data-id="${id}">${lapseOf(ctx, id)}</span>` : lapseOf(ctx, id),
   // a skill's length on the pages (C.skillLength: "7+ yrs" or nothing); marked while a place that adds years still runs
   len: (ctx, i) => {
-    const s = ctx.data.skills[i], v = C.skillLength(s, ctx.data, ctx.now);
+    const s = ctx.data.skills[i], v = C.skillLength(s, ctx.data, ctx.now, ctx.lang);
     const live = s.len !== false && s.at.some(r => typeof r === "object" ? !r.part && r.end === undefined && open(ctx.data, r.id) : open(ctx.data, r));
     return live ? `<span data-calc="skill-len" data-i="${i}">${v}</span>` : v;
   },
@@ -43,6 +62,9 @@ const calc = {
   years: (ctx, w) => { const v = C.yearSpanShort([w], ctx.now);
     return w.end == null ? `<span data-calc="years-short" data-ids="${w.id}">${v}</span>` : v; }
 };
+
+// "AH": the bar's mark where the name does not fit (Cartoon on phones, Quick's world at the narrowest)
+const initials = name => { const [first, ...rest] = name.split(" "); return first[0] + rest.join(" ")[0]; };
 
 // A roadmap step's status on the landing: "designed" is drawn as "next" there; only the case tells them apart.
 const landingStatus = s => s === "designed" ? "next" : s;
@@ -61,9 +83,9 @@ const matrix = data => {
   const jobs = data.work.filter(w => w.type === "job"), builds = data.work.filter(w => w.type === "project");
   const places = [...jobs, ...builds];
   const state = s => places.map(w => { const r = s.at.find(r => (typeof r === "string" ? r : r.id) === w.id); return !r ? "" : r.part ? "part" : "on"; });
-  const say = (s, legend) => { const st = state(s), names = test => places.filter((w, i) => test(w, st[i])).map(w => w.name);
+  const say = (s, legend) => { const st = state(s), names = test => places.filter((w, i) => test(w, st[i])).map(w => term(w.name));
     return [[legend.client, names((w, x) => x === "on" && w.type === "job")], [legend.own, names((w, x) => x === "on" && w.type === "project")], [legend.part, names((w, x) => x === "part")]]
-      .filter(([, n]) => n.length).map(([k, n]) => `${en(k)}: ${n.join(", ")}.`).join(" "); };
+      .filter(([, n]) => n.length).map(([k, n]) => `${tr(k)}: ${n.join(", ")}.`).join(" "); };
   return { jobs, builds, places, state, say };
 };
 
@@ -72,7 +94,7 @@ const matrix = data => {
 const text = (ctx, s, { id, pin, updated, tag } = {}) => md(esc(s), tag)
   .replace(/\{careerYears\}/g, () => calc.career(ctx))
   .replace(/\{lapse\}/g, () => calc.lapse(ctx, id))
-  .replace(/\{(pinDate|updated)\}/g, m => C.fill(m, { pin, updated }));
+  .replace(/\{(pinDate|updated)\}/g, m => C.fill(m, { pin, updated, lang: ctx.lang }));
 
 // What live.js needs to recompute the marked values: places, employers and skills, without any copy.
 // year: the build year (the last column of a year grid), so the browser knows how many years to add.
@@ -83,18 +105,24 @@ const calcData = (data, year) => JSON.stringify({
   skills: data.skills.map(({ name, at, len }) => ({ name, at, len }))
 }).replace(/</g, "\\u003c");
 
-// <title>, description, canonical, share previews (Open Graph) and the JSON-LD Person, for the page at `file`.
+// A page's address in a language: English at the root, Spanish under /es/ at the same name (DECISIONS.md → The site in
+// Spanish). shareFile: a share image's file in that language (tools/og.js draws both).
+const pageUrl = (site, file, l = LANG) => site + (l === "en" ? "" : `${l}/`) + (file === "index.html" ? "" : file);
+const shareFile = (f, l = LANG) => l === "en" ? f : f.replace(/\.jpg$/, `-${l}.jpg`);
+const LOCALE = { en: "en_US", es: "es_MX" };
+
+// <title>, description, canonical, the page's twin in the other language (hreflang), share previews (Open Graph) and the JSON-LD Person, for the page at `file`.
 // A case study passes its own description (its lede), type "article", its own share image and no Person: the Person
 // lives on the landing.
 const head = (ctx, { title, file, themeColor, desc: own, type = "profile", person: withPerson = true, image: img, imageAlt }) => {
-  const p = ctx.data.profile, site = p.links.site, url = site + (file === "index.html" ? "" : file);
-  const desc = own || C.fill(en(ctx.data.copy.page.description), { careerYears: ctx.careerYears });
+  const p = ctx.data.profile, site = p.links.site, url = pageUrl(site, file);
+  const desc = own || C.fill(tr(ctx.data.copy.page.description), { careerYears: ctx.careerYears });
   // ?v= the image's own fingerprint: LinkedIn, WhatsApp and Slack keep a preview by its address, so a new image takes a new one
-  const imgFile = img || "assets/og.jpg";
+  const imgFile = shareFile(img || "assets/og.jpg");
   const image = site + imgFile + "?v=" + IMG.hashOf(require("path").join(__dirname, "..", "..", imgFile)).slice(0, 8);
   const person = {
-    "@context": "https://schema.org", "@type": "Person",
-    name: p.name, alternateName: p.alternateName, jobTitle: p.title.en, url: site,
+    "@context": "https://schema.org", "@type": "Person", "@id": `${site}#person`, // one person in both languages
+    name: p.name, alternateName: p.alternateName, jobTitle: tr(p.title), url: site,
     image: site + IMG.copiesOf(p.photo.src).full, email: `mailto:${p.email}`,
     sameAs: [p.links.linkedin, p.links.github], knowsAbout: p.stack
   };
@@ -102,6 +130,8 @@ const head = (ctx, { title, file, themeColor, desc: own, type = "profile", perso
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(desc)}">`,
     `<link rel="canonical" href="${url}">`,
+    ...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${pageUrl(site, file, l)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${pageUrl(site, file, "en")}">`,
     ...Object.entries(themeColor).map(([scheme, c]) => `<meta name="theme-color" content="${c}" media="(prefers-color-scheme: ${scheme})">`),
     // the VK mark (tools/favicon.js): the SVG where the browser takes one, the .ico (at the root, where browsers look
     // without being told) for the rest, and the icon a phone puts on its home screen
@@ -115,8 +145,9 @@ const head = (ctx, { title, file, themeColor, desc: own, type = "profile", perso
     `<meta property="og:image" content="${image}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="${esc(imageAlt || `${p.name} · ${p.title.en}`)}">`,
-    `<meta property="og:locale" content="en_US">`,
+    `<meta property="og:image:alt" content="${esc(imageAlt || `${p.name} · ${tr(p.title)}`)}">`,
+    `<meta property="og:locale" content="${LOCALE[LANG]}">`,
+    ...LANGS.filter(l => l !== LANG).map(l => `<meta property="og:locale:alternate" content="${LOCALE[l]}">`),
     `<meta name="twitter:card" content="summary_large_image">`,
     withPerson ? `<script type="application/ld+json">${JSON.stringify(person).replace(/</g, "\\u003c")}</script>` : ""
   ].filter(Boolean).join("\n");
@@ -132,7 +163,7 @@ const fillTemplate = (tpl, data, parts, file) => noObject(file, partials(tpl).re
     if (!(key in parts)) throw new Error(`${file}: no renderer for {{@${key}}}`);
     return parts[key];
   }
-  const v = en(key.split(".").reduce((o, k) => o == null ? o : o[k], data));
+  const v = tr(key.split(".").reduce((o, k) => o == null ? o : o[k], data));
   if (typeof v !== "string") throw new Error(`${file}: {{${key}}} is not a text in the data`);
   return esc(v);
 }));
@@ -155,7 +186,7 @@ const srcset = (src, size, big) => {
 // "Open to work · Mexico City (UTC−6) · …": it breaks between its phrases, never inside one; the "·" are drawn by the
 // pages' CSS before each phrase and clipped at the start of a line, so no line starts or ends with one. After the time zone goes
 // an empty, hidden clock phrase that live.js fills with the local time (the build's time would be wrong by reading time).
-const status = p => { const phrases = en(p.status).split(" · ");
+const status = p => { const phrases = tr(p.status).split(" · ");
   const clock = p.timeZone ? ` <span class="clock" data-tz="${esc(p.timeZone)}" hidden><time></time></span>` : "";
   return phrases.map((s, i) => `<span>${esc(s).replace(/(\(UTC[^)]*\))/, '<span class="tz">$1</span>')}</span>${/\(UTC/.test(s) && i < phrases.length - 1 ? clock : ""}`).join(" "); };
 
@@ -176,6 +207,6 @@ const cvMenu = (ctx, cls, stroke) => { const cta = ctx.data.copy.cta;
 
 // the learning path counted: true whichever blocks are in progress (Quick's card, the case's opening)
 const pathCount = (copy, L) => { const count = s => L.blocks.filter(b => b.status === s).length, now = count("now");
-  return en(now ? copy.path.line : copy.path.lineNone).replace("{done}", count("done")).replace("{now}", now).replace("{total}", L.blocks.length); };
+  return tr(now ? copy.path.line : copy.path.lineNone).replace("{done}", count("done")).replace("{now}", now).replace("{total}", L.blocks.length); };
 
-module.exports = { pathCount, CV_FILES, cvMenu, C, en, esc, landingStatus, skillName, skillRows, md, stackLine, stackHtml, context, open, lapseOf, calc, matrix, text, calcData, head, fillTemplate, srcset, status, ICON };
+module.exports = { term, proofRow, initials, LANGS, lang, withLang, pageUrl, shareFile, pathCount, CV_FILES, cvMenu, C, tr, esc, landingStatus, skillName, skillRows, md, stackLine, stackHtml, context, open, lapseOf, calc, matrix, text, calcData, head, fillTemplate, srcset, status, ICON };

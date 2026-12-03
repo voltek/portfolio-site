@@ -5,11 +5,32 @@ const fs = require("fs"), path = require("path");
 
 const site = path.join(__dirname, "..", "_site");
 const SITE_URL = "https://alanhernandez.dev/";
-const pages = fs.existsSync(site) ? fs.readdirSync(site).filter(f => f.endsWith(".html")) : [];
+// English at the root, Spanish in es/ at the same names
+const html = dir => fs.existsSync(path.join(site, dir)) ? fs.readdirSync(path.join(site, dir)).filter(f => f.endsWith(".html")).map(f => dir + f) : [];
+const pages = [...html(""), ...html("es/")];
 
 test("the site is built", () => {
   assert.ok(pages.length, "no pages in _site/: run node tools/build.js first");
   for (const p of ["index.html", "cartoon.html"]) assert.ok(pages.includes(p), `${p} is missing`);
+});
+
+test("every page has its twin in the other language", () => {
+  const en = pages.filter(p => !p.startsWith("es/")), es = pages.filter(p => p.startsWith("es/")).map(p => p.slice(3));
+  assert.deepEqual(es.sort(), en.sort());
+});
+
+// the page's own address, in its language (the landing is its folder)
+const urlOf = (file, lang) => SITE_URL + (lang === "es" ? "es/" : "") + (file === "index.html" ? "" : file);
+
+test("the sitemap lists every page with its twins", () => {
+  const map = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
+  for (const p of pages) {
+    const lang = p.startsWith("es/") ? "es" : "en", file = p.replace(/^es\//, "");
+    const entry = map.split("<url>").find(u => u.includes(`<loc>${urlOf(file, lang)}</loc>`));
+    assert.ok(entry, `${p} is not in the sitemap`);
+    for (const [a, l] of [["en", "en"], ["es", "es"], ["x-default", "en"]])
+      assert.ok(entry.includes(`hreflang="${a}" href="${urlOf(file, l)}"`), `${p}: the sitemap has no ${a} alternate`);
+  }
 });
 
 // every <name ...> tag as a map of its attributes, whatever their order or quotes
@@ -22,6 +43,15 @@ for (const page of pages) {
     assert.ok((tags(html, "html")[0] || {}).lang, "no lang on <html>");
     assert.ok(((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || "").trim(), "no title");
     const metas = tags(html, "meta"), links = tags(html, "link");
+    // its language, its own address and its twin's (DECISIONS.md → The site in Spanish)
+    const lang = page.startsWith("es/") ? "es" : "en", file = page.replace(/^es\//, ""), other = lang === "en" ? "es" : "en";
+    assert.equal(tags(html, "html")[0].lang, lang, "<html lang> is not the page's folder's language");
+    assert.equal((links.find(l => l.rel === "canonical") || {}).href, urlOf(file, lang), "the canonical is not the page's own address");
+    for (const [a, l] of [["en", "en"], ["es", "es"], ["x-default", "en"]])
+      assert.equal((links.find(l2 => l2.rel === "alternate" && l2.hreflang === a) || {}).href, urlOf(file, l), `no ${a} alternate`);
+    assert.equal((metas.find(m => m.property === "og:locale") || {}).content, lang === "es" ? "es_MX" : "en_US", "og:locale");
+    const twin = tags(html, "a").find(a => (a.class || "").split(/\s+/).includes("lang"));
+    assert.ok(twin && twin.hreflang === other && path.posix.normalize(path.posix.join(path.posix.dirname(page), twin.href)) === (other === "es" ? "es/" : "") + file, "the bar's language link does not go to the twin");
     assert.ok((metas.find(m => m.name === "description") || {}).content, "no description");
     assert.ok(links.some(l => (l.rel || "").split(/\s+/).includes("icon") && l.href), "no favicon");
     const og = (metas.find(m => m.property === "og:image") || {}).content || "";

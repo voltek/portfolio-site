@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-world="read">
+<html lang="{{@lang}}" data-world="read">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,6 +31,9 @@
   .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border:1px solid var(--field-rule);border-radius:999px;padding:4px 12px}
   .status i{width:8px;height:8px;border-radius:50%;background:var(--done);flex:none}
   .deck{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:44ch;margin-top:18px}
+  /* the highlight moves whole to the next line; the Spanish one is wider than a phone, so there it breaks (clone keeps
+     each line's box) */
+  @media (max-width:640px){ :lang(es) .deck em{white-space:normal} }
   .deck em{white-space:nowrap;font-style:normal;background:var(--on-field);color:var(--field);padding:.04em .1em .04em .2em;margin-left:-.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
   .stack{list-style:none;margin-top:20px;font-weight:600;font-size:15px;line-height:1.9;color:var(--on-field-2);max-width:56ch}
   /* the dot goes before each item; the one that starts a line falls outside the clip, so no line ends or starts with it */
@@ -322,7 +325,7 @@
 <div class="topbar" id="top">
   <div class="wrap">
     <div class="mast">
-      <a class="who" href="#">{{profile.name}}</a>
+      <a class="who" href="#"><span class="nm">{{profile.name}}</span><b class="ini" aria-hidden="true">{{@initials}}</b></a>
       <div class="right">
         <nav aria-label="{{copy.aria.primary}}" id="nav">{{@nav}}</nav>
         <a class="full" href="cartoon.html"><span class="long">{{copy.links.toCartoon.long}}</span><span class="short">{{copy.links.toCartoon.short}}</span></a>
@@ -338,7 +341,7 @@
       {{@portrait}}
       <div class="lead">
         <h1>{{@name}}</h1>
-        <div class="role"><strong>{{profile.title.en}}</strong><span class="status"><i aria-hidden="true"></i><span class="t">{{@status}}</span></span></div>
+        <div class="role"><strong>{{profile.title}}</strong><span class="status"><i aria-hidden="true"></i><span class="t">{{@status}}</span></span></div>
         <p class="deck">{{@lede}}</p>
         <ul class="stack" aria-label="{{copy.aria.stack}}">{{@stack}}</ul>
         <div class="ctas">

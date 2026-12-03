@@ -7,7 +7,7 @@ const link = (href, label = bare(href)) => `<a href="${esc(href)}">${esc(label)}
 const DOT = '<span class="sep"> · </span>';
 
 module.exports = ({ data, now, careerYears }, lang, { phone, fullName } = {}) => {
-  // a Spanish text still pending (es: null; check-data lists it) goes out in English, never as "null"
+  // a Spanish text missing (check-data stops the build on it) would go out in English, never as "null"
   const p = data.profile, cv = data.cv, t = o => o[lang] == null ? o.en : o[lang];
   const fill = s => C.fill(s, { careerYears });
   const md = s => mark(esc(fill(s)), "strong");

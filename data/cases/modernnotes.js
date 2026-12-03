@@ -85,7 +85,7 @@ module.exports = {
   ],
 
   tests: {
-    intro: { en: "13 unit test classes: all seven use cases, both ViewModels, the local and remote repositories and both mappers, with shared test factories, a main-dispatcher rule and a fake clock.", es: "13 clases de tests unitarios: los siete casos de uso, ambos ViewModels, los repositorios local y remoto y ambos mappers, con factories de prueba compartidas, una regla para el main dispatcher y un reloj falso." },
+    intro: { en: "13 unit test classes: all seven use cases, both ViewModels, the local and remote repositories and both mappers, with shared test factories, a main-dispatcher rule and a fake clock.", es: "13 clases de tests unitarios: los siete casos de uso, ambos ViewModels, los repositorios local y remoto y ambos mappers, con factories de test compartidas, una regla para el main dispatcher y un reloj falso." },
     items: [
       { text: { en: "The remote repository is tested against a real HTTP layer with MockWebServer, including an HTTP 500 case.", es: "El repositorio remoto se prueba contra una capa HTTP real con MockWebServer, incluido un caso HTTP 500." }, files: ["test:data/notes/remote/repositories/RemoteNotesRepositoryImplTest.kt"] },
       { text: { en: "One instrumented test runs the DAO against an in-memory database and checks each sort order and the create, read, update and delete queries.", es: "Un test instrumentado corre el DAO contra una base de datos en memoria y revisa cada orden y las consultas de crear, leer, actualizar y borrar." }, files: ["androidTest:NoteDaoTest.kt"] }

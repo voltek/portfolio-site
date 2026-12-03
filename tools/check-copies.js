@@ -8,6 +8,7 @@ const src = path.join(__dirname, "..", "src");
 
 const DELIBERATE = [
   // every page has it by nature, one line each
+  '<html lang="{{@lang}}" data-world="read">',
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
   '<link rel="stylesheet" href="tokens.css">',
   "*{box-sizing:border-box;margin:0;padding:0}",

@@ -19,5 +19,6 @@
     // the shadow once the page moves under the bar
     const stuck = () => top.classList.toggle("stuck", scrollY > 4); addEventListener("scroll", stuck, { passive:true }); stuck();
 
-    currentSection(nav);
+    // a case's Contact sits beside the menu, as the page's action: it is marked too once the page reaches it
+    currentSection(nav, [...right.querySelectorAll('.full[href^="#"]')]);
   })();

@@ -5,14 +5,15 @@
   const src = document.getElementById("calc-data");
   if (!src || !window.CALC) return;
   const C = window.CALC, D = JSON.parse(src.textContent), now = C.today(), Y1 = now.getUTCFullYear();
+  const L = document.documentElement.lang === "es" ? "es" : "en";   // the page's language writes the lengths
   const find = id => D.work.find(w => w.id === id) || D.employers[id];
 
-  const parts = el => { const w = find(el.dataset.id); return C.lapseParts(w.start, w.end, now); };
+  const parts = el => { const w = find(el.dataset.id); return C.lapseParts(w.start, w.end, now, L); };
   const value = {
     career: () => C.careerYears(D, now),
     // data-about: Cartoon's words for screen readers ("about 4 months" instead of "≈ 4 months")
-    lapse: el => { const w = find(el.dataset.id), v = C.lapse(w.start, w.end, now); return el.dataset.about ? v.replace("≈", el.dataset.about) : v; },
-    "skill-len": el => C.skillLength(D.skills[el.dataset.i], D, now),
+    lapse: el => { const w = find(el.dataset.id), v = C.lapse(w.start, w.end, now, L); return el.dataset.about ? v.replace("≈", el.dataset.about) : v; },
+    "skill-len": el => C.skillLength(D.skills[el.dataset.i], D, now, L),
     year: () => Math.max(Y1, D.year),
     years: el => C.yearSpan(el.dataset.ids.split(",").map(find), now),
     "years-short": el => C.yearSpanShort(el.dataset.ids.split(",").map(find), now),

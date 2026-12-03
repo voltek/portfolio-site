@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-world="cartoon">
+<html lang="{{@lang}}" data-world="cartoon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -131,6 +131,8 @@
   /* day or night: a white button like the menu, showing the theme it switches to */
   .theme{flex:none;display:inline-grid;place-items:center;width:46px;height:46px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);transition:transform var(--t-quick),box-shadow var(--t-quick)}
   .theme svg{width:22px;height:22px}
+  /* the same page in the other language: a button like the theme's, holding the other language's code */
+  .theme.lang{font-weight:800;font-size:16px;text-decoration:none}
   .menu{display:none;height:46px;padding:0 14px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-weight:800;font-size:16px;align-items:center;gap:8px}
   .menu svg{width:18px;height:18px}
 
@@ -693,6 +695,7 @@
   <a class="mark" href="#"><b class="mono" aria-hidden="true">{{@initials}}</b>{{@markPhoto}}<span class="nm">{{profile.name}}</span><span class="sr">, {{copy.aria.home}}</span></a>
   <div class="links" id="links">{{@nav}}</div>
   <a class="quick" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4z M12 2v4h4 M7 10h6 M7 13h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="long">{{copy.links.toQuick.long}}</span><span class="short">{{copy.links.toQuick.short}}</span></a>
+  {{@twin}}
   <button class="theme" id="theme" type="button" aria-label="{{copy.aria.toDark}}" data-to-dark="{{copy.aria.toDark}}" data-to-light="{{copy.aria.toLight}}">
     <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.8" fill="currentColor"/><path d="M10 1.5v2.4M10 16.1v2.4M1.5 10h2.4M16.1 10h2.4M4 4l1.7 1.7M14.3 14.3L16 16M4 16l1.7-1.7M14.3 5.7L16 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 017.4 4.5a6.5 6.5 0 108.1 8.1z" fill="currentColor"/></svg>

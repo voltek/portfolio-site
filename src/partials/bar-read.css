@@ -9,6 +9,7 @@
   html{scroll-padding-top:84px}
   .mast{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;padding:14px 0;border-bottom:1px solid var(--field-rule)}
   .mast .who{font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+  .who .ini{display:none}
   .mast .right{display:flex;align-items:center;gap:24px}
   .mast nav{display:flex;gap:24px;font-weight:600;font-size:15px}
   .mast nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
@@ -16,10 +17,14 @@
   .mast nav a[aria-current="true"]{border-bottom-color:var(--on-field)}
   .mast .full{font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--field-rule);border-radius:4px;padding:6px 12px;white-space:nowrap}
   .mast .full:hover{border-color:var(--go)}
+  /* a case's Contact, once the page reaches it: the box in the ink the sections' current line takes */
+  .mast .full[aria-current="true"]{border-color:var(--on-field);box-shadow:inset 0 -2px 0 var(--on-field)}
   .full .short{display:none}
   .theme{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:999px;border:1.5px solid var(--field-rule);background:none;color:var(--on-field);cursor:pointer}
   .theme:hover{border-color:var(--go)}
   .theme svg{width:18px;height:18px}
+  /* the same page in the other language: the theme's circle, holding the other language's code */
+  .theme.lang{font-weight:800;font-size:13px;letter-spacing:.04em;text-decoration:none}
   /* a tap answers at once: no wait to tell it from a double-tap zoom, and quick taps are each a tap */
   .topbar a,.topbar button{touch-action:manipulation}
   /* when the sections don't fit the bar, they sit behind a menu button; the script measures the bar and sets .compact,
@@ -40,4 +45,6 @@
     .full .long{display:none} .full .short{display:inline}
   }
   /* the narrowest phones (320 px): the name, the page's action, theme and menu still fit one line */
-  @media (max-width:380px){ .mast .who{font-size:14px} .mast .right{gap:6px} .mast{gap:8px} .mast .full{padding:6px 8px;font-size:13px} .theme{width:36px;height:36px} .menu{width:40px} }
+  /* there the name gives way to "AH", on Quick (whose hero shows it just below) and the cases (whose bar has no room
+     for it either); the link's name stays the full name */
+  @media (max-width:380px){ .who .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .who .ini{display:inline;font-size:17px;letter-spacing:.02em} .mast .who{font-size:14px} .mast .right{gap:6px} .mast{gap:8px} .mast .full{padding:6px 8px;font-size:13px} .theme{width:36px;height:36px} .menu{width:40px} }

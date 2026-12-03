@@ -1,5 +1,6 @@
 // Makes the 1200×630 images link previews show (LinkedIn, Slack, WhatsApp…), with Edge headless: the landing's
-// assets/og.jpg and one per case study, assets/projects/<page>/og.jpg (DECISIONS.md → Share image).
+// assets/og.jpg and one per case study, assets/projects/<page>/og.jpg (DECISIONS.md → Share image), each also in
+// Spanish beside it (og-es.jpg) for the /es/ pages.
 // The landing: Quick's hero on the cobalt field (Alan): the name, role and profile.share.line on the left, the cut-out
 // standing on the footer's rule on the right, as in the hero (comp B), and a footer with the domain and the stack.
 // A case: the same field and footer, the case's name and its share.line (data/cases/<page>.js, **…** highlighted) on
@@ -10,21 +11,23 @@
 // WhatsApp shows the large preview only for an image under 600 KB (safe target: 300 KB), 300 px wide or more.
 const fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto");
 const root = path.join(__dirname, "..");
-const { esc, md } = require("./pages/common.js");
+const { LANGS, withLang, shareFile, esc, md } = require("./pages/common.js");
 const { copiesOf } = require("../lib/images.js");
 const LOCK = "data/og.lock.json";
 
-// every share image of the data: { out, html (to render, with file:/// paths), print (its inputs' fingerprint) }
-const shareImages = data => {
+// every share image of the data, in every language: { out, html (to render, with file:/// paths), print (its inputs'
+// fingerprint) }
+const shareImages = data => LANGS.flatMap(l => withLang(l, () => imagesIn(data, l)));
+const imagesIn = (data, lang) => {
   const p = data.profile, domain = p.links.site.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const make = (out, draw) => {
+  const make = (file, draw) => { const out = shareFile(file, lang);
     const files = [], rel = f => (files.push(f), f), abs = f => "file:///" + path.join(root, f).replace(/\\/g, "/");
     const html = draw(abs), sum = crypto.createHash("sha1").update(draw(rel));
     for (const f of files) sum.update(fs.readFileSync(path.join(root, f)));
     return { out, html, print: sum.digest("hex") };
   };
   const page = (url, style, body, stack, script = "") => `<!doctype html>
-<html lang="en" data-world="read" data-theme="light">
+<html lang="${lang}" data-world="read" data-theme="light">
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="${url("tokens.css")}">
@@ -60,8 +63,8 @@ ${body}
   .ai{position:absolute;left:76px;top:412px;font-size:34px;line-height:1.3}`, `
   <img class="cut" src="${url(copiesOf(p.cutout.src, true).full)}" alt="">
   <h1>${esc(first)}<br>${esc(rest.join(" "))}</h1>
-  <p class="role">${esc(p.title.en)}</p>
-  <p class="ai">${md(esc(p.share.line.en))}</p>`, p.stack))];
+  <p class="role">${esc(p.title)}</p>
+  <p class="ai">${md(esc(p.share.line))}</p>`, p.stack))];
 
   // a case: who made it above its name, the line under it, the app's screen on the right
   for (const w of data.work.filter(x => x.links && x.links.caseStudy)) {
@@ -78,9 +81,9 @@ ${body}
   .phone{position:absolute;right:96px;top:58px;width:300px;height:462px;overflow:hidden;border:10px solid var(--go-ink);border-bottom:0;border-radius:40px 40px 0 0;background:var(--go-ink)}
   .phone img{display:block;width:100%;border-radius:30px 30px 0 0}`, `
   <div class="phone"><img src="${url(s.shot)}" alt=""></div>
-  <p class="who">${esc(p.name)} · ${esc(p.title.en)}</p>
+  <p class="who">${esc(p.name)} · ${esc(p.title)}</p>
   <h1>${esc(w.name)}</h1>
-  <p class="line">${md(esc(s.line.en))}</p>`, s.stack, `
+  <p class="line">${md(esc(s.line))}</p>`, s.stack, `
 <script>
   // a name or a line too long for its room shrinks until it clears the phone by 20 px, once the fonts are in
   document.fonts.ready.then(() => {
