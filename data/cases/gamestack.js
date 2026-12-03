@@ -1,6 +1,6 @@
 // The GameStack case study (gamestack.html): what only the case page says. Its header (name, status, dates,
 // highlights, screens, repo), its roadmap and its learning path come from the project's entry in
-// data/portfolio.js (id "gs"); the bar, the section titles and the labels from copy.case there. Text: copy deck §12.
+// data/portfolio.js (id "gs"); the bar, the section titles and the labels from copy.case there.
 //
 // Conventions: data/cases/modernnotes.js. Also here:
 // · Every text is { en, es }; the pages show the English. A class or library name is a plain string.
@@ -25,7 +25,7 @@ module.exports = {
     es: "Yo decido el producto, diseño el harness y reviso cada cambio; los agentes de IA escriben el código y los documentos."
   },
   // the link preview (tools/og.js → assets/projects/<page>/og.jpg): a line that holds whatever the status, its **…**
-  // highlighted, the stack's line and the screen that stands on the rule. Copy deck §12.2.
+  // highlighted, the stack's line and the screen that stands on the rule.
   share: {
     line: { en: "A game library app, built with AI agents inside **a harness I designed**.", es: "App de biblioteca de videojuegos, hecha con agentes de IA dentro de **un harness que yo diseñé**." },
     stack: ["Kotlin", "Compose", "MVI", "Clean Architecture", "Claude Code agents"],
@@ -198,7 +198,7 @@ module.exports = {
       { name: { en: "Checkpoint", es: "Checkpoint" },
         ai: { en: "write the note the next session starts from", es: "escribe la nota con la que empieza la siguiente sesión" } }
     ],
-    // the harness piece by piece (copy deck §12.8, 11-25): grouped by what it controls; kind is how it holds,
+    // the harness piece by piece: grouped by what it controls; kind is how it holds,
     // "blocks", "waits" (for my yes) or "guides", named in copy.case.harness
     // one line over the pieces, with the frame it borrows (Birgitta Böckeler, martinfowler.com)
     harnessNote: {

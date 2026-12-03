@@ -35,7 +35,7 @@ its length and its skills' years follow.
    (what it is, with its name on Quick and the CV), and a new employer its dates, `role`, `place` and
    `note` (and `kind`, what it is, if its name does not say).
 2. Add its id to the `at` of the skills used there.
-3. `profile.status` (open to work) does not change by itself: update it through the copy deck if Alan stops looking.
+3. `profile.status` (open to work) does not change by itself: change it, with Alan's yes, if he stops looking.
 
 ## New app screenshots (or a new photo)
 
@@ -108,8 +108,8 @@ The path changes only when a block closes, so it never announces what comes next
    `next`. Every step, and every done block without steps, carries its `files` (the case's
    link syntax: `repo:`, `adr:`, `pr:`).
 3. Set `learningPath.updated` to today's date: it is shown as a fact and does not move by itself.
-4. Quick's line counts the blocks and Cartoon's map draws one stop per block by its `short` name (`{ en, es }`,
-   through the copy deck; `check-data` requires it), so neither page needs a change.
+4. Quick's line counts the blocks and Cartoon's map draws one stop per block by its `short` name (`{ en, es }`;
+   `check-data` requires it), so neither page needs a change.
 
 ## Re-pin GameStack
 
@@ -124,7 +124,7 @@ The `new-case-study` skill runs the whole flow (truth, copy, landings); this is 
 1. Set `links.caseStudy` to the page's file name (`gamestack.html`); until step 2 exists the build fails on the
    links unless the page is in `PENDING` (`tools/build.js`), which lists them as "not there yet".
 2. Write `data/cases/<page>.js` (copy `data/cases/modernnotes.js`, which explains its conventions). The header comes
-   from the project's entry; the case file holds what only the case says, approved in the copy deck first. With that
+   from the project's entry; the case file holds what only the case says, approved by Alan first. With that
    file the page joins the build.
 3. Sections are optional: leave one out (`why`, `ai` …) and it leaves the page and the bar. Keep each idea once.
 4. `pin` is the commit every code link points to, and its date. A file is `"path"` under `roots.main`, `"path:15–22"`

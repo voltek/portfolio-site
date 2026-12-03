@@ -1,4 +1,4 @@
-// The CV's body, one language at a time, from data/portfolio.js (its own copy is data.cv; copy deck §11). tools/cv.js prints it.
+// The CV's body, one language at a time, from data/portfolio.js (its own copy is data.cv). tools/cv.js prints it.
 const { C, esc, skillName, skillRows, md: mark, stackLine } = require("./common.js");
 const IMG = require("../../lib/images.js");
 

@@ -112,6 +112,7 @@ flowchart LR
 | **Copies** | [`check-copies.js`](tools/check-copies.js) | Before every build, and in CI | A line of 40+ characters copied into two page templates (or from a partial into a page) instead of shared from `src/partials/`, outside a short list of deliberate copies |
 | **Build** | [`build.js`](tools/build.js) | Locally, and in CI | Any local link or image that does not exist in the built site |
 | **Tests** | [`tests/`](tests) (`node --test`) | Locally, and in CI | A wrong length, year, range or episode from `lib/calc.js` at a fixed day; a built page without its language, title, description, favicon or share image, or showing `NaN`, `undefined` or `{{` |
+| **Copy** | [`copy.js`](tools/copy.js) | Before a pull request | Every text the branch adds, changes or removes in `data/`, English beside Spanish, for my approval |
 | **Repo rules** | [`check-repo.js`](tools/check-repo.js) | In CI | A private or generated path tracked; a pull request's title, body or branch out of format |
 | **Private values** | [`pre-push`](tools/git-hooks/pre-push) | Before every push | A phone, salary or personal email in a commit; the patterns live outside this repo |
 | **CV read-back** | `cv.js --check` | On demand | Each PDF read back with `pdftotext`, as an applicant tracker would: every section present and in order |
@@ -151,8 +152,8 @@ and choosing among the agent's; the agent wrote them:
   refuses a code review the agent launches without a level.
 - **Design tooling:** the third-party [impeccable](https://github.com/pbakaus/impeccable) skill, not included here;
   [`skills-lock.json`](skills-lock.json) pins its version.
-- **Kept private:** the copy deck every text passes through, my notes and the session state live in a separate
-  private repository.
+- **Kept private:** my notes, the facts each claim rests on and the session state live in a separate private
+  repository.
 
 ## ▶️ Running it locally
 
