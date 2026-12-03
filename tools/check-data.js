@@ -45,7 +45,7 @@ both(data, "");
 // until it is listed there (with itself when it is written alike). What counts as a text is
 // copy.js's texts() (ids, dates, addresses and other code keys are not). The count must equal SPANISH_DEBT: a
 // translated text lowers it in the same change, so a new English one can never take its place. --english lists them.
-const SPANISH_DEBT = 65;
+const SPANISH_DEBT = 0;
 const { texts } = require(path.join(root, "tools", "copy.js"));
 const NAME = new RegExp("^(" + [
   String.raw`profile\.(name|alternateName|stack\.\d+)`, String.raw`employers\.[\w-]+\.name`,
