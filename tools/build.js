@@ -12,9 +12,10 @@ const { printCv } = require("./cv.js");
 const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || "").split("=")[1];
 const now = arg("today") ? C.parse(arg("today")) : new Date();
 
-// 1) the checks before the build, each in its own process: a failure, or a check that could not run, stops the build
+// 1) the checks before the build, each in its own process and at the build's day: a failure, or a check that could
+// not run, stops the build
 const run = (file, stop) => {
-  const r = spawnSync(process.execPath, [path.join(__dirname, file)], { encoding: "utf8" });
+  const r = spawnSync(process.execPath, [path.join(__dirname, file), ...(arg("today") ? [`--today=${arg("today")}`] : [])], { encoding: "utf8" });
   if (r.status === 0) return r.stdout;
   process.stdout.write(r.stdout || r.stderr || (r.error ? `${file} could not run: ${r.error.message}\n` : ""));
   console.log(`build stopped: ${stop}`); process.exit(1);
