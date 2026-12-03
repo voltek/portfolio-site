@@ -339,7 +339,7 @@
     },
     levels: {
       core: { en: "Core", es: "Principales" }, coreNote: { en: "years of use", es: "años de uso" }, strong: { en: "Strong", es: "Sólidas" },
-      ai: { en: "AI-assisted development", es: "Desarrollo asistido por IA" }, familiar: { en: "Familiar", es: "Familiares" },
+      ai: { en: "AI-assisted development", es: "Desarrollo asistido por IA" }, familiar: { en: "Familiar", es: "Conocidas" },
       legacy: { en: "Apps with XML Views", es: "Apps con vistas XML" }
     },
     // the third Own projects entry, after the builds: this site, as proof of the method (DECISIONS.md → This portfolio as
@@ -423,7 +423,7 @@
         core: [{ en: "Core", es: "Principales" }, { en: "My foundation, with years of use", es: "Mi base, con años de uso" }],
         strong: [{ en: "Strong", es: "Sólidas" }, { en: "Confident with it, in client apps or in my own builds", es: "Las manejo con confianza, en apps para clientes o en mis proyectos" }],
         ai: [{ en: "AI-assisted development", es: "Desarrollo asistido por IA" }, { en: "Strong, with Claude Code agents in GameStack", es: "Sólidas, con agentes de Claude Code en GameStack" }], // the row of every ai: true skill
-        familiar: [{ en: "Familiar", es: "Familiares" }, { en: "Working knowledge, from hands-on use", es: "Conocimiento práctico, de haberlas usado" }],
+        familiar: [{ en: "Familiar", es: "Conocidas" }, { en: "Working knowledge, from hands-on use", es: "Conocimiento práctico, de haberlas usado" }],
         legacy: [{ en: "Apps with XML Views", es: "Apps con vistas XML" }, { en: "Patterns and libraries of the apps built before Compose", es: "Patrones y librerías de las apps anteriores a Compose" }]
       },
       toggle: { en: "See where I used each one", es: "Ver dónde usé cada una" },
