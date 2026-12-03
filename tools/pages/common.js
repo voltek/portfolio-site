@@ -89,7 +89,9 @@ const calcData = (data, year) => JSON.stringify({
 const head = (ctx, { title, file, themeColor, desc: own, type = "profile", person: withPerson = true, image: img, imageAlt }) => {
   const p = ctx.data.profile, site = p.links.site, url = site + (file === "index.html" ? "" : file);
   const desc = own || C.fill(en(ctx.data.copy.page.description), { careerYears: ctx.careerYears });
-  const image = site + (img || "assets/og.jpg");
+  // ?v= the image's own fingerprint: LinkedIn, WhatsApp and Slack keep a preview by its address, so a new image takes a new one
+  const imgFile = img || "assets/og.jpg";
+  const image = site + imgFile + "?v=" + IMG.hashOf(require("path").join(__dirname, "..", "..", imgFile)).slice(0, 8);
   const person = {
     "@context": "https://schema.org", "@type": "Person",
     name: p.name, alternateName: p.alternateName, jobTitle: p.title.en, url: site,

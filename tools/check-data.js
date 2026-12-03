@@ -278,6 +278,11 @@ for (const { src, large } of IMG.sourcesOf(data)) {
   }
 }
 
+// share images (made by node tools/og.js): each one drawn from the inputs it has now
+const OG = require(path.join(root, "tools", "og.js"));
+const ogLock = fs.existsSync(path.join(root, OG.LOCK)) ? JSON.parse(fs.readFileSync(path.join(root, OG.LOCK), "utf8")) : {};
+for (const { out, print } of OG.shareImages(data)) if (ogLock[out] !== print) warn(`${out}: its data, screen or styles changed since it was made; run node tools/og.js`);
+
 // page copy
 const walk = (o, k) => typeof o === "string" ? tokens(o, k) : o && typeof o === "object" && Object.entries(o).forEach(([kk, v]) => walk(v, `${k}.${kk}`));
 const { case: caseCopy, ...pageCopy } = data.copy;
