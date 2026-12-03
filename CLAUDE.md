@@ -36,6 +36,8 @@ Keep shell output short: pipe build, detector, Lighthouse and git output through
   delivery note, which shows it EN beside ES (`tools/copy.js`) with the source of each claim; git is the record.
 - Every English text written or changed (site, cases, CV) brings its Spanish in the same change: every page and the
   CV ship in both (Spanish under `/es/`).
+- **Below 360 px only sideways scroll, cut-off text and errors are defects** (`DESIGN.md` → Layout): never plan, comp or fix a look
+  there, even when a plan item or a capture shows one; name it out of scope to Alan instead.
 - ModernNotes is "100% hand-written": Claude never writes code in that repo, only guides and audits.
 - Nothing private enters this public repo: phone, salary, personal email, interview notes stay in `_private/`.
 - Everything committed to either repo is in English (the CV also ships in Spanish), except `_private/sources/`:

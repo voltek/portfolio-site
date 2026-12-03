@@ -4,7 +4,9 @@
 // phone stay a check by hand. Setup once: npm install, then npm run browsers:install.
 //   node tools/browsers.js [--engine=firefox,webkit] [--out=<dir>] [--port=8095]
 // Every page (EN and ES, and the 404 at a missing address), at 320, 390 and 1440, light and dark: JavaScript errors,
-// failed requests, sideways scroll, text pushed out of its block. Then what only a real engine can show:
+// failed requests, sideways scroll, text cut off by a clipping box (lost, at any width) and, from 360 px up (the
+// floor of the design, DESIGN.md), text pushed out of its block and the card captures: below it a look that crowds
+// stays. Then what only a real engine can show:
 //   theme      the system theme changed live (no saved choice) is followed
 //   finale     Cartoon's contact sparkles, once the finale lands, sit clear of its text and buttons
 //   raised     Cartoon's raised buttons still answer a hover with reduced motion on (no lift, a deeper shadow)
@@ -30,20 +32,23 @@ const base = `http://localhost:${port}/`;
 const pages = [...fs.readdirSync(site).filter(f => f.endsWith(".html") && f !== "404.html"),
   ...fs.readdirSync(path.join(site, "es")).filter(f => f.endsWith(".html") && f !== "404.html").map(f => `es/${f}`)];
 const cases = pages.filter(p => fs.readFileSync(path.join(site, p), "utf8").includes('class="lb'));
-const WIDTHS = [320, 390, 1440], THEMES = ["light", "dark"], found = [];
+// below FLOOR a page is checked for errors, sideways scroll and lost text only: a look that crowds there stays
+// (DESIGN.md → Layout; shots.js keeps the same FLOOR)
+const WIDTHS = [320, 390, 1440], FLOOR = 360, THEMES = ["light", "dark"], found = [];
 const fail = (where, what) => { found.push(`${where}: ${what}`); };
 const shotName = s => s.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
 
 // text that leaves its block: the employer blocks (Quick), the episode cards and their credits (Cartoon). It counts when
 // something cuts it (a clipping box around it) or when it reaches 8 px past: a "·" ending a line a few px past the
-// block's rule cuts nothing and reads fine (Alan). Text for screen readers only (.sr, a 1 px box) is never seen
-const pushedOut = () => [...document.querySelectorAll(".employer, .card, .credits")].flatMap(box => {
+// block's rule cuts nothing and reads fine (Alan). Text for screen readers only (.sr, a 1 px box) is never seen.
+// loose: also the 8 px case, a crowded look, checked only from FLOOR up; text a clipping box cuts is lost at any width
+const pushedOut = loose => [...document.querySelectorAll(".employer, .card, .credits")].flatMap(box => {
   const b = box.getBoundingClientRect(); if (!b.width) return [];
   const cut = el => { for (let a = el.parentElement; a; a = a.parentElement) if (getComputedStyle(a).overflowX !== "visible") return a.getBoundingClientRect(); return null; };
   return [...box.querySelectorAll("dt, dd, li, p, h3, b, a, span")].filter(el => { const r = el.getBoundingClientRect();
     if (!r.width || el.closest(".sr") || getComputedStyle(el).position === "absolute") return false;
     const c = cut(el);
-    return r.right > b.right + 8 || r.left < b.left - 8 || (c && (r.right > c.right + 1 || r.left < c.left - 1)); })
+    return (loose && (r.right > b.right + 8 || r.left < b.left - 8)) || (c && (r.right > c.right + 1 || r.left < c.left - 1)); })
     .map(el => `${box.className.split(" ")[0]} › "${el.textContent.trim().slice(0, 30)}"`); });
 
 async function sweep(browser, engine) {
@@ -60,8 +65,8 @@ async function sweep(browser, engine) {
       await page.waitForTimeout(300);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (wide > 0) fail(where, `scrolls sideways by ${wide} px`);
-      for (const t of await page.evaluate(pushedOut)) fail(where, `text out of its block: ${t}`);
-      if (width < 1440 && theme === "light" && !missing) for (const sel of [".employer", ".card"]) {
+      for (const t of await page.evaluate(pushedOut, width >= FLOOR)) fail(where, `text out of its block: ${t}`);
+      if (width >= FLOOR && width < 1440 && theme === "light" && !missing) for (const sel of [".employer", ".card"]) {
         const els = await page.locator(sel).filter({ visible:true }).all();
         for (const [i, el] of els.entries()) await el.screenshot({ path:path.join(out, shotName(`${engine}-${p}-${width}-${sel}-${i}`) + ".png") });
       }
