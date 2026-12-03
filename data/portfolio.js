@@ -34,6 +34,9 @@
     cutout: { src: "assets/alan-cutout.png" },
     stack: ["Kotlin", "Jetpack Compose", "MVI", "MVVM", "Clean Architecture"],
     aiLine: { en: "AI agents inside a harness I designed", es: "agentes de IA dentro de un harness que yo diseñé" },
+    // the landings' share image (tools/og.js): its AI line, **…** the highlight. Quick bolds the phrase whole; the
+    // image marks only what is Alan's (Alan, 12-02). Copy deck §1.
+    share: { line: { en: "AI agents inside **a harness I designed**", es: "agentes de IA dentro de **un harness que yo diseñé**" } },
     lede: {
       quick: "{careerYears}+ years of Android client apps in banking, telecom and consumer products. In 2026 I wrote a modern Android app by hand; now I build the next one with **AI agents inside a harness I designed**: rules and checks they can't skip.",
       // the lede's first idea; the AI pill under it carries the AI phrase

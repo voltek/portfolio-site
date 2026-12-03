@@ -79,7 +79,8 @@ for (const p of PAGES) {
 }
 // an exception only while a page is being made: once built, it must leave PENDING so its links fail like any other
 for (const f of PENDING) if (fs.existsSync(path.join(out, f))) broken.add(`PENDING still lists ${f}, which is built now: remove it`);
-if (!fs.existsSync(path.join(out, "assets/og.jpg"))) broken.add("share image → assets/og.jpg");
+// the share images (tools/og.js): the landing's, and each case's own when its file has a share
+for (const { out: f } of require("./og.js").shareImages(data)) if (!fs.existsSync(path.join(out, f))) broken.add(`share image → ${f} (node tools/og.js)`);
 
 const kb = f => (fs.statSync(path.join(out, f)).size / 1024).toFixed(1) + " KB";
 console.log(`built _site/ against ${day} · data: ${summary}`);

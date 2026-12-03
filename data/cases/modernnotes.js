@@ -20,6 +20,13 @@ module.exports = {
   readme: "repo:README.md",
   lede: "A small offline-first notes app for Android, written entirely by hand to show I can design and build a modern app end to end without AI writing the code.",
   role: "Sole developer: design, code and tests.",
+  // the link preview (tools/og.js → assets/projects/<page>/og.jpg): a line that holds whatever the status, its **…**
+  // highlighted, the stack's line and the screen that stands on the rule. Copy deck §10.1.
+  share: {
+    line: { en: "A notes app **written entirely by hand**.", es: "App de notas **escrita completamente a mano**." },
+    stack: ["Kotlin", "Compose", "Room", "MVVM", "Clean Architecture"],
+    shot: "assets/projects/modernnotes/filters.png"
+  },
   // Skills of data/portfolio.js with "mn" in `at`, same names (of a compound name, the part that applies), plus the
   // libraries in `libs`, checked in the build at the pin. Order: language and UI, async, DI, data, network,
   // architecture, tests. check-data holds each tag to that.

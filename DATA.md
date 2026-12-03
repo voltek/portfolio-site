@@ -74,10 +74,15 @@ file's `video` (`data/cases/<page>.js`), in the middle of the screens strip.
    frame: one that repeats no screenshot of the strip.
 3. **List it** in `video`: `src`, `poster` and `alt` (`{ en, es }`, what the video shows). Only the case page uses it.
 
-## The share image (assets/og.jpg)
+## The share images (assets/og.jpg, assets/projects/<page>/og.jpg)
 
-1200×630, made from `profile` (name, `title`, `aiLine`, `stack`, `links.site`, the cut-out's full copy), no date. When one of
-those changes, run `node tools/og.js` (Edge headless) and commit the JPEG; under 300 KB or WhatsApp may show no picture.
+1200×630 each, no date and no status. The landings' `assets/og.jpg` is made from `profile` (name, `title`, `share.line`
+with its `**…**` highlight, `stack`, `links.site`, the cut-out's full copy). A case's is made from `profile` (name, `title`, `links.site`), its project's `name` and its case file's `share`:
+`line` (`{ en, es }`, a sentence that holds whatever the status, its `**…**` the highlight), `stack` (the footer's names)
+and `shot` (one of the project's `shots`, standing on the rule); a case without `share` shares the landings' image.
+When one of those (or `tokens.css`) changes, `check-data` warns: run `node tools/og.js` (Edge headless) and commit the
+JPEGs with `data/og.lock.json`; under 300 KB or WhatsApp may show no picture. Each page's `og:image` carries `?v=` and
+the image's fingerprint, so a new image gets a new address and the apps that keep previews fetch it again.
 
 ## New skill
 

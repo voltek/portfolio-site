@@ -71,7 +71,8 @@ const p = data.profile;
 for (const k of ["name", "alternateName", "status", "email"]) if (!p[k]) err(`profile.${k}: missing`);
 // both heroes and the share image are drawn around the cut-out
 if (!(p.cutout && p.cutout.src)) err("profile.cutout.src: missing (both heroes and the share image use it)");
-bi(p.title, "profile.title"); bi(p.aiLine, "profile.aiLine"); bi(p.education.degree, "profile.education.degree");
+bi(p.title, "profile.title"); bi(p.aiLine, "profile.aiLine");
+if (!p.share || !p.share.line || !["en", "es"].every(k => /\*\*.+?\*\*/.test(p.share.line[k] || ""))) err("profile.share.line: { en, es }, each with its **…** highlight (the landings' share image)"); bi(p.education.degree, "profile.education.degree");
 span(p.education, "profile.education");
 p.languages.forEach((l, i) => { bi(l.name, `profile.languages[${i}].name`); bi(l.level, `profile.languages[${i}].level`); });
 for (const [k, s] of Object.entries(p.lede)) tokens(s, `profile.lede.${k}`);
@@ -199,9 +200,16 @@ for (const w of data.work.filter(x => x.links && x.links.caseStudy)) {
   if (!cs.pin || !/^[0-9a-f]{7,40}$/.test(cs.pin.commit || "")) err(`${at}: pin.commit missing: every code link goes to that commit`);
   else date(cs.pin.date, `${at}.pin.date`);
   for (const k of ["lede", "role", "readme"]) if (!cs[k]) err(`${at}: missing ${k}`);
+  // the link preview (tools/og.js): a line with its highlight, a stack line and one of the project's screens
+  if (cs.share) {
+    const s = cs.share;
+    if (!s.line || !/\*\*.+?\*\*/.test(s.line.en || "") || !/\*\*.+?\*\*/.test(s.line.es || "")) err(`${at}.share.line: { en, es }, each with its **…** highlight`);
+    if (!Array.isArray(s.stack) || !s.stack.length) err(`${at}.share.stack: the names on the image's footer`);
+    if (!(w.shots || []).some(x => x.src === s.shot)) err(`${at}.share.shot: "${s.shot}" is not one of ${w.id}'s shots`);
+  }
   // Quick's path line and Cartoon's "The whole path" link to the case's #path
   if (w.learningPath && !cs.path) err(`${at}: missing path: ${w.id} has a learning path, and the landing links to its #path`);
-  for (const k of Object.keys(cs)) if (/^[a-z]+$/.test(k) && !SECTIONS.includes(k) && !["id", "pin", "roots", "readme", "lede", "role", "stack", "libs", "video", "shots"].includes(k)) warn(`${at}: "${k}" is not a section the page draws`);
+  for (const k of Object.keys(cs)) if (/^[a-z]+$/.test(k) && !SECTIONS.includes(k) && !["id", "pin", "roots", "readme", "lede", "role", "stack", "libs", "video", "shots", "share"].includes(k)) warn(`${at}: "${k}" is not a section the page draws`);
   // every file names a root the case has
   const A = cs.architecture || {}, F = A.flow;
   const refs = [cs.readme, ...(A.walk || []).flatMap(s => s.files || []), ...(cs.decisions || []).flatMap(d => d.files || []),
@@ -269,6 +277,11 @@ for (const { src, large } of IMG.sourcesOf(data)) {
     if (kb > budget) warn(`${c}: ${kb.toFixed(1)} KB, over its ${budget} KB budget`);
   }
 }
+
+// share images (made by node tools/og.js): each one drawn from the inputs it has now
+const OG = require(path.join(root, "tools", "og.js"));
+const ogLock = fs.existsSync(path.join(root, OG.LOCK)) ? JSON.parse(fs.readFileSync(path.join(root, OG.LOCK), "utf8")) : {};
+for (const { out, print } of OG.shareImages(data)) if (ogLock[out] !== print) warn(`${out}: its data, screen or styles changed since it was made; run node tools/og.js`);
 
 // page copy
 const walk = (o, k) => typeof o === "string" ? tokens(o, k) : o && typeof o === "object" && Object.entries(o).forEach(([kk, v]) => walk(v, `${k}.${kk}`));

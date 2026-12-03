@@ -26,7 +26,7 @@ for (const page of pages) {
     assert.ok(links.some(l => (l.rel || "").split(/\s+/).includes("icon") && l.href), "no favicon");
     const og = (metas.find(m => m.property === "og:image") || {}).content || "";
     assert.ok(og.startsWith(SITE_URL), `share image "${og}" is not an absolute ${SITE_URL} address`);
-    assert.ok(fs.existsSync(path.join(site, og.slice(SITE_URL.length))), `share image ${og} is not in _site/`);
+    assert.ok(fs.existsSync(path.join(site, og.slice(SITE_URL.length).split("?")[0])), `share image ${og} is not in _site/`);
     // what a reader or a search engine sees: other scripts and styles may say "undefined" on purpose
     const text = html.replace(/<!--[\s\S]*?-->/g, "")
       .replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, "")
