@@ -17,12 +17,16 @@ const KEEP = {
   "notepad-hand.woff2": { from: "gochi-hand-latin.woff2", chars: "“” WrittenbyHandEscritoamo", family: "Notepad Hand",
     rename: "Gochi Hand" },
 };
-// writes the new family name over the reserved one in every name record (family, full and PostScript names)
+// writes the new name over the reserved one only in the naming records (family, unique, full, PostScript, typographic);
+// the copyright (ID 0), which names the original and its reserved names, stays as the OFL requires, and the
+// description (ID 10) says where the font comes from
 const RENAME = `import sys
 from fontTools.ttLib import TTFont
-f = TTFont(sys.argv[1]); old, new = sys.argv[2], sys.argv[3]
-for r in f["name"].names:
-    r.string = r.toUnicode().replace(old, new).replace(old.replace(" ", ""), new.replace(" ", ""))
+f = TTFont(sys.argv[1]); old, new = sys.argv[2], sys.argv[3]; t = f["name"]
+for r in t.names:
+    if r.nameID in (1, 3, 4, 6, 16, 17, 18, 21, 22):
+        r.string = r.toUnicode().replace(old, new).replace(old.replace(" ", ""), new.replace(" ", ""))
+t.setName(f"{new}: {old}, trimmed to the glyphs a site uses and renamed as the OFL asks of a modified font", 10, 3, 1, 0x409)
 f.flavor = "woff2"; f.save(sys.argv[1])`;
 const root = path.join(__dirname, ".."), LOCK = path.join(root, "data/fonts.lock.json");
 const hash = file => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
