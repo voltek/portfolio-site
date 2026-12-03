@@ -10,3 +10,4 @@ _private/
 # third-party design tooling, installed locally from skills-lock.json; not part of this source
 .claude/skills/impeccable/
 .claude/agents/impeccable-*
+node_modules/

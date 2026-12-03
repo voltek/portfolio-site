@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-dev-tools",
+  "private": true,
+  "description": "Local dev tools only (the live site is static files): Playwright for the Firefox and WebKit pass, tools/browsers.js.",
+  "scripts": {
+    "browsers:install": "playwright install firefox webkit",
+    "browsers": "node tools/browsers.js"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
