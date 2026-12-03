@@ -51,7 +51,7 @@
   const root = document.documentElement, $ = id => document.getElementById(id);
 {{>theme-toggle.js}}
   if (root.lang === "es") { const es = {{@es}}, btn = $("theme");
-    $("msgs").prepend($("msgs").querySelector('[lang="es"]'));
+    $("msgs").prepend($("msgs").querySelector('[lang="es"]')); document.querySelector(".who").href = "/es/";
     document.querySelector(".skip").textContent = es.skip; btn.dataset.toDark = es.toDark; btn.dataset.toLight = es.toLight; }
   themeToggle($("theme"));
 </script>
