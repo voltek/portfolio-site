@@ -1,5 +1,6 @@
-# The required check on every pull request into main: data, build, tests, nothing private, title/body/branch format.
-# Free: a public repo's Actions minutes cost nothing.
+# The required check on every pull request into main: data, build, tests, the CV as a tracker reads it, the GitHub
+# links, every page in headless Chrome, nothing private, title/body/branch format. Free: a public repo's Actions
+# minutes cost nothing.
 name: checks
 
 on:
@@ -17,17 +18,22 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the branch's commits, for the private-value check
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Repo rules (private paths, title, body, branch)
+      - name: Repo rules (private paths and values, title, body, branch)
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_BODY: ${{ github.event.pull_request.body }}
           PR_BRANCH: ${{ github.head_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_GUARD: ${{ secrets.PUSH_GUARD }}
         run: node tools/check-repo.js
       - name: Data
         run: node tools/check-data.js
@@ -35,3 +41,13 @@ jobs:
         run: node tools/build.js
       - name: Tests (lib/calc.js at a fixed day, every built page)
         run: node --test "tests/*.test.js"
+      - name: CV read back as an applicant tracker would (pdftotext)
+        run: |
+          command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null; }
+          node tools/cv.js --check
+      - name: GitHub links (pinned files and lines, issues, repos)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/check-links.js
+      - name: Pages in a browser (JS errors, failed loads, sideways overflow, blurry images)
+        run: node .claude/skills/screenshots/shots.js _site/*.html --check --width=390,1440 --theme=light,dark

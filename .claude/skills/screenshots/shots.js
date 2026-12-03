@@ -1,4 +1,5 @@
-// Captures and checks pages with Edge headless, at real phone widths. Plain Node (22+, for WebSocket), no npm.
+// Captures and checks pages with Edge headless (Chrome on Linux), at real phone widths. Plain Node (22+, for WebSocket),
+// no npm. The checks step of .github/workflows/checks.yml runs it with --check on every built page.
 //   node .claude/skills/screenshots/shots.js <page.html>... [options]
 //   --width=390,1440  --theme=light,dark (default light)  --height=900  --query="open&today=2027-09-15"
 //   --click=<css>   click it before capturing (repeatable, in order)
@@ -9,7 +10,7 @@
 // settled. Exit 1 if anything was found.
 const fs = require("fs"), os = require("os"), path = require("path"), { spawn } = require("child_process"), { pathToFileURL } = require("url");
 const EDGE = [process.env.CHROME_PATH, "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-  "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find(p => p && fs.existsSync(p));
+  "C:/Program Files/Microsoft/Edge/Application/msedge.exe", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(p => p && fs.existsSync(p));
 const stop = why => { console.log(why); process.exit(2); };
 
 const KNOWN = ["width", "theme", "height", "query", "click", "el", "full", "check", "out", "name"], opt = { click:[] }, pages = [];
@@ -37,7 +38,7 @@ if (!opt.check) fs.mkdirSync(out, { recursive:true });
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "shots-"));
 const edge = spawn(EDGE, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--no-first-run",
-  "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { stdio:["ignore", "ignore", "pipe"] });
+  ...(process.env.CI ? ["--no-sandbox"] : []), "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { stdio:["ignore", "ignore", "pipe"] });
 const gone = new Promise(r => { edge.once("exit", r); edge.once("error", r); });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const limit = (p, ms, what) => { let t;

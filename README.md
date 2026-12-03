@@ -111,12 +111,13 @@ flowchart LR
 | **Data** | [`check-data.js`](tools/check-data.js) | Before every build, and in CI | Broken ids, invalid dates, a text without its Spanish, a change in the count of English-only texts, a pin without a date, a screen that does not exist |
 | **Copies** | [`check-copies.js`](tools/check-copies.js) | Before every build, and in CI | A line of 40+ characters copied into two page templates (or from a partial into a page) instead of shared from `src/partials/`, outside a short list of deliberate copies |
 | **Build** | [`build.js`](tools/build.js) | Locally, and in CI | Any local link or image that does not exist in the built site |
+| **GitHub links** | [`check-links.js`](tools/check-links.js) | In CI | A code link to a file or folder missing at its pinned commit, lines past the end of the file, a missing commit, issue, pull request or repo |
 | **Tests** | [`tests/`](tests) (`node --test`) | Locally, and in CI | A wrong length, year, range or episode from `lib/calc.js` at a fixed day; a built page without its language, title, description, favicon or share image, or showing `NaN`, `undefined` or `{{` |
 | **Copy** | [`copy.js`](tools/copy.js) | Before a pull request | Every text the branch adds, changes or removes in `data/`, English beside Spanish, for my approval |
-| **Repo rules** | [`check-repo.js`](tools/check-repo.js) | In CI | A private or generated path tracked; a pull request's title, body or branch out of format |
-| **Private values** | [`pre-push`](tools/git-hooks/pre-push) | Before every push | A phone, salary or personal email in a commit; the patterns live outside this repo |
-| **CV read-back** | `cv.js --check` | On demand | Each PDF read back with `pdftotext`, as an applicant tracker would: every section present and in order |
-| **Screenshots** | [`shots.js`](.claude/skills/screenshots/shots.js) | Before a pull request | JavaScript errors, failed requests and sideways overflow, at phone and desktop widths, light and dark |
+| **Repo rules** | [`check-repo.js`](tools/check-repo.js) | In CI | A private or generated path tracked; a private value in the pull request; its title, body or branch out of format |
+| **Private values** | [`pre-push`](tools/git-hooks/pre-push) | Before every push, and in CI | A phone, salary or personal email in a commit; the patterns live outside this repo |
+| **CV read-back** | `cv.js --check` | On demand, and in CI | Each PDF read back with `pdftotext`, as an applicant tracker would: every section present and in order |
+| **Screenshots** | [`shots.js`](.claude/skills/screenshots/shots.js) | Before a pull request, and in CI (`--check`) | JavaScript errors, failed requests and sideways overflow, at phone and desktop widths, light and dark |
 
 `main` takes changes only through pull requests, and a pull request merges only with the check green.
 
