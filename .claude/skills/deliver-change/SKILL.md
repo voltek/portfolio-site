@@ -1,6 +1,6 @@
 ---
 name: deliver-change
-description: Deliver a finished block of work to the public repo - review the branch with /code-review at the level its diff needs, fix what the review confirms, send Alan a short note, and on his yes open the PR, wait for the checks and merge. Use whenever a block is done (UI work after Alan's visual review and the finish checks), at any point in the session, not only at its close.
+description: Deliver a finished block of work to the public repo - review the branch with /code-review at the level its diff needs, fix what the review confirms, send Alan a short note; on his yes open the PR and wait for the checks; on a second yes merge, then go on to the next block or run close-session. Use whenever a block is done (UI work after Alan's visual review and the finish checks), at any point in the session, not only at its close.
 ---
 
 # Deliver a change
@@ -29,7 +29,7 @@ large one is its own session.
 4. **Fix without asking.** Fix every confirmed finding, then commit and push. A finding that turns out wrong is not
    fixed and gets one line why. Only a fix that needs Alan's call waits for him: it changes what he approved (copy,
    layout, behavior), a product truth or a fact, or a scope he named, or two reasonable fixes differ in cost.
-5. **The note**, then end the turn. No level or reasons for it.
+5. **The note**, which asks only to open the PR; then end the turn. No level or reasons for it.
    - What the branch changes, two lines.
    - One count line: "N findings, all fixed", or "N findings: X fixed, Y need your call"; "No findings" when none.
    - A `| Problem | Fix |` table, a few words per cell; a rejected finding's fix reads "Not fixed: <why>".
@@ -37,14 +37,19 @@ large one is its own session.
    - If any text in `data/` changed: the output of `node tools/copy.js` as is (every text added, changed or removed,
      EN beside ES), and under it the source of each changed claim (a `FACTS.md` code or a repo link). His yes approves
      them, and git is the record: what is on `main` is approved.
-6. **On his yes**, which covers the PR and the merge:
+6. **On his yes**, which opens the PR (and approves the copy in the note):
    - `gh pr create --base main --title "<commit-style title>" --body-file <scratch file>`. The PR is squash-merged:
      its title and body become the one commit on `main` (GitHub appends the branch commits' co-authors).
-   - `gh pr checks <n> --watch`; fix and push until they pass. A fix that changes a file (not the PR body) goes to
-     Alan in one line and waits for a new yes before the merge. A `BLOCKED` PR whose newest `checks` run on the head
+   - `gh pr checks <n> --watch`; fix and push until they pass. A fix that would need his call under step 4 asks
+     before it is pushed. A `BLOCKED` PR whose newest `checks` run on the head
      is `cancelled` (a push and a body edit raced) needs `gh run rerun <id>`, never `--admin`; a PR with no run at
      all, `gh pr close` and `reopen`.
-   - `gh pr merge <n> --squash`. GitHub deletes the remote branch; then `git switch main && git pull --ff-only &&
-     git fetch --prune`, and delete each local branch whose remote is gone (`git branch -vv`, `: gone]`; `-D`, since
-     squash leaves it unmerged to git).
-   - If he declines, the branch stays; `close-session` records it.
+   - **The merge message**, then end the turn: the checks passed, one line per fix that changed a file since his yes
+     (with the `copy.js` output and sources, as in step 5, if it changed text in `data/`), and one question. After
+     the session's last planned block: "Merge and close the session?"; with blocks left: "Merge and go on to block
+     X?". One yes either way; the question never offers to close while planned blocks remain.
+   - If he declines either question, the branch (and its PR, if open) stays; `close-session` records it. A yes to
+     the merge alone merges and stops there.
+7. **On the merge yes**: `gh pr merge <n> --squash`. GitHub deletes the remote branch; then `git switch main &&
+   git pull --ff-only && git fetch --prune`, and delete each local branch whose remote is gone (`git branch -vv`,
+   `: gone]`; `-D`, since squash leaves it unmerged to git). Then start block X, or invoke `close-session`.

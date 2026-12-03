@@ -1,6 +1,6 @@
 ---
 name: close-session
-description: Close a portfolio work session - check that no public branch or PR is left open, rewrite the hot state in HANDOFF.md, update standing decisions/facts by range only, and commit and push the private repo. Use when Alan says the session ends. Delivering a finished block (review, PR, merge) is deliver-change, not this.
+description: Close a portfolio work session - check that no public branch or PR is left open, rewrite the hot state in HANDOFF.md, update standing decisions/facts by range only, and commit and push the private repo. Use when Alan says the session ends, or when deliver-change ends on his yes to "merge and close the session?". Delivering a finished block (review, PR, merge) is deliver-change, not this.
 ---
 
 # Close session
@@ -16,7 +16,9 @@ every commit message with the attribution lines from the system reminder.
 2. **Public work left open** (skip if none): uncommitted changes (`git status --short`), a branch not merged or an
    open PR. Tell Alan; on his yes, finish it through `deliver-change` from its first step not done; otherwise the
    handoff records it.
-3. **`_private/handoff/HANDOFF.md`**: rewrite it in English, **≤ 4 KB and ≤ 60 lines** (the hook alerts above that):
+3. **`_private/handoff/HANDOFF.md`**: write it from scratch in English, never from the last copy, within the limits in
+   `.claude/rules/harness.md`. What holds across sessions goes to `DECISIONS.md`, `CLAUDE.md` or its skill, not
+   here. It has:
    date and session id; one line per phase; *Alan owes* (items marked "do not remind" stay but are not mentioned);
    *Next session*: the concrete block, numbered steps, a "Done when:" line and "Model: Opus | Sonnet" with one reason.
    It includes what step 2 left open (a branch or PR not merged, a finding waiting for Alan). State only

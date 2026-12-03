@@ -23,5 +23,6 @@ Everything in `CLAUDE.md`, rules, skills and the handoff is paid for in tokens e
   superseded decision is overwritten. "(Alan)" may mark who decided; dates and the story live in git.
   One exception: the handoff's header names the last close (date and session id), so the next session knows which
   close it is reading.
-- Limits the SessionStart hook flags: `CLAUDE.md` ≤ 100 lines / 8 KB, `HANDOFF.md` ≤ 60 lines / 4 KB, any
-  `_private/handoff` or `phases` file ≤ 30 KB, local memory ≤ 15 entries.
+- Limits the SessionStart hook flags: `CLAUDE.md` ≤ 100 lines / 8 KB, `HANDOFF.md` ≤ 60 lines and a 3 KB target
+  (above 4 KB, trim it before any other work), any `_private/handoff` or `phases` file ≤ 30 KB, local memory ≤ 15
+  entries.

@@ -47,7 +47,10 @@ if [ -f CLAUDE.md ]; then
 fi
 if [ -f "$handoff" ]; then
   [ "$(lines "$handoff")" -gt 60 ] && alerts+=("HANDOFF.md has $(lines "$handoff") lines (> 60).")
-  [ "$(size "$handoff")" -gt 4096 ] && alerts+=("HANDOFF.md is $(( $(size "$handoff") / 1024 )) KB (> 4 KB).")
+  hs=$(size "$handoff")
+  if [ "$hs" -gt 4096 ]; then alerts+=("HANDOFF.md is $hs bytes (> 4 KB, the hard limit): trim it before any other work.")
+  elif [ "$hs" -gt 3072 ]; then alerts+=("HANDOFF.md is $hs bytes (> 3 KB target).")
+  fi
 fi
 if [ -f "$memdir/MEMORY.md" ]; then
   n=$(grep -c '^- ' "$memdir/MEMORY.md")

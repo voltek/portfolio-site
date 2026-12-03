@@ -68,7 +68,7 @@ alternative before building it.
   Scopes: `quick cartoon case cv data build tokens assets harness repo deploy readme`. Commit body ≤ 6 lines, only the
   why. PR body: `## What changed`, `## Why`, `## Verification`, ≤ 6 lines of text under them (`checks` enforces it).
 - Public repo: branches `{type}/{kebab-name}` (GitHub only lets PRs into `main`). Claude commits and pushes its branch
-  without asking; a finished block ships through `deliver-change`: `/code-review` before the PR, then **Alan's
-  explicit yes** opens the PR and merges it.
+  without asking; a finished block ships through `deliver-change`: `/code-review` before the PR; **Alan's yes**
+  opens the PR and a second yes, once the checks pass, merges it and goes on or closes the session.
 - Private repo: one commit per session on `main`, `Session <id>: <summary>`; that is the log.
 - Retired files are deleted (`git rm`), not archived; the commit names the hash to recover them from.
