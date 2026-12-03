@@ -121,8 +121,8 @@
   .links a[aria-current="true"]{background:var(--bar-now);color:var(--bar-now-ink);border-color:var(--bar-now)}
   .quick{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px;border:3px solid var(--ink);border-radius:12px;background:var(--go);color:var(--ink);font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform var(--t-quick),box-shadow var(--t-quick)}
   .btn,.cardlinks a,.rb{transition:transform var(--t-quick),box-shadow var(--t-quick)}
-  /* the lead actions rest raised ("Get in touch" and "Download CV" in the title, every button of the finale), so on hover they lift farther and the shadow grows from 3 to 6-7 px, its far edge staying where it rested; every other button shows its shadow only on hover */
-  :where(.title,.finale) .ctas .btn:not(:hover):not(:active){box-shadow:var(--shadow-s)}
+  /* every button rests raised, a key ready to press (3 px); the lead actions ("Get in touch" and "Download CV" in the title, every button of the finale) lift farther on hover, the shadow growing to 6-7 px with its far edge staying where it rested */
+  .btn:not(:hover):not(:active),.cardlinks a:not(:hover):not(:active),.rb:not(:hover):not(:active){box-shadow:var(--shadow-s)}
   .quick:hover,.btn:hover,.cardlinks a:hover,.rb:hover,.theme:hover{transform:translate(-2px,-3px);box-shadow:var(--shadow-up)}
   :where(.title,.finale) .ctas .btn:hover:not(:active){transform:translate(-3px,-4px);box-shadow:var(--shadow-lift,6px 7px 0 var(--ink))}
   .quick:active,.btn:active,.cardlinks a:active,.rb:active,.theme:active{transform:translate(1px,1px);box-shadow:var(--shadow-down)}
