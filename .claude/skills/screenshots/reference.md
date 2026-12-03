@@ -51,3 +51,4 @@ Every comp or visual option goes to Alan twice, images and live.
    desktop/phone and light/dark switches and an "open alone" link per option. Pages there use relative paths with
    copies of `tokens.css`, the fonts and the images, so the same folder works locally and as a private artifact
    (published with the files at the same relative paths). Give Alan the artifact link and the local `file:///C:/…` path.
+3. **A capture kept in the repo** goes to WebP: `ffmpeg -i shot.png -c:v libwebp -quality 80 shot.webp`.
