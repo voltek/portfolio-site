@@ -25,9 +25,8 @@ worth saying, and moves the pin. Stop where a step says so; nothing reaches `dat
 5. **Update the truth, private repo:** the project's section in `FACTS.md`, its section in `case-inventory.md`,
    and the ledger (new rows, new sources, dead rows deleted).
 6. **Stop: copy.** In the reply, one table of every text that changes: data path · current · proposed (EN and ES) ·
-   source. Say where
-   Alan's own framing holds or not. Wait for his answer on each row; ask him for anything only he knows (roadmap,
-   learning path, intentions).
+   source. Say where Alan's own framing holds or not. Wait for his answer on each row; ask him for anything only he
+   knows (roadmap, learning path, intentions).
 7. **Apply:** the approved texts in `data/portfolio.js` (and the case file, if the project has one, with its `pin`),
    then `pin` to HEAD's commit and date. Docs that name a renamed thing follow (`PRODUCT.md`).
 8. **Verify:** `node tools/build.js`; `node tools/repo-changes.js <id>` says nothing changed; grep the repo and
