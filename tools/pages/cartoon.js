@@ -1,7 +1,7 @@
 // Cartoon (cartoon.html): the parts of src/cartoon.html that come from the data. Each key fills a {{@key}} of the template.
 // Everything the prototype drew in the browser is drawn here: every episode card (the remote only switches which one
 // shows), the strip, the skills place matrix, the title card's rays and color bars.
-const { initials: mono, C, tr, esc, landingStatus, skillName, skillRows, calc, matrix, text, calcData, stackHtml, head, srcset, status, ICON, cvMenu } = require("./common.js");
+const { term, proofRow, initials: mono, C, tr, esc, landingStatus, skillName, skillRows, calc, matrix, text, calcData, stackHtml, head, srcset, status, ICON, cvMenu } = require("./common.js");
 const IMG = require("../../lib/images.js");
 
 /* ---------- props: one painted object per episode, its title lettered on it (show.prop in the data) ---------- */
@@ -141,7 +141,7 @@ module.exports = ctx => {
   const order = SEASONS.flatMap(([, , list]) => list);
   const seasonOf = w => w.type === "project" ? 2 : 1;
   // the label on the card and the strip: "América Móvil · Claro Drive", "Globant · Citibanamex"
-  const co = w => [w.company || (w.employer && data.employers[w.employer].name), w.name].filter(Boolean).join(" · ");
+  const co = w => [w.company || (w.employer && data.employers[w.employer].name), term(w.name)].filter(Boolean).join(" · ");
   const plainTitle = w => ((w.cartoon && w.cartoon.title) || [w.name]).map(tr).join(" ");
   // the calendar years of some places; marked for live.js while one of them is still running
   const years = list => { const v = C.yearSpan(list, now);
@@ -234,7 +234,7 @@ module.exports = ctx => {
       <div><h3>${esc(live.name)}</h3>${chip("in-progress")}
         <p class="lede">${text(ctx, live.lede || live.what)}</p>
         ${live.proof ? `<p class="rec-h">${esc((live.cartoon && live.cartoon.record) || "")}</p>
-        <ul class="ledger">${live.proof.filter(r => r.on.includes("cartoon")).map(r => `<li><span class="k">${esc(r.label)}</span><i aria-hidden="true"></i><b><svg viewBox="0 0 24 24" width="32" height="32" role="img" aria-label="${esc(cp.aria.yes)}"><path d="M4 13l5 5L20 6" fill="none" style="stroke:var(--sun)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>${text(ctx, r.note)}</small></li>`).join("")}</ul>` : ""}
+        <ul class="ledger">${live.proof.filter(r => r.on.includes("cartoon")).map(proofRow).map(r => `<li><span class="k">${esc(r.label)}</span><i aria-hidden="true"></i><b><svg viewBox="0 0 24 24" width="32" height="32" role="img" aria-label="${esc(cp.aria.yes)}"><path d="M4 13l5 5L20 6" fill="none" style="stroke:var(--sun)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>${text(ctx, r.note)}</small></li>`).join("")}</ul>` : ""}
         ${live.source ? `<p class="source">${text(ctx, live.source, { pin: live.pin })}</p>` : ""}
         <div class="ctas">${live.links.caseStudy ? `<a class="btn go" href="${esc(live.links.caseStudy)}">${esc(cp.experience.links.caseStudy)}</a>` : ""}<a class="btn alt" href="${esc(live.links.repo)}">${ICON.github}${esc(cp.experience.links.repo)}</a></div></div>
     </div>

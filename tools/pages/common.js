@@ -15,7 +15,16 @@ const tr = s => {
   if (typeof s[LANG] !== "string") throw new Error(`no ${LANG} for "${s.en.slice(0, 60)}"`);
   return s[LANG];
 };
-const esc = s => String(tr(s)).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// a proof row keeps its label and note plain, their Spanish beside them in es: { label, note } (check-data): the row in
+// the page's language
+const proofRow = r => { if (LANG === "en") return r;
+  if (!r.es) throw new Error(`no ${LANG} for the proof row "${r.label}"`);
+  return { ...r, ...r[LANG] }; };
+// a name in the page's language: cv.terms holds the Spanish of every skill, stack or place name that changes (DATA.md)
+const TERMS = require("../../data/portfolio.js").cv.terms;
+const term = s => LANG === "es" && typeof s === "string" && TERMS[s] || s;
+// every text a page draws goes through esc(): the page's language, then its name in that language, escaped
+const esc = s => String(term(tr(s))).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // a skill's name: "Google Maps · Places" never breaks before its dot
 const skillName = s => esc(s).replace(/ · /g, "&nbsp;· ");
 // a stack in one line, plain text (the CV: an ATS reads it) or HTML for the pages, where no name breaks in two and no line
@@ -74,7 +83,7 @@ const matrix = data => {
   const jobs = data.work.filter(w => w.type === "job"), builds = data.work.filter(w => w.type === "project");
   const places = [...jobs, ...builds];
   const state = s => places.map(w => { const r = s.at.find(r => (typeof r === "string" ? r : r.id) === w.id); return !r ? "" : r.part ? "part" : "on"; });
-  const say = (s, legend) => { const st = state(s), names = test => places.filter((w, i) => test(w, st[i])).map(w => w.name);
+  const say = (s, legend) => { const st = state(s), names = test => places.filter((w, i) => test(w, st[i])).map(w => term(w.name));
     return [[legend.client, names((w, x) => x === "on" && w.type === "job")], [legend.own, names((w, x) => x === "on" && w.type === "project")], [legend.part, names((w, x) => x === "part")]]
       .filter(([, n]) => n.length).map(([k, n]) => `${tr(k)}: ${n.join(", ")}.`).join(" "); };
   return { jobs, builds, places, state, say };
@@ -200,4 +209,4 @@ const cvMenu = (ctx, cls, stroke) => { const cta = ctx.data.copy.cta;
 const pathCount = (copy, L) => { const count = s => L.blocks.filter(b => b.status === s).length, now = count("now");
   return tr(now ? copy.path.line : copy.path.lineNone).replace("{done}", count("done")).replace("{now}", now).replace("{total}", L.blocks.length); };
 
-module.exports = { initials, LANGS, lang, withLang, pageUrl, shareFile, pathCount, CV_FILES, cvMenu, C, tr, esc, landingStatus, skillName, skillRows, md, stackLine, stackHtml, context, open, lapseOf, calc, matrix, text, calcData, head, fillTemplate, srcset, status, ICON };
+module.exports = { term, proofRow, initials, LANGS, lang, withLang, pageUrl, shareFile, pathCount, CV_FILES, cvMenu, C, tr, esc, landingStatus, skillName, skillRows, md, stackLine, stackHtml, context, open, lapseOf, calc, matrix, text, calcData, head, fillTemplate, srcset, status, ICON };

@@ -1,5 +1,5 @@
 // Quick (index.html): the parts of src/quick.html that come from the data. Each key fills a {{@key}} of the template.
-const { C, tr, esc, skillName, skillRows, calc, matrix, text, calcData, stackHtml, head, srcset, status, ICON, cvMenu, pathCount } = require("./common.js");
+const { proofRow, C, tr, esc, skillName, skillRows, calc, matrix, text, calcData, stackHtml, head, srcset, status, ICON, cvMenu, pathCount } = require("./common.js");
 const IMG = require("../../lib/images.js");
 
 module.exports = ctx => {
@@ -31,8 +31,8 @@ module.exports = ctx => {
   // now building: the build in progress, its proof and its links
   const nowBox = !live ? "" : `<aside class="now" id="now" aria-labelledby="now-h"><div class="bar"><h2 id="now-h">${esc(cp.nav.quick[0])}</h2>${chip("in-progress")}</div><div class="body">
     <div class="top${quickShot ? "" : " solo"}">${quickShot ? `<div class="phone"><img ${srcset(quickShot.src, 84)} alt="${esc(quickShot.alt || "")}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(quickShot.label)}'}))"></div>` : ""}
-    <div><h3>${esc(live.name)}</h3><p class="since num">${esc(cp.experience.kind.project)} · ${esc(cp.experience.since)} ${C.monthYear(live.start, ctx.lang)}</p><p class="lede">${text(ctx, live.lede || live.what)}</p></div></div>
-    <ul class="proof">${(live.proof || []).filter(r => r.on.includes("quick")).map(r => `<li><b class="num">${ICON.check}<span class="sr">${esc(cp.aria.yes)}</span></b><span><strong>${esc(r.label)}</strong> <small>· ${text(ctx, r.note)}</small></span></li>`).join("")}</ul>
+    <div><h3>${esc(live.name)}</h3><p class="since num">${esc(cp.experience.nowKind)} · ${esc(cp.experience.since)} ${C.monthYear(live.start, ctx.lang)}</p><p class="lede">${text(ctx, live.lede || live.what)}</p></div></div>
+    <ul class="proof">${(live.proof || []).filter(r => r.on.includes("quick")).map(proofRow).map(r => `<li><b class="num">${ICON.check}<span class="sr">${esc(cp.aria.yes)}</span></b><span><strong>${esc(r.label)}</strong> <small>· ${text(ctx, r.note)}</small></span></li>`).join("")}</ul>
     ${live.source ? `<p class="src">${text(ctx, live.source, { pin: live.pin })}</p>` : ""}${nowLinks(live.links)}</div></aside>`;
 
   // skills: the rows of skillRows (common.js); the XML Views row has one quiet look for all (its years and places

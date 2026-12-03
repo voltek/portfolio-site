@@ -382,7 +382,8 @@
       description: { en: "Senior Android Developer in Mexico City: {careerYears}+ years of client apps in banking, telecom and consumer products, now building with AI agents inside a harness I designed.", es: "Senior Android Developer en Ciudad de México: {careerYears}+ años de apps cliente en banca, telecom y productos de consumo; ahora construyo con agentes de IA dentro de un harness que yo diseñé." }
     },
     nav: {
-      quick: [{ en: "Now building", es: "Ahora construyo" }, { en: "Skills", es: "Habilidades" }, { en: "Experience", es: "Experiencia" }, { en: "Contact", es: "Contacto" }],
+      // "Proyecto actual", not a word-for-word "Ahora construyo"; it is also the heading of Quick's box (Alan)
+      quick: [{ en: "Now building", es: "Proyecto actual" }, { en: "Skills", es: "Habilidades" }, { en: "Experience", es: "Experiencia" }, { en: "Contact", es: "Contacto" }],
       cartoon: [{ en: "Now showing", es: "En cartelera" }, { en: "Skills", es: "Habilidades" }, { en: "Experience", es: "Experiencia" }, { en: "Contact", es: "Contacto" }]
     },
     links: {
@@ -448,6 +449,8 @@
         nowKick: { en: "What I'm building now", es: "Lo que construyo ahora" } },
       kind: { project: { en: "Own build", es: "Proyecto propio" }, "in-progress": { en: "In progress", es: "En curso" }, completed: { en: "Completed", es: "Completado" } },
       since: { en: "since", es: "desde" }, // Quick, Now building: "Own build · since Jul 2026"
+      // the same box's kind: "Propio", as "Proyecto" is already its heading, "Proyecto actual" (Alan)
+      nowKind: { en: "Own build", es: "Propio" },
       links: { caseStudy: { en: "Case study", es: "Caso de estudio" }, repo: { en: "GitHub repo", es: "Repo en GitHub" } },
       shotsNote: { en: "Real screens from the app. Select one to see it full size.", es: "Capturas reales de la app. Elige una para verla en grande." } // Cartoon
     },
