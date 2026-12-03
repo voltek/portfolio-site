@@ -77,6 +77,8 @@ const box = css => {
 // own pixels come from loading the same URL again without srcset (from the cache); naturalWidth is already divided by
 // the density srcset picked, so it is the image's size in CSS px. Vector images (SVG) never blur and are left out.
 const STRETCH = 1.2;
+// below FLOOR a page is checked for errors and sideways scroll only: a look that crowds there stays (DESIGN.md)
+const FLOOR = 360;
 const stretched = async max => (await Promise.all([...document.images].filter(i => i.complete && i.naturalWidth && i.getClientRects().length
   && !/\.svg([?#]|$)|^data:image\/svg/i.test(i.currentSrc || i.src)).map(async i => {
   const px = new Image(); px.src = i.currentSrc || i.src; await px.decode().catch(() => {}); if (!px.naturalWidth) return null;
@@ -161,7 +163,7 @@ const walk = async () => {
       const errors = new Set(), over = new Set(), blur = new Set();
       const load = async (theme, still, then) => { const p = await open(page, width, theme, still, errors);
         try { await p.ready(!still || opt.full || opt.el); const o = await p.run(inPage(overflow, width)); if (o) over.add(o);
-          if (!still) (await p.run(inPage(stretched, STRETCH))).forEach(b => blur.add(b));
+          if (!still && width >= FLOOR) (await p.run(inPage(stretched, STRETCH))).forEach(b => blur.add(b));
           await then?.(p); } finally { await p.close().catch(() => {}); } };
       // one page that fails still reports what it logged, and the rest are checked
       try {

@@ -4,7 +4,8 @@
 // phone stay a check by hand. Setup once: npm install, then npm run browsers:install.
 //   node tools/browsers.js [--engine=firefox,webkit] [--out=<dir>] [--port=8095]
 // Every page (EN and ES, and the 404 at a missing address), at 320, 390 and 1440, light and dark: JavaScript errors,
-// failed requests, sideways scroll, text pushed out of its block. Then what only a real engine can show:
+// failed requests, sideways scroll, and from 360 px up (the floor of the design, DESIGN.md) text pushed out of its
+// block and the card captures: below it only sideways scroll is a defect. Then what only a real engine can show:
 //   theme      the system theme changed live (no saved choice) is followed
 //   finale     Cartoon's contact sparkles, once the finale lands, sit clear of its text and buttons
 //   raised     Cartoon's raised buttons still answer a hover with reduced motion on (no lift, a deeper shadow)
@@ -30,7 +31,8 @@ const base = `http://localhost:${port}/`;
 const pages = [...fs.readdirSync(site).filter(f => f.endsWith(".html") && f !== "404.html"),
   ...fs.readdirSync(path.join(site, "es")).filter(f => f.endsWith(".html") && f !== "404.html").map(f => `es/${f}`)];
 const cases = pages.filter(p => fs.readFileSync(path.join(site, p), "utf8").includes('class="lb'));
-const WIDTHS = [320, 390, 1440], THEMES = ["light", "dark"], found = [];
+// below FLOOR a page is checked for errors and sideways scroll only: a look that crowds there stays (DESIGN.md)
+const WIDTHS = [320, 390, 1440], FLOOR = 360, THEMES = ["light", "dark"], found = [];
 const fail = (where, what) => { found.push(`${where}: ${what}`); };
 const shotName = s => s.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
 
@@ -60,8 +62,8 @@ async function sweep(browser, engine) {
       await page.waitForTimeout(300);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (wide > 0) fail(where, `scrolls sideways by ${wide} px`);
-      for (const t of await page.evaluate(pushedOut)) fail(where, `text out of its block: ${t}`);
-      if (width < 1440 && theme === "light" && !missing) for (const sel of [".employer", ".card"]) {
+      if (width >= FLOOR) for (const t of await page.evaluate(pushedOut)) fail(where, `text out of its block: ${t}`);
+      if (width >= FLOOR && width < 1440 && theme === "light" && !missing) for (const sel of [".employer", ".card"]) {
         const els = await page.locator(sel).filter({ visible:true }).all();
         for (const [i, el] of els.entries()) await el.screenshot({ path:path.join(out, shotName(`${engine}-${p}-${width}-${sel}-${i}`) + ".png") });
       }

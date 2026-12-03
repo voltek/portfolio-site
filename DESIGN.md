@@ -32,7 +32,7 @@ Faces belong to each world (see its surface brief). Half years are written "5.5"
 
 ## Layout
 
-Designed and polished from 360 px phones to wide desktop (16 px side gutters on phones). At 320 px the only rule is no horizontal scroll (WCAG 1.4.10 Reflow, checked in CI); a look that crowds there stays. The first viewport is about Alan, never one project. Both pages have a sticky top bar with the current section marked, and each links to the other version from it.
+Designed and polished from 360 px phones to wide desktop (16 px side gutters on phones). Below 360 px the only rule is no horizontal scroll (WCAG 1.4.10 Reflow, checked in CI at 320 px); a look that crowds there stays. The first viewport is about Alan, never one project. Both pages have a sticky top bar with the current section marked, and each links to the other version from it.
 The jump to a section is set in one place only: `scroll-padding-top` on `html` = the bar's height + about 16 px (smaller
 on phones). Never add a `scroll-margin-top` on the sections as well: the two add up and the previous section shows.
 
