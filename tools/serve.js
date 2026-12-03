@@ -11,10 +11,18 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 
 if (!fs.existsSync(root)) { console.log("no _site/ yet: run node tools/build.js first"); process.exit(1); }
 http.createServer((req, res) => {
-  let file = path.join(root, decodeURIComponent(req.url.split("?")[0]));
+  const [url, query] = req.url.split("?");
+  let file; try { file = path.join(root, decodeURIComponent(url)); } catch (e) { res.writeHead(400).end(); return; }
   if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
-  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
-  if (!fs.existsSync(file)) { res.writeHead(404, { "content-type": "text/plain" }).end("404"); return; }
+  // a folder without its slash moves to it, as on Pages (its page's relative links count from the folder)
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
+    if (!url.endsWith("/")) { res.writeHead(301, { location: url + "/" + (query ? "?" + query : "") }).end(); return; }
+    file = path.join(file, "index.html");
+  }
+  // a missing address gets the site's 404.html with status 404, as on Pages
+  let status = 200;
+  if (!fs.existsSync(file)) { status = 404; file = path.join(root, "404.html");
+    if (!fs.existsSync(file)) { res.writeHead(404, { "content-type": "text/plain" }).end("404"); return; } }
   const ext = path.extname(file), type = TYPES[ext] || "application/octet-stream";
   let body = fs.readFileSync(file);
   // no-cache: the browser asks again on every load, so a rebuild shows without a forced reload (Pages itself caches
@@ -23,5 +31,5 @@ http.createServer((req, res) => {
   if (/text|json|xml|svg|javascript/.test(type) && /gzip/.test(req.headers["accept-encoding"] || "")) {
     body = zlib.gzipSync(body); headers["content-encoding"] = "gzip";
   }
-  res.writeHead(200, headers).end(body);
+  res.writeHead(status, headers).end(body);
 }).listen(port, () => console.log(`serving _site/ at http://localhost:${port}/  (Ctrl+C stops it)`));

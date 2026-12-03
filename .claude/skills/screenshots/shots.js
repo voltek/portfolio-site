@@ -1,10 +1,12 @@
 // Captures and checks pages with Edge headless (Chrome on Linux), at real phone widths. Plain Node (22+, for WebSocket),
 // no npm. The checks step of .github/workflows/checks.yml runs it with --check on every built page.
-//   node .claude/skills/screenshots/shots.js <page.html>... [options]
+//   node .claude/skills/screenshots/shots.js <page.html or http://…>... [options]
+//   (an address, for a page served by tools/serve.js: 404.html loads from the root, which a file cannot)
 //   --width=390,1440  --theme=light,dark (default light)  --height=900  --query="open&today=2027-09-15"
 //   --click=<css>   click it before capturing (repeatable, in order)
 //   --el=<css>      capture only that element        --full   whole page, in pieces that stay readable
 //   --check         no images                        --out=<dir>  --name=<suffix>
+//   --missing       the addresses given are missing on purpose: their own 404 (with 404.html) is expected, not an error
 // Every page is first loaded with its animations on, on a 2x screen, for JavaScript errors, failed requests, sideways
 // overflow and images stretched past their pixels (blurry); the images are taken at 1x with reduced motion, so they are
 // settled. Exit 1 if anything was found.
@@ -13,16 +15,23 @@ const EDGE = [process.env.CHROME_PATH, "C:/Program Files (x86)/Microsoft/Edge/Ap
   "C:/Program Files/Microsoft/Edge/Application/msedge.exe", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(p => p && fs.existsSync(p));
 const stop = why => { console.log(why); process.exit(2); };
 
-const KNOWN = ["width", "theme", "height", "query", "click", "el", "full", "check", "out", "name"], opt = { click:[] }, pages = [];
+const KNOWN = ["width", "theme", "height", "query", "click", "el", "full", "check", "out", "name", "missing"], opt = { click:[] }, pages = [];
 for (const a of process.argv.slice(2)) {
   const m = a.match(/^--([a-z]+)(?:=([\s\S]*))?$/);
   if (!m) pages.push(a);
   else if (!KNOWN.includes(m[1])) stop(`unknown option ${a}`);
   else if (m[1] === "click") opt.click.push(m[2]);
   else opt[m[1]] = m[2] ?? true;
-  if (m && !["full", "check"].includes(m[1]) && !m[2]) stop(`--${m[1]} needs a value`);
+  if (m && !["full", "check", "missing"].includes(m[1]) && !m[2]) stop(`--${m[1]} needs a value`);
 }
-const missing = pages.filter(p => !fs.existsSync(p));
+const isUrl = p => /^https?:\/\//.test(p);
+// an address without its query or fragment, as the browser writes it ("http://host" → "http://host/")
+const bare = u => { try { const x = new URL(u); return x.origin + x.pathname; } catch (e) { return u; } };
+// the address the browser opens: the page's file or address, with the theme and --query added to its own query
+const target = (page, theme) => { const u = new URL(isUrl(page) ? page : pathToFileURL(path.resolve(page)).href);
+  u.searchParams.set("theme", theme); for (const [k, v] of new URLSearchParams(opt.query || "")) u.searchParams.set(k, v);
+  return u.href; };
+const missing = pages.filter(p => !isUrl(p) && !fs.existsSync(p));
 if (!EDGE) stop("no Edge found: set CHROME_PATH");
 if (!pages.length) stop("which page?");
 if (missing.length) stop(`no such page: ${missing.join(", ")}`);
@@ -30,7 +39,9 @@ const widths = (opt.width || "390,1440").split(",").map(Number), themes = (opt.t
 const out = path.resolve(opt.out || "."), PIECE = 1600;
 if (themes.some(t => !["light", "dark"].includes(t))) stop("--theme takes light, dark or both");
 // images are named after the page, and after its folder too when two pages share the name
-const base = p => path.basename(p, ".html"), names = new Map(pages.map(p => [p, pages.some(q => path.resolve(q) !== path.resolve(p) && base(q) === base(p))
+// (an address: its path, "es/missing" → "es-missing")
+const base = p => path.basename(p, ".html"), urlName = p => new URL(p).pathname.replace(/^\/|\.html$|\/$/g, "").replace(/\//g, "-") || "index";
+const names = new Map(pages.map(p => [p, isUrl(p) ? urlName(p) : pages.some(q => !isUrl(q) && path.resolve(q) !== path.resolve(p) && base(q) === base(p))
   ? `${path.basename(path.dirname(path.resolve(p)))}-${base(p)}` : base(p)]));
 if (new Set(names.values()).size < names.size) stop("two pages would save over each other: capture them with different --out");
 if (widths.some(w => !(w > 0)) || !(height > 0)) stop("--width and --height take numbers");
@@ -122,7 +133,8 @@ const walk = async () => {
         if (method === "Runtime.exceptionThrown") { const d = params.exceptionDetails;
           errors.add(`${(d.exception?.description || d.text).split("\n")[0]} @${d.lineNumber + 1}`); }
         if (method === "Runtime.consoleAPICalled" && params.type === "error") errors.add("console.error: " + params.args.map(a => a.value ?? a.description).join(" "));
-        if (method === "Log.entryAdded" && params.entry.level === "error") errors.add(`${params.entry.text} ${params.entry.url || ""}`.trim());
+        // with --missing, an address's own 404 is what was asked for (it answers with 404.html)
+        if (method === "Log.entryAdded" && params.entry.level === "error" && !(opt.missing && isUrl(page) && bare(params.entry.url || "") === bare(page))) errors.add(`${params.entry.text} ${params.entry.url || ""}`.trim());
       });
       for (const d of ["Page", "Runtime", "Log"]) await cdp(`${d}.enable`);
       await cdp("Page.setLifecycleEventsEnabled", { enabled:true });
@@ -132,7 +144,7 @@ const walk = async () => {
       const close = () => { listeners.delete(sessionId); return send("Target.disposeBrowserContext", { browserContextId }); };
       // the walk is skipped for a capture of the first screen: it adds nothing there
       const ready = async (scroll = true) => {
-        const { loaderId, errorText } = await cdp("Page.navigate", { url:`${pathToFileURL(path.resolve(page)).href}?${[`theme=${theme}`, opt.query].filter(Boolean).join("&")}` });
+        const { loaderId, errorText } = await cdp("Page.navigate", { url:target(page, theme) });
         if (errorText) throw Error(`the page did not open: ${errorText}`);
         // this navigation's load, never a late one of the blank page
         await limit(new Promise(r => { onLoad = () => seen.has(loaderId) && r(); onLoad(); }), 15000, "loading the page");

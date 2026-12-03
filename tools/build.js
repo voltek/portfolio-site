@@ -39,11 +39,13 @@ const PAGES = [
 // Only addresses change, never a text: an attribute that holds one, each candidate of a srcset, a CSS url() and the
 // screens' addresses a case's viewer reads from its JSON ("src":).
 const SHARED = String.raw`(?=assets\/|tokens\.css|lib\/calc\.js|live\.js|favicon\.ico|alan-hernandez-cv)`;
-const upOne = html => html
-  .replace(new RegExp(String.raw`(\s(?:href|src|poster|data-full)=")${SHARED}`, "g"), "$1../")
-  .replace(/(\ssrcset=")([^"]*)"/g, (m, a, v) => `${a}${v.replace(new RegExp(String.raw`(^|,\s*)${SHARED}`, "g"), "$1../")}"`)
-  .replace(new RegExp(String.raw`(url\(['"]?)${SHARED}`, "g"), "$1../")
-  .replace(new RegExp(String.raw`("src":")${SHARED}`, "g"), "$1../");
+// rebase(html, to): every such address of a shared file, prefixed with to ("../" in es/, "/" in 404.html)
+const rebase = (html, to) => html
+  .replace(new RegExp(String.raw`(\s(?:href|src|poster|data-full)=")${SHARED}`, "g"), "$1" + to)
+  .replace(/(\ssrcset=")([^"]*)"/g, (m, a, v) => `${a}${v.replace(new RegExp(String.raw`(^|,\s*)${SHARED}`, "g"), "$1" + to)}"`)
+  .replace(new RegExp(String.raw`(url\(['"]?)${SHARED}`, "g"), "$1" + to)
+  .replace(new RegExp(String.raw`("src":")${SHARED}`, "g"), "$1" + to);
+const upOne = html => rebase(html, "../");
 const dirOf = l => l === "en" ? "" : `${l}/`;
 const twin = (l, file) => { const o = LANGS.find(x => x !== l), t = data.copy.links.twin;
   return `<a class="theme lang" href="${l === "en" ? "" : "../"}${dirOf(o)}${file}" hreflang="${o}" lang="${o}">${esc(t.short)}<span class="sr"> ${esc(t.name)}</span></a>`; };
@@ -59,6 +61,11 @@ for (const l of LANGS) withLang(l, () => {
     BUILT.push(f);
   }
 });
+// 404.html: once, in both languages (tools/pages/notfound.js). GitHub Pages shows it at any missing address, at any
+// depth, so what it loads starts at the root ("/tokens.css"), as do its links home. Not in the sitemap.
+fs.writeFileSync(path.join(out, "404.html"), rebase(withLang("en", () => fillTemplate(fs.readFileSync(path.join(root, "src/404.html"), "utf8"),
+  data, { initials: esc(initials(data.profile.name)), ...require("./pages/notfound.js")(context(data, now)) }, "404.html")), "/"));
+BUILT.push("404.html");
 
 // 3) what the pages load: the shared tokens, the date functions and their browser runner, and the assets. An original
 // with WebP copies (tools/images.js) stays out: the pages load the copies only.

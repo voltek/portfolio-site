@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-world="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{@head}}
+<script>
+{{>theme-first.js}}
+  // an es/ address: the Spanish first, and the page's language (tools/pages/notfound.js)
+  if (location.pathname.startsWith("/es/")) { document.documentElement.lang = "es"; document.title = {{@es}}.title; }
+</script>
+{{>head-read.html}}
+<style>
+  /* 404.html: Quick's world (tokens.css, world "read") on the cobalt field alone: the code large, then the same
+     message in both languages, each with its way home. Data: copy.notFound; renderer: tools/pages/notfound.js */
+{{>base-read.css}}
+{{>states.css}}
+{{>bar-read.css}}
+{{>contact-read.css}}
+  body{background:var(--field);color:var(--on-field);display:flex;flex-direction:column}
+  main{flex:1;padding:56px 0 88px}
+  .code{font-family:var(--display);font-weight:800;font-size:clamp(120px,22vw,280px);line-height:.82;letter-spacing:-.05em}
+  .msgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:48px;max-width:980px}
+  .msg{border-top:2px solid var(--field-rule);padding-top:24px}
+  .msg h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.02;letter-spacing:-.025em}
+  .msg p{margin-top:14px;font-size:18px;line-height:1.5;color:var(--on-field-2);max-width:40ch}
+  .msg .btn{margin-top:26px}
+  @media (max-width:720px){ main{padding:36px 0 64px} .msgs{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:32px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">{{copy.aria.skip}}</a>
+<div class="topbar" id="top">
+  <div class="wrap">
+    <div class="mast">
+      <a class="who" href="/"><span class="nm">{{profile.name}}</span><b class="ini" aria-hidden="true">{{@initials}}</b></a>
+      <div class="right">
+{{>bar-buttons-read.html}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main"><div class="wrap">
+  <h1 class="code">404</h1>
+  <div class="msgs" id="msgs">
+  {{@msgs}}
+  </div>
+</div></main>
+<script>
+  const root = document.documentElement, $ = id => document.getElementById(id);
+  // the shared bar buttons bring the menu button: this page has no sections for it
+  $("menu").remove();
+{{>theme-toggle.js}}
+  if (root.lang === "es") { const es = {{@es}}, btn = $("theme");
+    $("msgs").prepend($("msgs").querySelector('[lang="es"]')); document.querySelector(".who").href = "/es/";
+    document.querySelector(".skip").textContent = es.skip; btn.dataset.toDark = es.toDark; btn.dataset.toLight = es.toLight; }
+  themeToggle($("theme"));
+</script>
+</body>
+</html>

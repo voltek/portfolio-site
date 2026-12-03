@@ -414,6 +414,14 @@
       cartoonLabel: { en: "Behind the scenes", es: "Detrás de cámaras" },
       cartoonLink: { en: "How it was made", es: "Cómo se hizo" }
     },
+    // 404.html, the one page GitHub Pages shows at any address that does not exist (EN or ES): both languages on it,
+    // the visitor's first (tools/pages/notfound.js)
+    notFound: {
+      title: { en: "Page not found", es: "Página no encontrada" },
+      heading: { en: "This page doesn't exist.", es: "Esta página no existe." },
+      body: { en: "The address may be mistyped, or the page may have moved.", es: "Puede que la dirección esté mal escrita o que la página se haya movido." },
+      home: { en: "Go to the home page", es: "Ir a la página principal" }
+    },
     // home: Cartoon's name link reads "Alan Hernández, back to top", the visible name and then this
     aria: {
       primary: { en: "Primary", es: "Principal" }, menu: { en: "Menu", es: "Menú" }, toLight: { en: "Switch to light mode", es: "Cambiar a modo claro" }, toDark: { en: "Switch to dark mode", es: "Cambiar a modo oscuro" },
