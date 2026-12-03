@@ -9,7 +9,8 @@ const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, ".."), site = path.join(root, "_site");
 const THIS_REPO = "voltek/portfolio-site";
 
-const pages = fs.existsSync(site) ? fs.readdirSync(site).filter(f => f.endsWith(".html")) : [];
+// English at the root, Spanish in es/
+const pages = ["", "es/"].flatMap(d => fs.existsSync(path.join(site, d)) ? fs.readdirSync(path.join(site, d)).filter(f => f.endsWith(".html")).map(f => d + f) : []);
 if (!pages.length) { console.log("no pages in _site/: run node tools/build.js first"); process.exit(1); }
 
 // every github.com link, with the pages it is on

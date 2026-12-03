@@ -50,4 +50,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node tools/check-links.js
       - name: Pages in a browser (JS errors, failed loads, sideways overflow, blurry images)
-        run: node .claude/skills/screenshots/shots.js _site/*.html --check --width=390,1440 --theme=light,dark
+        run: node .claude/skills/screenshots/shots.js _site/*.html _site/es/*.html --check --width=390,1440 --theme=light,dark

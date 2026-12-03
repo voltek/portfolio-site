@@ -6,7 +6,7 @@
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
 const root = path.join(__dirname, ".."), out = path.join(root, "_site");
 const data = require(path.join(root, "data", "portfolio.js"));
-const { C, context, fillTemplate } = require("./pages/common.js");
+const { C, LANGS, withLang, esc, pageUrl, context, fillTemplate } = require("./pages/common.js");
 const { printCv } = require("./cv.js");
 
 const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || "").split("=")[1];
@@ -33,13 +33,25 @@ const PAGES = [
   ...data.work.filter(w => w.links && w.links.caseStudy).map(w => [w.links.caseStudy, path.join(root, "data", "cases", w.links.caseStudy.replace(/\.html$/, ".js"))])
     .filter(([, f]) => fs.existsSync(f)).map(([file, f]) => ({ file, template: "src/case.html", render: ctx => renderCase(require(f), ctx) }))
 ];
+// Every page once per language (DECISIONS.md → The site in Spanish): English at the root, Spanish in es/ at the same
+// name. What a Spanish page shares with its twin (the styles, scripts, assets and CVs, all at the root) it reaches one
+// folder up; its links to the other pages stay in es/. The bar links each page to its twin.
+const SHARED = /(["'(]|, )(?=assets\/|tokens\.css|lib\/calc\.js|live\.js|favicon\.ico|alan-hernandez-cv)/g;
+const dirOf = l => l === "en" ? "" : `${l}/`;
+const twin = (l, file) => { const o = LANGS.find(x => x !== l), t = data.copy.links.twin;
+  return `<a class="theme lang" href="${l === "en" ? "" : "../"}${dirOf(o)}${file}" hreflang="${o}" lang="${o}">${esc(t.short)}<span class="sr"> ${esc(t.name)}</span></a>`; };
 fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
-const ctx = context(data, now);
-for (const p of PAGES) {
-  const html = fillTemplate(fs.readFileSync(path.join(root, p.template), "utf8"), data, p.render(ctx), p.file);
-  fs.writeFileSync(path.join(out, p.file), html);
-}
+const BUILT = [];   // every page written, as its path in _site/ ("index.html", "es/index.html")
+for (const l of LANGS) withLang(l, () => {
+  fs.mkdirSync(path.join(out, dirOf(l)), { recursive: true });
+  const ctx = context(data, now);
+  for (const p of PAGES) {
+    const f = dirOf(l) + p.file;
+    const html = fillTemplate(fs.readFileSync(path.join(root, p.template), "utf8"), data, { ...p.render(ctx), lang: l, twin: twin(l, p.file) }, f);
+    fs.writeFileSync(path.join(out, f), l === "en" ? html : html.replace(SHARED, "$1../"));
+    BUILT.push(f);
+  }
+});
 
 // 3) what the pages load: the shared tokens, the date functions and their browser runner, and the assets. An original
 // with WebP copies (tools/images.js) stays out: the pages load the copies only.
@@ -48,12 +60,13 @@ const copy = (from, to = from) => fs.cpSync(path.join(root, from), path.join(out
 copy("tokens.css"); copy("lib/calc.js"); copy("src/live.js", "live.js"); copy("assets");
 fs.renameSync(path.join(out, "assets/favicon.ico"), path.join(out, "favicon.ico"));   // browsers ask the root for it
 
-// 4) for search engines: the sitemap lists the pages, robots.txt points to it
+// 4) for search engines: the sitemap lists the pages in both languages, each with its twin, robots.txt points to it
 const site = data.profile.links.site, pad = n => String(n).padStart(2, "0");
 const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map(p => `  <url><loc>${site}${p.file === "index.html" ? "" : p.file}</loc><lastmod>${day}</lastmod></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${LANGS.flatMap(l => PAGES.map(p => `  <url><loc>${pageUrl(site, p.file, l)}</loc><lastmod>${day}</lastmod>${[...LANGS, "x-default"].map(a =>
+  `\n    <xhtml:link rel="alternate" hreflang="${a}" href="${pageUrl(site, p.file, a === "x-default" ? "en" : a)}"/>`).join("")}\n  </url>`)).join("\n")}
 </urlset>
 `);
 fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
@@ -64,17 +77,17 @@ const cvs = printCv(out, { now });
 // 5) every local link and image must exist in _site; only a page still to be built (PENDING) is listed, the rest fail
 const PENDING = new Set([]);
 const missing = new Set(), broken = new Set();
-for (const p of PAGES) {
-  const html = fs.readFileSync(path.join(out, p.file), "utf8");
+for (const file of BUILT) {
+  const html = fs.readFileSync(path.join(out, file), "utf8"), dir = path.dirname(path.join(out, file));
   const refs = [...html.matchAll(/(?:href|src)="([^"#?]+)/g)].map(m => m[1])
     .concat([...html.matchAll(/srcset="([^"]+)"/g)].flatMap(m => m[1].split(",").map(c => c.trim().split(/\s+/)[0])));
   for (const ref of refs)
-    if (!/^([a-z]+:|\/\/)/i.test(ref) && !fs.existsSync(path.join(out, decodeURI(ref))))
-      (PENDING.has(ref) ? missing : broken).add(`${p.file} → ${ref}`);
+    if (!/^([a-z]+:|\/\/)/i.test(ref) && !fs.existsSync(path.join(dir, decodeURI(ref))))
+      (PENDING.has(ref) ? missing : broken).add(`${file} → ${ref}`);
   // a link to a place on another built page (a case's "All work" → index.html#mn) needs that id there
   for (const [, ref, id] of html.matchAll(/href="([\w.-]+\.html)#([\w-]+)"/g)) {
-    const to = path.join(out, ref);
-    if (fs.existsSync(to) && !fs.readFileSync(to, "utf8").match(new RegExp(`\\sid="${id}"`))) broken.add(`${p.file} → ${ref}#${id} (no such id)`);
+    const to = path.join(dir, ref);
+    if (fs.existsSync(to) && !fs.readFileSync(to, "utf8").match(new RegExp(`\\sid="${id}"`))) broken.add(`${file} →${ref}#${id} (no such id)`);
   }
 }
 // an exception only while a page is being made: once built, it must leave PENDING so its links fail like any other
@@ -84,7 +97,7 @@ for (const { out: f } of require("./og.js").shareImages(data)) if (!fs.existsSyn
 
 const kb = f => (fs.statSync(path.join(out, f)).size / 1024).toFixed(1) + " KB";
 console.log(`built _site/ against ${day} · data: ${summary}`);
-for (const p of PAGES) console.log(`  ${p.file.padEnd(16)} ${kb(p.file)}`);
+for (const f of BUILT) console.log(`  ${f.padEnd(19)} ${kb(f)}`);
 for (const f of cvs) console.log(`  ${f.file.padEnd(24)} ${f.pages} pages · ${f.kb} KB${f.long ? `  warn: ${f.long}` : ""}`);
 // a CV past its pages is never an error (tools/cv.js, MAX_PAGES): in the Action it shows on the pull request instead
 if (process.env.GITHUB_ACTIONS) for (const f of cvs.filter(f => f.long)) console.log(`::warning title=CV::${`${f.file}: ${f.long}`.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A")}`);

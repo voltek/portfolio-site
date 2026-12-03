@@ -1,7 +1,7 @@
 // Cartoon (cartoon.html): the parts of src/cartoon.html that come from the data. Each key fills a {{@key}} of the template.
 // Everything the prototype drew in the browser is drawn here: every episode card (the remote only switches which one
 // shows), the strip, the skills place matrix, the title card's rays and color bars.
-const { C, en, esc, landingStatus, skillName, skillRows, calc, matrix, text, calcData, stackHtml, head, srcset, status, ICON, cvMenu } = require("./common.js");
+const { C, tr, esc, landingStatus, skillName, skillRows, calc, matrix, text, calcData, stackHtml, head, srcset, status, ICON, cvMenu } = require("./common.js");
 const IMG = require("../../lib/images.js");
 
 /* ---------- props: one painted object per episode, its title lettered on it (show.prop in the data) ---------- */
@@ -105,7 +105,7 @@ const PROPS = {
 };
 const propOf = w => PROPS[w.cartoon && w.cartoon.prop] ? w.cartoon.prop : "slate";
 // the title as lettered on the prop, inside curly quotes
-const lines = w => { const t = (w.cartoon && w.cartoon.title) || [w.name]; return t.map((l, i) => `${i ? "" : "“"}${en(l)}${i === t.length - 1 ? "”" : ""}`); };
+const lines = w => { const t = (w.cartoon && w.cartoon.title) || [w.name]; return t.map((l, i) => `${i ? "" : "“"}${tr(l)}${i === t.length - 1 ? "”" : ""}`); };
 const propSVG = w => `<svg class="prop" viewBox="0 0 400 340" aria-hidden="true">${PROPS[propOf(w)](lines(w))}</svg>`;
 
 // the title card's sunburst and the color bars of the set warming up
@@ -142,39 +142,39 @@ module.exports = ctx => {
   const seasonOf = w => w.type === "project" ? 2 : 1;
   // the label on the card and the strip: "América Móvil · Claro Drive", "Globant · Citibanamex"
   const co = w => [w.company || (w.employer && data.employers[w.employer].name), w.name].filter(Boolean).join(" · ");
-  const plainTitle = w => ((w.cartoon && w.cartoon.title) || [w.name]).map(en).join(" ");
+  const plainTitle = w => ((w.cartoon && w.cartoon.title) || [w.name]).map(tr).join(" ");
   // the calendar years of some places; marked for live.js while one of them is still running
   const years = list => { const v = C.yearSpan(list, now);
     return list.some(w => w.end == null) ? `<span data-calc="years" data-ids="${list.map(w => w.id).join(",")}">${v}</span>` : v; };
 
   /* ---------- an episode card (mode "feature" is the one in Now showing) ---------- */
   const card = (w, mode) => {
-    const n = C.episode(data, w.id), emp = w.employer && data.employers[w.employer], lp = C.lapseParts(w.start, w.end, now);
+    const n = C.episode(data, w.id), emp = w.employer && data.employers[w.employer], lp = C.lapseParts(w.start, w.end, now, ctx.lang);
     // its length, in words for screen readers and as a sticker beside the company label; marked while it still runs
     const mark = k => w.end == null ? ` data-calc="${k}" data-id="${w.id}"` : "";
-    const about = `<span${mark("lapse")}${w.end == null ? ` data-about="${esc(ui.about)}"` : ""}>${C.lapse(w.start, w.end, now).replace("≈", en(ui.about))}</span>`;
+    const about = `<span${mark("lapse")}${w.end == null ? ` data-about="${esc(ui.about)}"` : ""}>${C.lapse(w.start, w.end, now, ctx.lang).replace("≈", tr(ui.about))}</span>`;
     const sticker = `<span class="dur" aria-hidden="true"><b${lp.n % 1 ? ' class="half"' : ""}${mark("dur")}>≈${lp.n}</b><small${mark("dur-unit")}>${lp.unit}</small></span>`;
     const head = `<div class="head"><span class="ep">${esc(ui.episode)} ${n} · ${mode === "feature" ? esc(ui.inProduction) : `${esc(ui.season)} ${seasonOf(w)}`}</span>
-      <p class="star"><b>${esc(first.toUpperCase())}</b><i>${esc(ui.starIn)}</i></p>${mode === "feature" ? "" : `<p class="co-row" aria-hidden="true"><span class="co">${esc(co(w))}</span>${sticker}</p>`}<h3 class="sr">${esc(first)} ${esc(ui.starIn)} ${esc(plainTitle(w))}: ${esc(w.name)}, ${C.range(w.start, w.end)}, ${about}</h3></div>`;
+      <p class="star"><b>${esc(first.toUpperCase())}</b><i>${esc(ui.starIn)}</i></p>${mode === "feature" ? "" : `<p class="co-row" aria-hidden="true"><span class="co">${esc(co(w))}</span>${sticker}</p>`}<h3 class="sr">${esc(first)} ${esc(ui.starIn)} ${esc(plainTitle(w))}: ${esc(w.name)}, ${C.range(w.start, w.end, ctx.lang)}, ${about}</h3></div>`;
     if (mode === "feature") {
       const shots = (w.shots || []).filter(s => s.on.includes("cartoon")).slice(0, 3);
       return `${head}<div class="bug">${propSVG(w)}</div>
-      <div class="shots">${shots.map(s => `<button type="button" class="shot" data-full="${esc(IMG.copiesOf(s.src).full)}" data-cap="${esc(`${w.name} · ${en(s.label)}`)}"><span class="sr">${esc(cp.aria.viewLarger)}</span><span class="frame-p"><img ${srcset(s.src, "(max-width: 900px) 30vw, 160px")} alt="${esc(s.alt || "")}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'empty',textContent:'${esc(s.label)}'}))"></span><span class="lbl">${esc(s.label)}</span></button>`).join("")}</div>`;
+      <div class="shots">${shots.map(s => `<button type="button" class="shot" data-full="${esc(IMG.copiesOf(s.src).full)}" data-cap="${esc(`${w.name} · ${tr(s.label)}`)}"><span class="sr">${esc(cp.aria.viewLarger)}</span><span class="frame-p"><img ${srcset(s.src, "(max-width: 900px) 30vw, 160px")} alt="${esc(s.alt || "")}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'empty',textContent:'${esc(s.label)}'}))"></span><span class="lbl">${esc(s.label)}</span></button>`).join("")}</div>`;
     }
-    const studio = w.type === "project" ? cp.experience.kind.project : w.studio.en;
-    const dates = `${C.range(w.start, w.end)}${w.type === "project" ? ` ${chip(w.status)}` : ""}`;
+    const studio = w.type === "project" ? cp.experience.kind.project : w.studio;
+    const dates = `${C.range(w.start, w.end, ctx.lang)}${w.type === "project" ? ` ${chip(w.status)}` : ""}`;
     // a build with a roadmap trades the full credits and highlights for one credits line and its next episodes
     if (w.roadmap) return `${head}${propSVG(w)}
-      <p class="what">${text(ctx, w.what.en)}</p>
+      <p class="what">${text(ctx, w.what)}</p>
       <p class="credline">${esc(studio)} · ${dates}</p>
       <p class="featline"><b>${esc(ui.credits.featuring)}</b> ${stackHtml(w.stack)}</p>
       ${road(w)}
       ${cardlinks(w.links)}`;
     const cr = ui.credits;
     return `${head}${propSVG(w)}
-      <p class="what">${text(ctx, w.what.en)}</p>
-      <dl class="credits"><dt>${esc(cr.studio)}</dt><dd>${esc(studio)}</dd><dt>${esc(cr.dates)}</dt><dd>${dates}</dd>${emp ? `<dt>${esc(cr.total)}</dt><dd>${calc.lapse(ctx, w.employer)} ${esc(ui.atPlace)} ${esc(emp.name)} (${C.range(emp.start, emp.end)})</dd>` : ""}<dt>${esc(cr.featuring)}</dt><dd>${stackHtml(w.stack)}</dd></dl>
-      <div class="hl"><p class="hl-h">${esc(ui.highlights)}</p><ul class="stars">${w.highlights.map(h => `<li>${STAR}${text(ctx, h.en)}</li>`).join("")}</ul></div>
+      <p class="what">${text(ctx, w.what)}</p>
+      <dl class="credits"><dt>${esc(cr.studio)}</dt><dd>${esc(studio)}</dd><dt>${esc(cr.dates)}</dt><dd>${dates}</dd>${emp ? `<dt>${esc(cr.total)}</dt><dd>${calc.lapse(ctx, w.employer)} ${esc(ui.atPlace)} ${esc(emp.name)} (${C.range(emp.start, emp.end, ctx.lang)})</dd>` : ""}<dt>${esc(cr.featuring)}</dt><dd>${stackHtml(w.stack)}</dd></dl>
+      <div class="hl"><p class="hl-h">${esc(ui.highlights)}</p><ul class="stars">${w.highlights.map(h => `<li>${STAR}${text(ctx, h)}</li>`).join("")}</ul></div>
       ${cardlinks(w.links)}`;
   };
 
@@ -184,7 +184,7 @@ module.exports = ctx => {
   const lane = (label, steps, goal) => {
     const n = steps.length, k = steps.findIndex(s => s[1] !== "done"), x = i => +(i / n * 100).toFixed(3);
     const here = k < 0 ? 100 : k === 0 ? 0 : (x(k - 1) + x(k)) / 2;
-    return `<div class="rl${n > 5 ? " tight" : ""}"><b>${esc(label)}</b><div class="rline" style="--n:${n};--f:${here}%" role="img" aria-label="${esc(`${en(label)}: ${steps.map(([t, s]) => `${en(t)} (${en(PS[s]).toLowerCase()})`).join(", ")}. ${en(ui.goal)}: ${en(goal)}`)}">
+    return `<div class="rl${n > 5 ? " tight" : ""}"><b>${esc(label)}</b><div class="rline" style="--n:${n};--f:${here}%" role="img" aria-label="${esc(`${tr(label)}: ${steps.map(([t, s]) => `${tr(t)} (${tr(PS[s]).toLowerCase()})`).join(", ")}. ${tr(ui.goal)}: ${tr(goal)}`)}">
       <span class="rfill"></span>${steps.map(([t, s], i) => `<span class="stop${s === "done" ? " ok" : i === k ? " at" : ""}" style="--x:${x(i)}%"><em>${esc(t)}</em></span>`).join("")}
       <span class="stop goal" style="--x:100%">${FLAG}<em><small>${esc(ui.goal)}</small>${esc(goal)}</em></span><span class="pin" style="--x:${here}%">${PIN}<b>${esc(ui.here)}</b></span></div></div>`;
   };
@@ -205,7 +205,7 @@ module.exports = ctx => {
     const at = i => `--wx:${wide[i][0] / 10}%;--wy:${wide[i][1]}px;--tx:${tall[i][0]}px;--ty:${tall[i][1]}px`;
     const mark = { done: ICON.check, now: PLAY, next: LOCK };
     return `<div class="ml"><b>${esc(path.lane)}</b><div class="map" style="--rows:${n}"><ol aria-label="${esc(path.lane)}">${blocks.map((b, i) =>
-      `<li class="mn s-${b.status}" style="${at(i)}"><span class="dot">${mark[b.status]}</span><span class="pname"><small>${b.n}</small> ${esc(b.short)}<span class="sr">, ${esc(en(PS[b.status]).toLowerCase())}</span></span></li>`).join("")}${g ?
+      `<li class="mn s-${b.status}" style="${at(i)}"><span class="dot">${mark[b.status]}</span><span class="pname"><small>${b.n}</small> ${esc(b.short)}<span class="sr">, ${esc(tr(PS[b.status]).toLowerCase())}</span></span></li>`).join("")}${g ?
       `<li class="mn s-goal" style="${at(n - 1)}"><span class="dot">${CASTLE}</span><span class="pname"><em>${esc(ui.goal)}</em>${esc(g.short)}</span></li>` : ""}</ol>
       ${road(wd, "0 0 1000 220", "w")}${road(smooth(tall), `0 0 100 ${n * 44}`, "t")}</div></div>`;
   };
@@ -232,7 +232,7 @@ module.exports = ctx => {
       <div><div class="tv"><div class="screen"><div class="card feat paint th-${propOf(live)}">${card(live, "feature")}</div></div></div>
         ${(live.shots || []).some(s => s.on.includes("cartoon")) ? `<p class="shots-note">${esc(cp.experience.shotsNote)}</p>` : ""}</div>
       <div><h3>${esc(live.name)}</h3>${chip("in-progress")}
-        <p class="lede">${text(ctx, (live.lede || live.what).en)}</p>
+        <p class="lede">${text(ctx, live.lede || live.what)}</p>
         ${live.proof ? `<p class="rec-h">${esc((live.cartoon && live.cartoon.record) || "")}</p>
         <ul class="ledger">${live.proof.filter(r => r.on.includes("cartoon")).map(r => `<li><span class="k">${esc(r.label)}</span><i aria-hidden="true"></i><b><svg viewBox="0 0 24 24" width="32" height="32" role="img" aria-label="${esc(cp.aria.yes)}"><path d="M4 13l5 5L20 6" fill="none" style="stroke:var(--sun)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>${text(ctx, r.note)}</small></li>`).join("")}</ul>` : ""}
         ${live.source ? `<p class="source">${text(ctx, live.source, { pin: live.pin })}</p>` : ""}
@@ -283,15 +283,15 @@ module.exports = ctx => {
     badgePhoto: `<img ${srcset(p.cutout.src, "(max-width: 640px) calc((100vw - 24px) * .96), (max-width: 900px) min(calc((100vw - 24px) * .88), 520px), 520px", true)} alt="${esc(p.photo.alt)}" onerror="this.parentNode.remove()">`,
     finalePhoto: photo(230, "", true),
     logoFirst: esc(first.toUpperCase()), logoRest: esc(rest.join(" ").toUpperCase()),
-    status: status(p), lede: text(ctx, en(p.lede.cartoon)),
-    stack: p.stack.map(s => `<li>${esc(s)}</li>`).join("") + `<li class="ai">${AI}${esc(p.aiLine.en)}</li>`,
+    status: status(p), lede: text(ctx, p.lede.cartoon),
+    stack: p.stack.map(s => `<li>${esc(s)}</li>`).join("") + `<li class="ai">${AI}${esc(p.aiLine)}</li>`,
     now: nowShowing, tiers, tlHead, timeline,
     matrixCols: `--jobs:${M.jobs.length};--builds:${M.builds.length}`,
     expIntro: text(ctx, cp.experience.intro.cartoon),
     cards, reel,
     finale: text(ctx, p.contact.cartoon, { tag: "i" }),
-    education: `${esc(ed.degree.en)}, ${esc(ed.school)}, <span style="white-space:nowrap">${esc(ed.start)}–${esc(ed.end)}</span>`,
-    languages: p.languages.map(l => `${esc(l.name.en)}, ${esc(l.level.en)}`).join(" · "),
+    education: `${esc(ed.degree)}, ${esc(ed.school)}, <span style="white-space:nowrap">${esc(ed.start)}–${esc(ed.end)}</span>`,
+    languages: p.languages.map(l => `${esc(l.name)}, ${esc(l.level)}`).join(" · "),
     githubIcon: ICON.github, cvMenu: cvMenu(ctx, "alt", 2.4),
     calcData: calcData(data, now.getUTCFullYear())
   };

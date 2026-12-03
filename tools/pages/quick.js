@@ -1,5 +1,5 @@
 // Quick (index.html): the parts of src/quick.html that come from the data. Each key fills a {{@key}} of the template.
-const { C, en, esc, skillName, skillRows, calc, matrix, text, calcData, stackHtml, head, srcset, status, ICON, cvMenu, pathCount } = require("./common.js");
+const { C, tr, esc, skillName, skillRows, calc, matrix, text, calcData, stackHtml, head, srcset, status, ICON, cvMenu, pathCount } = require("./common.js");
 const IMG = require("../../lib/images.js");
 
 module.exports = ctx => {
@@ -26,12 +26,12 @@ module.exports = ctx => {
   // cut-out masks on a phone. A photo that fails to load leaves the hero as text (the card stays, empty).
   const cut = IMG.copiesOf(p.cutout.src, true);
   const portrait = `<figure class="rise"><img class="cut" ${srcset(p.cutout.src, "(max-width: 900px) min(calc((100vw - 32px) * .84), 460px), 800px", true)} alt="${esc(p.photo.alt)}" onerror="this.remove()"></figure>
-      <div class="ink" aria-hidden="true" style="--cut:image-set(url('${esc(cut[480])}') 1x, url('${esc(cut[960])}') 2x)">${name}<b class="ink-role">${esc(en(p.title))}</b></div>`;
+      <div class="ink" aria-hidden="true" style="--cut:image-set(url('${esc(cut[480])}') 1x, url('${esc(cut[960])}') 2x)">${name}<b class="ink-role">${esc(p.title)}</b></div>`;
 
   // now building: the build in progress, its proof and its links
   const nowBox = !live ? "" : `<aside class="now" id="now" aria-labelledby="now-h"><div class="bar"><h2 id="now-h">${esc(cp.nav.quick[0])}</h2>${chip("in-progress")}</div><div class="body">
     <div class="top${quickShot ? "" : " solo"}">${quickShot ? `<div class="phone"><img ${srcset(quickShot.src, 84)} alt="${esc(quickShot.alt || "")}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(quickShot.label)}'}))"></div>` : ""}
-    <div><h3>${esc(live.name)}</h3><p class="since num">${esc(cp.experience.kind.project)} · ${esc(cp.experience.since)} ${C.monthYear(live.start)}</p><p class="lede">${text(ctx, (live.lede || live.what).en)}</p></div></div>
+    <div><h3>${esc(live.name)}</h3><p class="since num">${esc(cp.experience.kind.project)} · ${esc(cp.experience.since)} ${C.monthYear(live.start, ctx.lang)}</p><p class="lede">${text(ctx, live.lede || live.what)}</p></div></div>
     <ul class="proof">${(live.proof || []).filter(r => r.on.includes("quick")).map(r => `<li><b class="num">${ICON.check}<span class="sr">${esc(cp.aria.yes)}</span></b><span><strong>${esc(r.label)}</strong> <small>· ${text(ctx, r.note)}</small></span></li>`).join("")}</ul>
     ${live.source ? `<p class="src">${text(ctx, live.source, { pin: live.pin })}</p>` : ""}${nowLinks(live.links)}</div></aside>`;
 
@@ -62,16 +62,16 @@ module.exports = ctx => {
   // experience, newest first; an employer behind several places is one block: its heading with its own total, and its
   // places on one line under it (h5), each saying what it is instead of repeating the employer
   // a card with a case study carries its id: the case's "All work" lands on it (index.html#mn)
-  const sub = w => w.type === "project" ? cp.experience.kind.project : (w.employer ? w.note : w.studio).en;
+  const sub = w => w.type === "project" ? cp.experience.kind.project : (w.employer ? w.note : w.studio);
   // a build with a learning path and a case study counts the path's blocks and links to the case's own section on it:
   // counts stay true whichever blocks are in progress
   const pathLine = w => { const L = w.learningPath;
     if (w.status !== "in-progress" || !L || !w.links || !w.links.caseStudy) return "";
     const line = pathCount(cp, L);
     return `<p class="pathline">${esc(line)} <a class="tlink" href="${esc(w.links.caseStudy)}#path">${esc(cp.case.h.path)}</a></p>`; };
-  const card = (w, h = "h4") => `<article class="job${w.type === "project" ? " own" : ""}${w.employer ? " client" : ""}"${w.links && w.links.caseStudy ? ` id="${esc(w.id)}"` : ""}><div class="when"><b class="num">${C.range(w.start, w.end)}</b><span>${calc.lapse(ctx, w.id)}</span></div>
+  const card = (w, h = "h4") => `<article class="job${w.type === "project" ? " own" : ""}${w.employer ? " client" : ""}"${w.links && w.links.caseStudy ? ` id="${esc(w.id)}"` : ""}><div class="when"><b class="num">${C.range(w.start, w.end, ctx.lang)}</b><span>${calc.lapse(ctx, w.id)}</span></div>
       <div><${h}>${esc(w.name)}</${h}><p>${text(ctx, sub(w))}</p>${w.type === "project" ? chip(w.status) : ""}</div>
-      <div class="what-c"><p class="what">${text(ctx, w.what.en)}</p><ul>${w.highlights.map(h => `<li>${text(ctx, h.en)}</li>`).join("")}</ul>${pathLine(w)}${w.links ? links(w.links) : ""}</div>
+      <div class="what-c"><p class="what">${text(ctx, w.what)}</p><ul>${w.highlights.map(h => `<li>${text(ctx, h)}</li>`).join("")}</ul>${pathLine(w)}${w.links ? links(w.links) : ""}</div>
       <p class="tags">${stackHtml(w.stack)}</p></article>`;
   const newest = data.work.slice().reverse();
   const jobs = [[cp.experience.groups.own, newest.filter(w => w.type === "project")], [cp.experience.groups.client, newest.filter(w => w.type === "job")]]
@@ -80,12 +80,12 @@ module.exports = ctx => {
       if (seen.has(w.employer)) return "";
       seen.add(w.employer);
       const e = data.employers[w.employer];
-      return `<div class="employer"><div class="emp"><div class="when"><b class="num">${C.range(e.start, e.end)}</b></div><div class="emp-c"><h4>${esc(e.name)}</h4><p>${text(ctx, e.note, { id: w.employer, tag: "b" })}</p></div></div>
+      return `<div class="employer"><div class="emp"><div class="when"><b class="num">${C.range(e.start, e.end, ctx.lang)}</b></div><div class="emp-c"><h4>${esc(e.name)}</h4><p>${text(ctx, e.note, { id: w.employer, tag: "b" })}</p></div></div>
       ${list.filter(x => x.employer === w.employer).map(x => card(x, "h5")).join("")}</div>`;
     }).join(""); }).join("");
 
-  const ed = p.education, langs = p.languages.map(l => `${esc(l.name.en)}, ${esc(l.level.en)}`).join(" · ");
-  const education = `<div class="edu"><b>${esc(ed.start)}–${esc(ed.end)}</b><p>${esc(ed.degree.en)}, ${esc(ed.school)}</p></div>
+  const ed = p.education, langs = p.languages.map(l => `${esc(l.name)}, ${esc(l.level)}`).join(" · ");
+  const education = `<div class="edu"><b>${esc(ed.start)}–${esc(ed.end)}</b><p>${esc(ed.degree)}, ${esc(ed.school)}</p></div>
     <div class="edu"><b>${esc(cp.education.languages)}</b><p>${langs}</p></div>`;
 
   return {

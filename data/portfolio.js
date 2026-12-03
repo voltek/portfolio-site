@@ -387,7 +387,10 @@
     },
     links: {
       toCartoon: { long: { en: "Watch the cartoon version", es: "Ver la versión caricatura" }, short: { en: "Cartoon", es: "Caricatura" } },
-      toQuick: { long: { en: "Read the quick version", es: "Leer la versión rápida" }, short: { en: "Quick read", es: "Rápida" } }
+      toQuick: { long: { en: "Read the quick version", es: "Leer la versión rápida" }, short: { en: "Quick read", es: "Rápida" } },
+      // the bar's link to the same page in the other language: what each page shows is the other language's code, and
+      // its name in that language is what a screen reader says (the link carries lang, so it is read in that language)
+      twin: { short: { en: "ES", es: "EN" }, name: { en: "Español", es: "English" } }
     },
     cta: { contact: { en: "Get in touch", es: "Contáctame" }, cv: { en: "Download CV", es: "Descargar CV" }, cvIn: { en: "English", es: "Español" }, cvKind: { en: "PDF", es: "PDF" }, copied: { en: "Copied", es: "Copiado" } },
     footer: {
