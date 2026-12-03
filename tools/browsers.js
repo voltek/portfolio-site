@@ -31,12 +31,16 @@ const WIDTHS = [320, 390, 1440], THEMES = ["light", "dark"], found = [];
 const fail = (where, what) => { found.push(`${where}: ${what}`); };
 const shotName = s => s.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
 
-// text that leaves its block: the employer blocks (Quick), the episode cards and their credits (Cartoon). Text for
-// screen readers only (.sr, a 1 px box) is never seen, wherever it sits
+// text that leaves its block: the employer blocks (Quick), the episode cards and their credits (Cartoon). It counts when
+// something cuts it (a clipping box around it) or when it reaches 8 px past: a "·" ending a line a few px past the
+// block's rule cuts nothing and reads fine (Alan). Text for screen readers only (.sr, a 1 px box) is never seen
 const pushedOut = () => [...document.querySelectorAll(".employer, .card, .credits")].flatMap(box => {
   const b = box.getBoundingClientRect(); if (!b.width) return [];
+  const cut = el => { for (let a = el.parentElement; a; a = a.parentElement) if (getComputedStyle(a).overflowX !== "visible") return a.getBoundingClientRect(); return null; };
   return [...box.querySelectorAll("dt, dd, li, p, h3, b, a, span")].filter(el => { const r = el.getBoundingClientRect();
-    return r.width && !el.closest(".sr") && getComputedStyle(el).position !== "absolute" && (r.right > b.right + 1 || r.left < b.left - 1); })
+    if (!r.width || el.closest(".sr") || getComputedStyle(el).position === "absolute") return false;
+    const c = cut(el);
+    return r.right > b.right + 8 || r.left < b.left - 8 || (c && (r.right > c.right + 1 || r.left < c.left - 1)); })
     .map(el => `${box.className.split(" ")[0]} › "${el.textContent.trim().slice(0, 30)}"`); });
 
 async function sweep(browser, engine) {
