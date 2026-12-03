@@ -38,23 +38,26 @@ const both = (o, where) => {
   for (const [k, v] of Object.entries(o)) both(v, where ? `${where}.${k}` : k);
 };
 both(data, "");
-// The Spanish ratchet: a plain string of 4+ words in data/ is English with no Spanish yet. Their count may only fall: a
-// new text brings its Spanish, { en, es } ({ en: x, es: x } when it is the same in both). cv.terms is itself the
-// Spanish, and the one home of it for skill and stack names, so a name listed there is not counted (a long one
-// written alike is listed with itself). The count must equal SPANISH_DEBT: a translated text lowers it in the same change, so a new English one
-// can never take its place. --english lists them.
-const SPANISH_DEBT = 49;
-const english = [];
-const NAME = /^(skills[.][0-9]+[.](name|cv)|work[.][0-9]+[.]stack[.][0-9]+)$/;
-const plain = (o, where) => {
-  if (NAME.test(where) && typeof o === "string" && o in data.cv.terms) return;
-  if (typeof o === "string") { if (o.trim().split(/\s+/).length >= 4) english.push(`${where}: ${o}`); return; }
-  if (!o || typeof o !== "object" || "es" in o) return;
-  for (const [k, v] of Object.entries(o)) if (where !== "cv" || k !== "terms") plain(v, where ? `${where}.${k}` : k);
-};
-plain(data, "");
+// The Spanish ratchet: every text in data/ a page shows is { en, es } ({ en: x, es: x } when it is the same in both),
+// whatever its length. A plain string is English with no Spanish yet, unless it is a name: a skill, a stack or library
+// item, a person, employer or project, a source path, a file, or a code identifier (GetNotesUseCase, flatMapLatest).
+// A name whose Spanish differs ("Unit testing") has it in cv.terms, the one home of it. What counts as a text is
+// copy.js's texts() (ids, dates, addresses and other code keys are not). The count must equal SPANISH_DEBT: a
+// translated text lowers it in the same change, so a new English one can never take its place. --english lists them.
+const SPANISH_DEBT = 65;
+const { texts } = require(path.join(root, "tools", "copy.js"));
+const NAME = new RegExp("^(" + [
+  String.raw`profile\.(name|alternateName|stack\.\d+)`, String.raw`employers\.[\w-]+\.name`,
+  String.raw`work\[[\w-]+\]\.(name|company|short|stack\.\d+)`, String.raw`skills\.\d+\.(name|cv)`,
+  String.raw`cases\.[\w-]+\.((share\.)?stack\.\d+|libs\.\d+|roots\.\w+|architecture\.flow\.layers\[[\w-]+\]\.pkg)`
+].join("|") + ")$");
+// a proof row keeps label and note plain, with their Spanish beside them in es: { label, note } (checked below)
+const PROOF = /^work\[[\w-]+\]\.proof\.\d+\.(es\.)?(label|note)$/;
+const CODE_NAME = /^([A-Z][a-z0-9]+){2,}$|^[a-z]+([A-Z][a-z0-9]*)+$|^[\w-]+(\.[\w-]+)*\.(md|kt|kts|js|json|yml|toml|xml)$/;
+const all = texts(data);
 for (const f of fs.readdirSync(path.join(root, "data", "cases")).filter(f => f.endsWith(".js")))
-  plain(require(path.join(root, "data", "cases", f)), `cases/${f}`);
+  texts(require(path.join(root, "data", "cases", f)), `cases.${f.replace(/\.js$/, "")}`, "", all);
+const english = all.filter(([k, t]) => t.es === undefined && !NAME.test(k) && !PROOF.test(k) && !CODE_NAME.test(t.en)).map(([k, t]) => `${k}: ${t.en}`);
 if (english.length > SPANISH_DEBT) err(`${english.length} English-only texts in data/, more than the ${SPANISH_DEBT} allowed: give the new ones their Spanish (--english lists them)`);
 else if (english.length < SPANISH_DEBT) err(`${english.length} English-only texts in data/: lower SPANISH_DEBT in tools/check-data.js to ${english.length}`);
 if (process.argv.includes("--english")) english.forEach(t => console.log(`en    ${t}`));
@@ -132,7 +135,7 @@ data.work.forEach((w, i) => {
     if (!w.pin.commit) err(`${at}.pin: needs the commit the claims were checked at`);
   }
   if ((w.proof || w.source) && !w.pin) err(`${at}: proof rows need a pin to trace them back to`);
-  (w.proof || []).forEach((r, j) => { if (typeof r.label !== "string" || typeof r.note !== "string") err(`${at}.proof[${j}]: label and note are plain strings; their Spanish goes in es: { label, note }`); if (r.es && !(r.es.label && r.es.note)) err(`${at}.proof[${j}].es: needs label and note`); if (r.check !== true) err(`${at}.proof[${j}]: needs check: true`);
+  (w.proof || []).forEach((r, j) => { if (typeof r.label !== "string" || typeof r.note !== "string") err(`${at}.proof[${j}]: label and note are plain strings; their Spanish goes in es: { label, note }`); if (!(r.es && r.es.label && r.es.note)) err(`${at}.proof[${j}]: needs es: { label, note }`); if (r.check !== true) err(`${at}.proof[${j}]: needs check: true`);
     if (!Array.isArray(r.on) || !r.on.every(o => ON.includes(o))) err(`${at}.proof[${j}]: "on" must list ${ON.join(", ")}`); tokens(r.note, `${at}.proof[${j}]`); });
   if (w.learningPath) {
     const lp = w.learningPath;

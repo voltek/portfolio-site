@@ -11,8 +11,11 @@ numbers and "Now building" are computed (`lib/calc.js`); never type them. After 
   oldest first: that order is the episode order.
 - **An English text written or changed brings its Spanish** in the same change: `{ en, es }`, also where only the site
   shows it. A plain string is a site text still without Spanish; `es: null` means the Spanish still needs approval
-  (until then the Spanish CV shows the English). Plain strings of 4+ words are counted (a skill or stack name listed in `cv.terms` is not, so a long one written alike is listed with itself): `check-data` stops the build
-  unless the count equals `SPANISH_DEBT`, so translating one lowers it in the same change; a text the same in both languages is `{ en: x, es: x }`.
+  (until then the Spanish CV shows the English). Every shown plain string is counted, whatever its length; names are
+  not (skills, stack and library items, people, employers, projects, source paths, files, code identifiers such as
+  `GetNotesUseCase`), and a name whose Spanish differs has it in `cv.terms`. `check-data` stops the build unless the
+  count equals `SPANISH_DEBT`, so translating one lowers it in the same change; a text the same in both languages is
+  `{ en: x, es: x }`. A page reads a text through `en()` (`tools/pages/common.js`), never directly.
 
 ## I finished a project
 
