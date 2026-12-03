@@ -13,14 +13,14 @@ const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || "").split("
 const now = arg("today") ? C.parse(arg("today")) : new Date();
 
 // 1) the checks before the build, each in its own process: a failure, or a check that could not run, stops the build
-const run = (file, stop) => {
-  const r = spawnSync(process.execPath, [path.join(__dirname, file)], { encoding: "utf8" });
+const run = (file, stop, args = []) => {
+  const r = spawnSync(process.execPath, [path.join(__dirname, file), ...args], { encoding: "utf8" });
   if (r.status === 0) return r.stdout;
   process.stdout.write(r.stdout || r.stderr || (r.error ? `${file} could not run: ${r.error.message}\n` : ""));
   console.log(`build stopped: ${stop}`); process.exit(1);
 };
 // the data check: errors stop the build, warnings are only counted here (node tools/check-data.js lists them)
-const summary = run("check-data.js", "fix the data errors above").trim().split("\n").pop();
+const summary = run("check-data.js", "fix the data errors above", arg("today") ? [`--today=${arg("today")}`] : []).trim().split("\n").pop();
 // the copy detector: a piece two pages have lives once in src/partials/
 run("check-copies.js", "share the copies above");
 
