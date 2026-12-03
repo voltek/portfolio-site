@@ -5,10 +5,11 @@
 //                                    Spanish one (Alan); read from _private/cv/phone.txt and name.txt, never from the data
 //        --out=DIR                  writes them into DIR instead
 //        --check                     also reads each PDF back with pdftotext, as an applicant tracker would
+//        --today=2027-09-15          prints them as if it were another day
 const fs = require("fs"), os = require("os"), path = require("path"), { spawnSync } = require("child_process");
 const root = path.join(__dirname, "..");
 const data = require(path.join(root, "data", "portfolio.js"));
-const { context, fillTemplate, CV_FILES: FILES } = require("./pages/common.js");
+const { C, context, fillTemplate, CV_FILES: FILES } = require("./pages/common.js");
 const render = require("./pages/cv.js");
 
 const MAX_PAGES = 2; // the target (Alan): longer is reported, never an error, so a new job or project cannot stop the site
@@ -39,13 +40,13 @@ const printCv = (out, { now = new Date(), phone, fullName } = {}) => {
 };
 
 // What an applicant tracker would read: every section in order, and every Skills label right before its own list.
-const readBack = (pdf, lang) => {
+const readBack = (pdf, lang, now) => {
   const r = spawnSync("pdftotext", ["-enc", "UTF-8", pdf, "-"], { encoding: "utf8" });
   if (r.error) return ["pdftotext not found: install it (Git for Windows has it) or run this from Git Bash"];
   const flat = s => s.replace(/\s+/g, " ").toUpperCase(), text = flat(r.stdout), bad = [], cv = data.cv;
   let from = 0;
   const next = (s, what) => { const i = text.indexOf(flat(s), from); if (i < 0) bad.push(`${what}: "${s}" missing or out of order`); else from = i; };
-  const { body } = render(context(data, new Date()), lang);
+  const { body } = render(context(data, now), lang);
   const plain = s => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
   next(cv.h.skills[lang], "section");
   for (const [, label, list] of body.matchAll(/<div class="lv[^>]*><h3>(.*?)<\/h3> <p>(.*?)<\/p>/g)) next(`${plain(label)} ${plain(list)}`, "skills");
@@ -62,10 +63,11 @@ if (require.main === module) {
     return v; };
   const phone = own("--phone", "phone.txt"), fullName = own("--full-name", "name.txt"), to = process.argv.find(a => a.startsWith("--out="));
   const out = to ? path.resolve(to.slice(6)) : path.join(root, phone || fullName ? "_private/cv" : "_site");
+  const day = process.argv.find(a => a.startsWith("--today=")), now = day ? C.parse(day.slice(8)) : new Date();
   fs.mkdirSync(out, { recursive: true });
   let failed = false;
-  for (const f of printCv(out, { phone, fullName })) {
-    const bad = process.argv.includes("--check") ? readBack(path.join(out, f.file), f.lang) : null;
+  for (const f of printCv(out, { now, phone, fullName })) {
+    const bad = process.argv.includes("--check") ? readBack(path.join(out, f.file), f.lang, now) : null;
     console.log(`${path.join(out, f.file)}  ${f.pages} pages · ${f.kb} KB${bad ? (bad.length ? "" : " · reads in order") : ""}`);
     if (f.long) console.log(`  warn  ${f.long}`);
     for (const b of bad || []) { console.error(`  ${b}`); failed = true; }

@@ -18,7 +18,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7
         with:
@@ -62,5 +62,5 @@ jobs:
           ahead=$(date -u -d '+1 year' +%F)
           node tools/build.js --today=$ahead
           node --test "tests/*.test.js"
-          node tools/cv.js --check
-          node .claude/skills/screenshots/shots.js $(ls _site/*.html | grep -v '/404\.html$') _site/es/*.html --check --width=390,1440 --theme=light
+          node tools/cv.js --check --today=$ahead
+          node .claude/skills/screenshots/shots.js $(ls _site/*.html | grep -v '/404\.html$') _site/es/*.html --check --width=390,1440 --theme=light --query="today=$ahead"
