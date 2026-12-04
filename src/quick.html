@@ -245,6 +245,8 @@
   .pathline{margin-top:12px;font-size:15px;line-height:1.5;color:var(--paper-muted)}
   .pathline .tlink{white-space:nowrap}
   .job .tags{font-size:14px;line-height:1.55;color:var(--paper-muted)}
+  /* a name stays whole, and wraps only when it is wider than the whole column (as Cartoon's credits) */
+  .job .tags .nb{display:inline-block;max-width:100%;white-space:normal}
   .job .links{margin-top:12px}
   .job.own h4{color:var(--own)}
   /* an employer and its places: one line in the dates column, a dot at each. --in: the line's room; --mid: the height
