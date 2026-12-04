@@ -63,10 +63,10 @@
   .it{flex:0 0 196px;scroll-snap-align:center;text-align:center;position:relative}
   .it figcaption{font-size:14px;font-weight:700;margin-top:10px}
   .phone{display:block;aspect-ratio:9/20.2;border-radius:22px;background:var(--screen);padding:5px;box-shadow:var(--lift);position:relative}
-  .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(244,239,230,.75);background:rgba(5,10,30,.62);color:#F4EFE6;cursor:pointer;box-shadow:var(--lift);--focus:#F4EFE6}
+  .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--over-line);background:var(--over);color:var(--over-ink);cursor:pointer;box-shadow:var(--lift);--focus:var(--over-ink)}
   .play[hidden]{display:none}
   .play svg{width:26px;height:26px;margin-left:3px}
-  .play:hover{background:rgba(5,10,30,.8)}
+  .play:hover{background:var(--over-hover)}
   .phone img,.phone video{width:100%;height:100%;border-radius:18px;object-fit:cover;object-position:top;display:block}
   .shot{all:unset;display:block;cursor:zoom-in;border-radius:22px;transition:transform var(--t)}
   .shot:hover{transform:translateY(-4px)}
@@ -83,9 +83,9 @@
   .lb::backdrop{background:var(--scrim)}
   .lb figure{display:flex;flex-direction:column;align-items:center;touch-action:pan-y}
   .lb img{max-height:84vh;width:auto;max-width:100%;border-radius:20px;border:5px solid var(--screen)}
-  .lb figcaption{margin-top:10px;color:#F4EFE6;font-weight:700}
-  .lbx{position:absolute;top:-6px;right:-52px;color:#F4EFE6;border-color:rgba(244,239,230,.5);--focus:#F4EFE6}
-  .lbn{position:absolute;top:calc(42% - 22px);z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(244,239,230,.5);background:rgba(5,10,30,.55);color:#F4EFE6;cursor:pointer;--focus:#F4EFE6}
+  .lb figcaption{margin-top:10px;color:var(--over-ink);font-weight:700}
+  .lbx{position:absolute;top:-6px;right:-52px;color:var(--over-ink);border-color:var(--over-line-soft);--focus:var(--over-ink)}
+  .lbn{position:absolute;top:calc(42% - 22px);z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--over-line-soft);background:var(--over-soft);color:var(--over-ink);cursor:pointer;--focus:var(--over-ink)}
   .lbn:hover,.lbx:hover{border-color:var(--go)}
   .lbn svg{width:18px;height:18px}
   .lbp{left:-64px}.lbf{right:-64px}
@@ -104,8 +104,7 @@
   .fl:hover{text-decoration-thickness:3px}
 
   /* ---------- the architecture: the data's way to the screen; diagram tokens checked at ≥ 3:1 in both themes ---------- */
-  .dg{--r-line:#1F3FBF;--r-no:#1F3FBF;--r-no-ink:#FFFFFF;--r-band:var(--cell);--r-piece:#FFFFFF;--r-edge:#4F5672;--focus:var(--paper-ink)}
-  :root[data-theme="dark"] .dg{--r-line:#8FA8FF;--r-no:#8FA8FF;--r-no-ink:var(--paper);--r-band:var(--dg-band);--r-piece:var(--dg-piece);--r-edge:#A3AEDB}
+  .dg{--r-line:var(--dg-line);--r-no:var(--dg-line);--r-no-ink:var(--dg-line-ink);--r-band:var(--dg-band,var(--cell));--r-piece:var(--dg-piece);--r-edge:var(--dg-edge);--focus:var(--paper-ink)}
   /* the edge columns narrow on mid widths so each name keeps its box; below 1000 px the flow turns vertical */
   .flow{--fe-w:116px;display:grid;grid-template-rows:auto auto auto;margin-top:40px;position:relative}
   .fband{grid-row:1 / 4;background:var(--r-band);border-radius:8px;margin:0 6px}
@@ -165,8 +164,7 @@
 
   /* ---------- how AI was used: the stages as columns, one lane per actor. Who acts is said by the lane and by its name;
      the fill only repeats it: cobalt for my decisions, pale blue for the agents, an outline for what runs by itself */
-  .stages{--me:#1F3FBF;--me-ink:#FFFFFF;--ai:#C3D1FB;--ai-ink:var(--paper-ink);--auto-line:#4F5672;--lane:var(--cell);--head:var(--rule);display:grid;grid-template-columns:126px minmax(0,1fr);grid-template-rows:auto repeat(var(--rows),auto);row-gap:6px;margin-top:18px}
-  :root[data-theme="dark"] .stages{--me:#8FA8FF;--me-ink:var(--paper);--ai:var(--dg-piece-ai);--auto-line:#A3AEDB;--lane:var(--dg-band);--head:var(--rule)}
+  .stages{--me:var(--dg-line);--me-ink:var(--dg-line-ink);--ai:var(--dg-piece-ai);--ai-ink:var(--paper-ink);--auto-line:var(--dg-edge);--lane:var(--dg-band,var(--cell));--head:var(--rule);display:grid;grid-template-columns:126px minmax(0,1fr);grid-template-rows:auto repeat(var(--rows),auto);row-gap:6px;margin-top:18px}
   .lane{grid-column:1/-1;display:flex;align-items:center;padding:0 8px 0 14px;background:var(--lane);border-radius:8px}
   .lane b{width:108px;font-family:var(--display);font-weight:800;font-size:17px;line-height:1.15;letter-spacing:-.01em}
   .stages ol{grid-column:2;grid-row:1/-1;display:grid;grid-template-rows:subgrid;list-style:none;position:relative;column-gap:6px;padding-right:6px}
@@ -188,8 +186,7 @@
 
   /* ---------- the harness piece by piece: a column per group, each piece filled by how it holds (the strip's colors:
      cobalt waits for my yes, pale blue guides, an outline blocks) and marked by an icon and a hidden word too ---------- */
-  .hx{--me:#1F3FBF;--me-ink:#FFFFFF;--ai:#C3D1FB;--ai-ink:var(--paper-ink);--auto-line:#4F5672;--head:var(--rule)}
-  :root[data-theme="dark"] .hx{--me:#8FA8FF;--me-ink:var(--paper);--ai:var(--dg-piece-ai);--auto-line:#A3AEDB;--head:var(--rule)}
+  .hx{--me:var(--dg-line);--me-ink:var(--dg-line-ink);--ai:var(--dg-piece-ai);--ai-ink:var(--paper-ink);--auto-line:var(--dg-edge);--head:var(--rule)}
   .hi{margin-top:10px;max-width:66ch;font-size:16px}
   .hi .fl{display:inline;font-size:inherit;font-weight:400}
   .ki{width:17px;height:17px;flex:none}

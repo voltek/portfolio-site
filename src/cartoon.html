@@ -144,7 +144,7 @@
   /* the host (DECISIONS → Portrait, comp A): the cut-out as a die-cut sticker (white edge, ink line, the world's hard
      shadow) under the arched name. One size rule at every width, so the photo never gets smaller as the screen grows */
   .badge{position:relative;z-index:1;--b:min(520px,88%);width:var(--b);margin:calc(var(--b) * -.2) auto 0}
-  .badge img{display:block;width:100%;height:auto;filter:drop-shadow(0 -5px 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 -3px 0 #111) drop-shadow(0 3px 0 #111) drop-shadow(3px 0 0 #111) drop-shadow(-3px 0 0 #111) drop-shadow(7px 7px 0 rgba(17,17,17,.9))}
+  .badge img{display:block;width:100%;height:auto;filter:drop-shadow(0 -5px 0 var(--paper)) drop-shadow(0 5px 0 var(--paper)) drop-shadow(5px 0 0 var(--paper)) drop-shadow(-5px 0 0 var(--paper)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(7px 7px 0 color-mix(in srgb,var(--ink) 90%,transparent))}
   .below{position:relative;z-index:3}
   /* a photo that fails to load leaves the name over the lower third, clear of it */
   .lockup:not(:has(.badge)) + .below .lower{margin-top:16px}
