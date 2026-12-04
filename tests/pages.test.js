@@ -24,6 +24,7 @@ const urlOf = (file, lang) => SITE_URL + (lang === "es" ? "es/" : "") + (file ==
 
 test("the sitemap lists every page with its twins", () => {
   const map = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
+  assert.ok(!map.includes("<lastmod>"), "the sitemap stamps a lastmod (a build-day date Google learns to ignore)");
   for (const p of pages) {
     const lang = p.startsWith("es/") ? "es" : "en", file = p.replace(/^es\//, "");
     const entry = map.split("<url>").find(u => u.includes(`<loc>${urlOf(file, lang)}</loc>`));
