@@ -93,6 +93,9 @@ flowchart LR
   changed since.
 - **Light downloads.** Fonts are self-hosted; [`tools/images.js`](tools/images.js) makes WebP copies of every image
   the data lists, at the widths `srcset` picks, under the weight budgets in [`lib/images.js`](lib/images.js).
+- **Built to WCAG 2.2 AA.** Text contrast holds in light and dark, everything clickable shows a visible focus, and
+  every animation gives way to `prefers-reduced-motion`. Lighthouse scores accessibility 100 on every page (December
+  2026); an automated score covers part of WCAG, not all of it.
 
 ### 🛠️ Tech stack
 
@@ -171,7 +174,6 @@ node tools/cv.js --check               # print the CVs and read them back
 
 ## 🗺️ Next steps
 
-- **The site in Spanish**, beside the English one.
 - **This site as a case study**, like GameStack's and ModernNotes'.
 
 ## 👤 Author
