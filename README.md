@@ -172,10 +172,6 @@ node tools/build.js --today=2027-09-15 # build as if it were another day
 node tools/cv.js --check               # print the CVs and read them back
 ```
 
-## 🗺️ Next steps
-
-- **This site as a case study**, like GameStack's and ModernNotes'.
-
 ## 👤 Author
 
 Built by **Alan Hernández** with Claude Code. A personal project; pull requests from others are not expected.
