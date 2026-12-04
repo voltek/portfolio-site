@@ -25,6 +25,8 @@ const run = (file, stop, args = []) => {
 const summary = run("check-data.js", "fix the data errors above", arg("today") ? [`--today=${arg("today")}`] : []).trim().split("\n").pop();
 // the copy detector: a piece two pages have lives once in src/partials/
 run("check-copies.js", "share the copies above");
+// the named-colors check: no literal color in a CSS declaration of src/
+run("check-colors.js", "name the colors above");
 
 // 2) the pages: template + renderer. The CV is not a page: step 4b prints it. A case study joins by itself: a project
 // whose links.caseStudy is "x.html" and that has data/cases/x.js (until then its links fail the build unless the page is in PENDING, step 5).
