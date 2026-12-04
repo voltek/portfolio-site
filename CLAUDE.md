@@ -25,7 +25,7 @@ Keep shell output short: pipe build, detector, Lighthouse and git output through
 - `handoff/HANDOFF.md`: hot state, injected at session start; rewritten once, at the close (`close-session`). Where it
   and this file disagree, the handoff is newer.
 - `handoff/DECISIONS.md` · `FACTS.md`: **grep the heading, read that range; never read them whole.**
-  `phases/phase-N.md`: plans read when that phase starts. `sources/`: inventories and claims ledgers. `archive/`: grep only.
+  `phases/phase-N.md`: plans read when that phase starts. `sources/`: the case inventory, claims ledgers and what Alan pastes. `archive/`: grep only.
 - Hashes older than 10-31 resolve with `git -C _private show <hash>`.
 
 ## Hard rules
@@ -40,8 +40,8 @@ Keep shell output short: pipe build, detector, Lighthouse and git output through
   there, even when a plan item or a capture shows one; name it out of scope to Alan instead.
 - ModernNotes is "100% hand-written": Claude never writes code in that repo, only guides and audits.
 - Nothing private enters this public repo: phone, salary, personal email, interview notes stay in `_private/`.
-- Everything committed to either repo is in English (the CV also ships in Spanish), except `_private/sources/`:
-  the inventories stay in Spanish.
+- Everything committed to either repo is in English (the CV also ships in Spanish); a source Alan pastes is saved as
+  he wrote it.
 
 ## Cost: the live site must cost as little as possible
 
