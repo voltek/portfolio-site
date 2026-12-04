@@ -53,15 +53,19 @@ test("careerYears: first job to the end of the last, its employer's end first, p
   assert.equal(C.careerYears({ work: [job("a", "2015-08", "2024-01", "g")], employers: { g: { end: "2026-02" } } }, NOW), 10);
 });
 
-test("androidYears: every place, jobs and projects, overlaps once, no bench and no gap between places", () => {
+test("androidYears: the Android SDK skill's places, jobs and projects, overlaps once, no bench, no gap, no other place", () => {
   const job = (id, start, end, employer) => ({ id, type: "job", start, end, employer });
-  // the employer's later end (a bench) adds nothing; the gap until the project adds nothing; the overlap counts once
+  const sdk = at => [{ name: "Android SDK", at }];
+  // the employer's later end (a bench) adds nothing; the gap until the project adds nothing; the overlap counts once;
+  // a place the skill does not list (web) adds nothing
   const data = { work: [job("a", "2015-08", "2024-02", "g"), { id: "mn", type: "project", start: "2024-01", end: "2024-04" },
-    { id: "gs", type: "project", start: "2025-12", end: null }], employers: { g: { end: "2025-06" } } };
+    { id: "gs", type: "project", start: "2025-12", end: null }, { id: "web", type: "project", start: "2024-06", end: "2025-12" }],
+    employers: { g: { end: "2025-06" } }, skills: sdk(["a", "mn", "gs"]) };
   assert.equal(C.androidYears(data, NOW), 9); // 2015-08 → 2024-04 (8y8m) + 1y = 9y8m
   assert.equal(C.careerYears(data, NOW), 9); // 2015-08 → the employer's end, 2025-06
   // own builds after the last job keep adding: 10y6m + 7m
-  assert.equal(C.androidYears({ work: [job("a", "2015-08", "2026-02"), { id: "gs", type: "project", start: "2026-05", end: null }], employers: {} }, NOW), 11);
+  assert.equal(C.androidYears({ work: [job("a", "2015-08", "2026-02"), { id: "gs", type: "project", start: "2026-05", end: null }], employers: {}, skills: sdk(["a", "gs"]) }, NOW), 11);
+  assert.throws(() => C.androidYears({ work: [], employers: {}, skills: [] }, NOW));
 });
 
 test("episodes: oldest first, numbered from 1", () => {
