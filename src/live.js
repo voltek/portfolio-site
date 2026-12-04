@@ -11,6 +11,7 @@
   const parts = el => { const w = find(el.dataset.id); return C.lapseParts(w.start, w.end, now, L); };
   const value = {
     career: () => C.careerYears(D, now),
+    android: () => C.androidYears(D, now),
     // data-about: Cartoon's words for screen readers ("about 4 months" instead of "≈ 4 months")
     lapse: el => { const w = find(el.dataset.id), v = C.lapse(w.start, w.end, now, L); return el.dataset.about ? v.replace("≈", el.dataset.about) : v; },
     "skill-len": el => C.skillLength(D.skills[el.dataset.i], D, now, L),
@@ -21,6 +22,9 @@
     dur: el => { const n = parts(el).n; el.classList.toggle("half", n % 1 > 0); return `≈${n}`; },
     "dur-unit": el => parts(el).unit
   };
+  // words that only make sense while the two numbers differ ([[…]] in the data)
+  const same = C.androidYears(D, now) === C.careerYears(D, now);
+  document.querySelectorAll("[data-differ]").forEach(el => { el.hidden = same; });
   document.querySelectorAll("[data-calc]").forEach(el => {
     const f = value[el.dataset.calc];
     if (!f) return;

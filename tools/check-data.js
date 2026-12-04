@@ -59,13 +59,16 @@ const english = all.filter(([k, t]) => t.es === undefined && !isName(k, t.en) &&
 if (english.length > SPANISH_DEBT) err(`${english.length} English-only texts in data/, more than the ${SPANISH_DEBT} allowed: give the new ones their Spanish (--english lists them)`);
 else if (english.length < SPANISH_DEBT) err(`${english.length} English-only texts in data/: lower SPANISH_DEBT in tools/check-data.js to ${english.length}`);
 if (process.argv.includes("--english")) english.forEach(t => console.log(`en    ${t}`));
-const TOKEN = /\{(careerYears|lapse|places|pinDate|updated)\}/g;
+const TOKEN = /\{(careerYears|androidYears|lapse|places|pinDate|updated)\}/g;
 // {lapse} and {places} are filled only in an employer's note (the entry that holds it); anywhere else they would crash the build
 const tokens = (t, where, lapse = false) => {
   for (const s of [].concat(t && typeof t === "object" ? [t.en, t.es] : t).filter(Boolean)) {
     if (!lapse && /\{(lapse|places)\}/.test(s)) err(`${where}: {lapse} and {places} only work in an employer's note`);
     const left = s.replace(TOKEN, "").match(/\{[^}]*\}/g);
     if (left) err(`${where}: unknown template ${left.join(" ")}`);
+    const open = (s.match(/\[\[/g) || []).length;
+    if (open !== (s.match(/\]\]/g) || []).length || /\[\[[^\]]*\[\[/.test(s)) err(`${where}: [[…]] not closed, or nested`);
+    for (const [, x] of s.matchAll(/\[\[(.*?)\]\]/g)) if (!/\{careerYears\}/.test(x)) err(`${where}: [[…]] holds the words beside {careerYears}; this one has none: "${x}"`);
     if (/\b\d+(\.\d)?\+? (years?|months?|yrs?)\b/.test(s.replace(TOKEN, ""))) warn(`${where}: looks like a length written by hand: "${s}"`);
   }
 };
@@ -170,6 +173,14 @@ const LEVELS = Object.keys(data.copy.skills.levels).filter(l => l !== "legacy" &
 // every row with skills has its label, on the pages and on the CV
 for (const k of new Set(data.skills.map(s => s.legacy ? "legacy" : s.ai ? "ai" : s.level)))
   if (!data.copy.skills.levels[k] || !cv.levels[k]) err(`skills: the "${k}" row has no label in copy.skills.levels or cv.levels`);
+const spans = data.skills.filter(s => s.span !== undefined);
+if (spans.length !== 1 || spans[0].span !== true) err("skills: exactly one skill takes span: true (Android SDK: it gives {androidYears})");
+else {
+  const sp = spans[0], ids = sp.at.map(r => typeof r === "string" ? r : r.id);
+  if (sp.at.some(r => typeof r !== "string")) err(`skills "${sp.name}": span: true takes plain place ids (a narrowed start or end would not count)`);
+  for (const w of data.work.filter(w => w.type === "job" && !ids.includes(w.id))) err(`skills "${sp.name}": span: true must list every job; "${w.id}" is missing, so {androidYears} could fall below {careerYears}`);
+  if (C.androidYears(data, now) < C.careerYears(data, now)) err("{androidYears} is below {careerYears} on the build day");
+}
 data.skills.forEach((s, i) => {
   const at = `skills.${s.name || i}`;
   if (!s.name) err(`skills[${i}]: missing name`); else if (names.has(s.name)) err(`${at}: duplicate`); else names.add(s.name);
@@ -309,8 +320,8 @@ JSON.stringify(caseCopy).replace(/\{(\w+)\}/g, (m, k) => { if (!["name", "commit
 
 // computed values, for review (their formats: tests/calc.test.js)
 if (process.argv.includes("--calc")) {
-  const day = now.toISOString().slice(0, 10), years = C.careerYears(data, now);
-  console.log(`Computed against ${day}\n\ncareer: ${years}+ years`);
+  const day = now.toISOString().slice(0, 10), years = C.careerYears(data, now), android = C.androidYears(data, now);
+  console.log(`Computed against ${day}\n\ncareer: ${years}+ years (client work) · android: ${android}+ years (the Android SDK skill)`);
   console.log("\nepisodes and lengths");
   for (const w of C.episodes(data)) console.log(`  Episode ${C.episode(data, w.id)} · ${w.name.padEnd(22)} ${C.lapse(w.start, w.end, now).padEnd(16)} ${C.range(w.start, w.end)}  ·  ${C.range(w.start, w.end, "es")}`);
   for (const [id, e] of Object.entries(data.employers)) console.log(`  ${e.name} · ${C.fill((e.note.en || e.note).split("**").join(""), { lapse: C.lapse(e.start, e.end, now) }).replace(/\{places\}/g, () => { try { return placesWord(data, id); } catch (x) { return "{places}"; } })}  (${C.range(e.start, e.end)})`);
@@ -318,7 +329,7 @@ if (process.argv.includes("--calc")) {
   for (const s of data.skills.filter(s => s.at.length)) console.log(`  ${s.name.padEnd(36)} ${C.skillSpan(s, data, now).padEnd(30)} pages: ${s.level === "core" && !s.legacy && s.pages !== false && C.skillLength(s, data, now) || "—"}`);
   const gs = data.work.find(w => w.learningPath);
   if (gs) console.log(`\n${C.fill(gs.source.en, { pin: gs.pin })}\n${C.fill(data.copy.path.updated.en || data.copy.path.updated, { updated: gs.learningPath.updated })}`);
-  console.log(`\n${C.fill(data.copy.page.description.en, { careerYears: years })}`);
+  console.log(`\n${C.fill(data.copy.page.description.en, { careerYears: years, androidYears: android })}`);
 }
 
 for (const w of warnings) console.log(`warn  ${w}`);

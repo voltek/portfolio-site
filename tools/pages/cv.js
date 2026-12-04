@@ -6,10 +6,10 @@ const bare = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 const link = (href, label = bare(href)) => `<a href="${esc(href)}">${esc(label)}</a>`;
 const DOT = '<span class="sep"> · </span>';
 
-module.exports = ({ data, now, careerYears }, lang, { phone, fullName } = {}) => {
+module.exports = ({ data, now, careerYears, androidYears }, lang, { phone, fullName } = {}) => {
   // a Spanish text missing (check-data stops the build on it) would go out in English, never as "null"
   const p = data.profile, cv = data.cv, t = o => o[lang] == null ? o.en : o[lang];
-  const fill = s => C.fill(s, { careerYears });
+  const fill = s => C.fill(s, { careerYears, androidYears });
   const md = s => mark(esc(fill(s)), "strong");
   const term = s => lang === "es" && cv.terms[s] || s;
   const month = s => s == null ? null : s.slice(0, 7);
@@ -45,7 +45,7 @@ module.exports = ({ data, now, careerYears }, lang, { phone, fullName } = {}) =>
 
   const projects = newest.filter(w => w.type === "project").map(w => entry(w, "own",
     `${esc(t(cv.kind.project))} · ${esc(t(cv.kind[w.status]))}${w.links && w.links.repo ? DOT + link(w.links.repo) : ""}`,
-    (w.proof || []).filter(r => r.es && r.on.includes("quick")).map(r => lang === "es" ? r.es : r).map(r => C.fill(`**${r.label}**: ${r.note}`, { careerYears, pin: w.pin, updated: w.learningPath && w.learningPath.updated, lang }))));
+    (w.proof || []).filter(r => r.es && r.on.includes("quick")).map(r => lang === "es" ? r.es : r).map(r => C.fill(`**${r.label}**: ${r.note}`, { careerYears, androidYears, pin: w.pin, updated: w.learningPath && w.learningPath.updated, lang }))));
 
   // this site, after the builds: one line of what it is, no dates, highlights or stack (it is proof of the method, not web skill)
   const site = cv.thisSite;
