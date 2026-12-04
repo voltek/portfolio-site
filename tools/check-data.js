@@ -8,6 +8,7 @@ const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const data = require(path.join(root, "data", "portfolio.js"));
 const C = require(path.join(root, "lib", "calc.js"));
+const { placesWord } = require(path.join(root, "tools", "pages", "common.js"));
 
 const arg = k => (process.argv.find(a => a.startsWith(`--${k}`)) || "").split("=")[1];
 const now = arg("today") ? C.parse(arg("today")) : new Date();
@@ -81,8 +82,7 @@ p.languages.forEach((l, i) => { bi(l.name, `profile.languages[${i}].name`); bi(l
 for (const [k, s] of Object.entries(p.lede)) tokens(s, `profile.lede.${k}`);
 for (const [id, e] of Object.entries(data.employers)) {
   span(e, `employers.${id}`, true); bi(e.role, `employers.${id}.role`); bi(e.place, `employers.${id}.place`); if ("kind" in e) bi(e.kind, `employers.${id}.kind`); if (!e.note) err(`employers.${id}: missing note`); tokens(e.note, `employers.${id}.note`, true);
-  const n = data.work.filter(w => w.employer === id).length;
-  if (JSON.stringify(e.note || "").includes("{places}") && !(data.copy.experience.count || {})[n]) err(`employers.${id}.note: {places} needs copy.experience.count[${n}] (its ${n} places in words)`);
+  if (JSON.stringify(e.note || "").includes("{places}")) try { placesWord(data, id); } catch (x) { err(`${x.message} (its client places in words)`); }
 }
 
 // the CV's own copy
@@ -313,7 +313,7 @@ if (process.argv.includes("--calc")) {
   console.log(`Computed against ${day}\n\ncareer: ${years}+ years`);
   console.log("\nepisodes and lengths");
   for (const w of C.episodes(data)) console.log(`  Episode ${C.episode(data, w.id)} · ${w.name.padEnd(22)} ${C.lapse(w.start, w.end, now).padEnd(16)} ${C.range(w.start, w.end)}  ·  ${C.range(w.start, w.end, "es")}`);
-  for (const [id, e] of Object.entries(data.employers)) console.log(`  ${e.name} · ${C.fill((e.note.en || e.note).split("**").join(""), { lapse: C.lapse(e.start, e.end, now) }).replace("{places}", (data.copy.experience.count[data.work.filter(w => w.employer === id).length] || {}).en)}  (${C.range(e.start, e.end)})`);
+  for (const [id, e] of Object.entries(data.employers)) console.log(`  ${e.name} · ${C.fill((e.note.en || e.note).split("**").join(""), { lapse: C.lapse(e.start, e.end, now) }).replace(/\{places\}/g, () => { try { return placesWord(data, id); } catch (x) { return "{places}"; } })}  (${C.range(e.start, e.end)})`);
   console.log("\nskills");
   for (const s of data.skills.filter(s => s.at.length)) console.log(`  ${s.name.padEnd(36)} ${C.skillSpan(s, data, now).padEnd(30)} pages: ${s.level === "core" && !s.legacy && s.pages !== false && C.skillLength(s, data, now) || "—"}`);
   const gs = data.work.find(w => w.learningPath);
