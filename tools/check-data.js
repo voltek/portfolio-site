@@ -8,6 +8,7 @@ const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const data = require(path.join(root, "data", "portfolio.js"));
 const C = require(path.join(root, "lib", "calc.js"));
+const { placesWord } = require(path.join(root, "tools", "pages", "common.js"));
 
 const arg = k => (process.argv.find(a => a.startsWith(`--${k}`)) || "").split("=")[1];
 const now = arg("today") ? C.parse(arg("today")) : new Date();
@@ -58,11 +59,11 @@ const english = all.filter(([k, t]) => t.es === undefined && !isName(k, t.en) &&
 if (english.length > SPANISH_DEBT) err(`${english.length} English-only texts in data/, more than the ${SPANISH_DEBT} allowed: give the new ones their Spanish (--english lists them)`);
 else if (english.length < SPANISH_DEBT) err(`${english.length} English-only texts in data/: lower SPANISH_DEBT in tools/check-data.js to ${english.length}`);
 if (process.argv.includes("--english")) english.forEach(t => console.log(`en    ${t}`));
-const TOKEN = /\{(careerYears|lapse|pinDate|updated)\}/g;
-// {lapse} is filled only in an employer's note (the entry that holds it); anywhere else it would crash the build
+const TOKEN = /\{(careerYears|lapse|places|pinDate|updated)\}/g;
+// {lapse} and {places} are filled only in an employer's note (the entry that holds it); anywhere else they would crash the build
 const tokens = (t, where, lapse = false) => {
   for (const s of [].concat(t && typeof t === "object" ? [t.en, t.es] : t).filter(Boolean)) {
-    if (!lapse && s.includes("{lapse}")) err(`${where}: {lapse} only works in an employer's note`);
+    if (!lapse && /\{(lapse|places)\}/.test(s)) err(`${where}: {lapse} and {places} only work in an employer's note`);
     const left = s.replace(TOKEN, "").match(/\{[^}]*\}/g);
     if (left) err(`${where}: unknown template ${left.join(" ")}`);
     if (/\b\d+(\.\d)?\+? (years?|months?|yrs?)\b/.test(s.replace(TOKEN, ""))) warn(`${where}: looks like a length written by hand: "${s}"`);
@@ -81,6 +82,7 @@ p.languages.forEach((l, i) => { bi(l.name, `profile.languages[${i}].name`); bi(l
 for (const [k, s] of Object.entries(p.lede)) tokens(s, `profile.lede.${k}`);
 for (const [id, e] of Object.entries(data.employers)) {
   span(e, `employers.${id}`, true); bi(e.role, `employers.${id}.role`); bi(e.place, `employers.${id}.place`); if ("kind" in e) bi(e.kind, `employers.${id}.kind`); if (!e.note) err(`employers.${id}: missing note`); tokens(e.note, `employers.${id}.note`, true);
+  if (JSON.stringify(e.note || "").includes("{places}")) try { placesWord(data, id); } catch (x) { err(`${x.message} (its client places in words)`); }
 }
 
 // the CV's own copy
@@ -311,7 +313,7 @@ if (process.argv.includes("--calc")) {
   console.log(`Computed against ${day}\n\ncareer: ${years}+ years`);
   console.log("\nepisodes and lengths");
   for (const w of C.episodes(data)) console.log(`  Episode ${C.episode(data, w.id)} · ${w.name.padEnd(22)} ${C.lapse(w.start, w.end, now).padEnd(16)} ${C.range(w.start, w.end)}  ·  ${C.range(w.start, w.end, "es")}`);
-  for (const [id, e] of Object.entries(data.employers)) console.log(`  ${e.name} · ${C.fill((e.note.en || e.note).split("**").join(""), { lapse: C.lapse(e.start, e.end, now) })}  (${C.range(e.start, e.end)})`);
+  for (const [id, e] of Object.entries(data.employers)) console.log(`  ${e.name} · ${C.fill((e.note.en || e.note).split("**").join(""), { lapse: C.lapse(e.start, e.end, now) }).replace(/\{places\}/g, () => { try { return placesWord(data, id); } catch (x) { return "{places}"; } })}  (${C.range(e.start, e.end)})`);
   console.log("\nskills");
   for (const s of data.skills.filter(s => s.at.length)) console.log(`  ${s.name.padEnd(36)} ${C.skillSpan(s, data, now).padEnd(30)} pages: ${s.level === "core" && !s.legacy && s.pages !== false && C.skillLength(s, data, now) || "—"}`);
   const gs = data.work.find(w => w.learningPath);

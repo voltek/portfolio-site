@@ -89,11 +89,18 @@ const matrix = data => {
   return { jobs, builds, places, state, say };
 };
 
-// A text from the data as HTML: escaped, highlighted, its templates filled. `id` is the entry {lapse} refers to,
-// `pin` and `updated` feed {pinDate} and {updated} (facts, never recomputed).
+// {places}: how many client places an employer has (the cards Quick lists under its note), in words
+const placesWord = (data, id) => {
+  const n = data.work.filter(w => w.employer === id && w.type === "job").length, word = (data.copy.experience.count || {})[n];
+  if (!word) throw new Error(`employers.${id}: no copy.experience.count[${n}] for {places}`);
+  return tr(word);
+};
+// A text from the data as HTML: escaped, highlighted, its templates filled. `id` is the entry {lapse} refers to
+// and whose places {places} counts in words; `pin` and `updated` feed {pinDate} and {updated} (facts, never recomputed).
 const text = (ctx, s, { id, pin, updated, tag } = {}) => md(esc(s), tag)
   .replace(/\{careerYears\}/g, () => calc.career(ctx))
   .replace(/\{lapse\}/g, () => calc.lapse(ctx, id))
+  .replace(/\{places\}/g, () => esc(placesWord(ctx.data, id)))
   .replace(/\{(pinDate|updated)\}/g, m => C.fill(m, { pin, updated, lang: ctx.lang }));
 
 // What live.js needs to recompute the marked values: places, employers and skills, without any copy.
@@ -209,4 +216,4 @@ const cvMenu = (ctx, cls, stroke) => { const cta = ctx.data.copy.cta;
 const pathCount = (copy, L) => { const count = s => L.blocks.filter(b => b.status === s).length, now = count("now");
   return tr(now ? copy.path.line : copy.path.lineNone).replace("{done}", count("done")).replace("{now}", now).replace("{total}", L.blocks.length); };
 
-module.exports = { term, proofRow, initials, LANGS, lang, withLang, pageUrl, shareFile, pathCount, CV_FILES, cvMenu, C, tr, esc, landingStatus, skillName, skillRows, md, stackLine, stackHtml, context, open, lapseOf, calc, matrix, text, calcData, head, fillTemplate, srcset, status, ICON };
+module.exports = { term, proofRow, placesWord, initials, LANGS, lang, withLang, pageUrl, shareFile, pathCount, CV_FILES, cvMenu, C, tr, esc, landingStatus, skillName, skillRows, md, stackLine, stackHtml, context, open, lapseOf, calc, matrix, text, calcData, head, fillTemplate, srcset, status, ICON };
