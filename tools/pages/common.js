@@ -99,6 +99,7 @@ const placesWord = (data, id) => {
 // A text from the data as HTML: escaped, highlighted, its templates filled. `id` is the entry {lapse} refers to
 // and whose places {places} counts in words; `pin` and `updated` feed {pinDate} and {updated} (facts, never recomputed).
 const text = (ctx, s, { id, pin, updated, tag } = {}) => md(esc(s), tag)
+  .replace(/\[\[(.*?)\]\]/g, (m, x) => `<span data-differ${C.differ(ctx) ? "" : " hidden"}>${x}</span>`)
   .replace(/\{careerYears\}/g, () => calc.career(ctx))
   .replace(/\{androidYears\}/g, () => calc.android(ctx))
   .replace(/\{lapse\}/g, () => calc.lapse(ctx, id))
@@ -111,7 +112,7 @@ const calcData = (data, year) => JSON.stringify({
   year,
   work: data.work.map(({ id, type, name, start, end, employer }) => ({ id, type, name, start, end, employer })),
   employers: Object.fromEntries(Object.entries(data.employers).map(([k, { name, start, end }]) => [k, { name, start, end }])),
-  skills: data.skills.map(({ name, at, len }) => ({ name, at, len }))
+  skills: data.skills.map(({ name, at, len, span }) => ({ name, at, len, span }))
 }).replace(/</g, "\\u003c");
 
 // A page's address in a language: English at the root, Spanish under /es/ at the same name (DECISIONS.md → The site in

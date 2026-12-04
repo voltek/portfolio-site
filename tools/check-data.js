@@ -66,6 +66,9 @@ const tokens = (t, where, lapse = false) => {
     if (!lapse && /\{(lapse|places)\}/.test(s)) err(`${where}: {lapse} and {places} only work in an employer's note`);
     const left = s.replace(TOKEN, "").match(/\{[^}]*\}/g);
     if (left) err(`${where}: unknown template ${left.join(" ")}`);
+    const open = (s.match(/\[\[/g) || []).length;
+    if (open !== (s.match(/\]\]/g) || []).length || /\[\[[^\]]*\[\[/.test(s)) err(`${where}: [[…]] not closed, or nested`);
+    if (open && !/\{careerYears\}/.test(s) && !/\[\[[^\]]*\{careerYears\}[^\]]*\]\]/.test(s)) err(`${where}: [[…]] drops words beside {careerYears}; this text has none`);
     if (/\b\d+(\.\d)?\+? (years?|months?|yrs?)\b/.test(s.replace(TOKEN, ""))) warn(`${where}: looks like a length written by hand: "${s}"`);
   }
 };

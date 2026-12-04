@@ -53,18 +53,21 @@ test("careerYears: first job to the end of the last, its employer's end first, p
   assert.equal(C.careerYears({ work: [job("a", "2015-08", "2024-01", "g")], employers: { g: { end: "2026-02" } } }, NOW), 10);
 });
 
-test("androidYears: the Android SDK skill's places, jobs and projects, overlaps once, no bench, no gap, no other place", () => {
+test("androidYears: the span:true skill's first place to its last, bench and gaps included, other places ignored", () => {
   const job = (id, start, end, employer) => ({ id, type: "job", start, end, employer });
-  const sdk = at => [{ name: "Android SDK", at }];
-  // the employer's later end (a bench) adds nothing; the gap until the project adds nothing; the overlap counts once;
-  // a place the skill does not list (web) adds nothing
-  const data = { work: [job("a", "2015-08", "2024-02", "g"), { id: "mn", type: "project", start: "2024-01", end: "2024-04" },
-    { id: "gs", type: "project", start: "2025-12", end: null }, { id: "web", type: "project", start: "2024-06", end: "2025-12" }],
-    employers: { g: { end: "2025-06" } }, skills: sdk(["a", "mn", "gs"]) };
-  assert.equal(C.androidYears(data, NOW), 9); // 2015-08 → 2024-04 (8y8m) + 1y = 9y8m
-  assert.equal(C.careerYears(data, NOW), 9); // 2015-08 → the employer's end, 2025-06
-  // own builds after the last job keep adding: 10y6m + 7m
-  assert.equal(C.androidYears({ work: [job("a", "2015-08", "2026-02"), { id: "gs", type: "project", start: "2026-05", end: null }], employers: {}, skills: sdk(["a", "gs"]) }, NOW), 11);
+  const sdk = at => [{ name: "Android SDK", span: true, at }];
+  // a place the skill does not list (web, ongoing) adds nothing
+  const done = { work: [job("a", "2015-08", "2024-02", "g"), { id: "mn", type: "project", start: "2024-01", end: "2024-04" },
+    { id: "web", type: "project", start: "2024-06", end: null }], employers: { g: { end: "2025-06" } }, skills: sdk(["a", "mn"]) };
+  assert.equal(C.androidYears(done, NOW), 9); // 2015-08 → the employer's end, 2025-06 (the bench counts): 9y10m
+  assert.equal(C.careerYears(done, NOW), 9);
+  // an ongoing own build reaches today, the gap before it included: above the client years
+  const open = { ...done, work: [...done.work, { id: "gs", type: "project", start: "2026-07", end: null }], skills: sdk(["a", "mn", "gs"]) };
+  assert.equal(C.androidYears(open, NOW), 11); // 2015-08 → 2026-12: 11y4m
+  assert.equal(C.careerYears(open, NOW), 9);
+  assert.equal(C.differ({ androidYears: 11, careerYears: 9 }), true);
+  // the skill's own length is the same span
+  assert.equal(C.skillLength(open.skills[0], open, NOW), "11+ yrs");
   assert.throws(() => C.androidYears({ work: [], employers: {}, skills: [] }, NOW));
 });
 
@@ -104,7 +107,8 @@ test("skills: years used, stretches, '1+ yr', 'under 1 yr', part-time places and
 
 test("fill: known templates filled, unknown ones left for check-data", () => {
   assert.equal(C.fill("{careerYears}+ years", { careerYears: 10 }), "10+ years");
-  assert.equal(C.fill("{androidYears}+, {careerYears}+", { androidYears: 11, careerYears: 10 }), "11+, 10+");
+  assert.equal(C.fill("{androidYears}+ years[[, {careerYears}+ of them]] for clients", { androidYears: 11, careerYears: 10 }), "11+ years, 10+ of them for clients");
+  assert.equal(C.fill("{androidYears}+ years[[, {careerYears}+ of them]] for clients", { androidYears: 12, careerYears: 12 }), "12+ years for clients");
   assert.equal(C.fill("Updated {updated}", { updated: "2026-10-16" }), "Updated Oct 16, 2026");
   assert.equal(C.fill("{pinDate} {other}", {}), "{pinDate} {other}");
 });

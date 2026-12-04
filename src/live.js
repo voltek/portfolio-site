@@ -22,6 +22,9 @@
     dur: el => { const n = parts(el).n; el.classList.toggle("half", n % 1 > 0); return `≈${n}`; },
     "dur-unit": el => parts(el).unit
   };
+  // words that only make sense while the two numbers differ ([[…]] in the data)
+  const same = C.androidYears(D, now) === C.careerYears(D, now);
+  document.querySelectorAll("[data-differ]").forEach(el => { el.hidden = same; });
   document.querySelectorAll("[data-calc]").forEach(el => {
     const f = value[el.dataset.calc];
     if (!f) return;
