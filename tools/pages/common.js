@@ -35,7 +35,7 @@ const stackHtml = list => list.map((t, i) => `<span class="nb">${esc(t)}${i < li
 const md = (s, tag = "em") => s.replace(/\*\*(.+?)\*\*/g, `<${tag}>$1</${tag}>`);
 
 // The context of one build: the data, the build day and what is computed once from both.
-const context = (data, now) => ({ data, now, careerYears: C.careerYears(data, now), lang: LANG });
+const context = (data, now) => ({ data, now, careerYears: C.careerYears(data, now), androidYears: C.androidYears(data, now), lang: LANG });
 
 // is this place (or employer) still running? Only then can its length change after the build.
 const open = (data, id) => {
@@ -51,6 +51,7 @@ const lapseOf = (ctx, id) => {
 // Values that can no longer change (a finished place) go out as plain text.
 const calc = {
   career: ctx => `<span data-calc="career">${ctx.careerYears}</span>`,
+  android: ctx => `<span data-calc="android">${ctx.androidYears}</span>`,
   lapse: (ctx, id) => open(ctx.data, id) ? `<span data-calc="lapse" data-id="${id}">${lapseOf(ctx, id)}</span>` : lapseOf(ctx, id),
   // a skill's length on the pages (C.skillLength: "7+ yrs" or nothing); marked while a place that adds years still runs
   len: (ctx, i) => {
@@ -99,6 +100,7 @@ const placesWord = (data, id) => {
 // and whose places {places} counts in words; `pin` and `updated` feed {pinDate} and {updated} (facts, never recomputed).
 const text = (ctx, s, { id, pin, updated, tag } = {}) => md(esc(s), tag)
   .replace(/\{careerYears\}/g, () => calc.career(ctx))
+  .replace(/\{androidYears\}/g, () => calc.android(ctx))
   .replace(/\{lapse\}/g, () => calc.lapse(ctx, id))
   .replace(/\{places\}/g, () => esc(placesWord(ctx.data, id)))
   .replace(/\{(pinDate|updated)\}/g, m => C.fill(m, { pin, updated, lang: ctx.lang }));
@@ -123,7 +125,7 @@ const LOCALE = { en: "en_US", es: "es_MX" };
 // lives on the landing.
 const head = (ctx, { title, file, themeColor, desc: own, type = "profile", person: withPerson = true, image: img, imageAlt }) => {
   const p = ctx.data.profile, site = p.links.site, url = pageUrl(site, file);
-  const desc = own || C.fill(tr(ctx.data.copy.page.description), { careerYears: ctx.careerYears });
+  const desc = own || C.fill(tr(ctx.data.copy.page.description), { careerYears: ctx.careerYears, androidYears: ctx.androidYears });
   // ?v= the image's own fingerprint: LinkedIn, WhatsApp and Slack keep a preview by its address, so a new image takes a new one
   const imgFile = shareFile(img || "assets/og.jpg");
   const image = site + imgFile + "?v=" + IMG.hashOf(require("path").join(__dirname, "..", "..", imgFile)).slice(0, 8);

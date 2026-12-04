@@ -11,6 +11,7 @@
   const parts = el => { const w = find(el.dataset.id); return C.lapseParts(w.start, w.end, now, L); };
   const value = {
     career: () => C.careerYears(D, now),
+    android: () => C.androidYears(D, now),
     // data-about: Cartoon's words for screen readers ("about 4 months" instead of "≈ 4 months")
     lapse: el => { const w = find(el.dataset.id), v = C.lapse(w.start, w.end, now, L); return el.dataset.about ? v.replace("≈", el.dataset.about) : v; },
     "skill-len": el => C.skillLength(D.skills[el.dataset.i], D, now, L),

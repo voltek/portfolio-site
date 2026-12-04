@@ -53,6 +53,17 @@ test("careerYears: first job to the end of the last, its employer's end first, p
   assert.equal(C.careerYears({ work: [job("a", "2015-08", "2024-01", "g")], employers: { g: { end: "2026-02" } } }, NOW), 10);
 });
 
+test("androidYears: every place, jobs and projects, overlaps once, no bench and no gap between places", () => {
+  const job = (id, start, end, employer) => ({ id, type: "job", start, end, employer });
+  // the employer's later end (a bench) adds nothing; the gap until the project adds nothing; the overlap counts once
+  const data = { work: [job("a", "2015-08", "2024-02", "g"), { id: "mn", type: "project", start: "2024-01", end: "2024-04" },
+    { id: "gs", type: "project", start: "2025-12", end: null }], employers: { g: { end: "2025-06" } } };
+  assert.equal(C.androidYears(data, NOW), 9); // 2015-08 → 2024-04 (8y8m) + 1y = 9y8m
+  assert.equal(C.careerYears(data, NOW), 9); // 2015-08 → the employer's end, 2025-06
+  // own builds after the last job keep adding: 10y6m + 7m
+  assert.equal(C.androidYears({ work: [job("a", "2015-08", "2026-02"), { id: "gs", type: "project", start: "2026-05", end: null }], employers: {} }, NOW), 11);
+});
+
 test("episodes: oldest first, numbered from 1", () => {
   const data = { work: [{ id: "b", start: "2020-01" }, { id: "a", start: "2015-08" }, { id: "c", start: "2026-03" }] };
   assert.deepEqual(C.episodes(data).map(w => w.id), ["a", "b", "c"]);
@@ -89,6 +100,7 @@ test("skills: years used, stretches, '1+ yr', 'under 1 yr', part-time places and
 
 test("fill: known templates filled, unknown ones left for check-data", () => {
   assert.equal(C.fill("{careerYears}+ years", { careerYears: 10 }), "10+ years");
+  assert.equal(C.fill("{androidYears}+, {careerYears}+", { androidYears: 11, careerYears: 10 }), "11+, 10+");
   assert.equal(C.fill("Updated {updated}", { updated: "2026-10-16" }), "Updated Oct 16, 2026");
   assert.equal(C.fill("{pinDate} {other}", {}), "{pinDate} {other}");
 });

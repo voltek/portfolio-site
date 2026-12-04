@@ -7,7 +7,7 @@
 // · Texts are { en, es }: an English text written or changed brings its Spanish in the same change, also where only the
 //   site shows it (English today, Spanish planned). A plain string is a site text whose Spanish is still to write;
 //   es: null = Spanish still to approve (check-data lists them).
-// · **…** marks the words a page highlights. {careerYears}, {lapse}, {pinDate} and {updated} are filled
+// · **…** marks the words a page highlights. {careerYears} (client work), {androidYears} (every place), {lapse}, {pinDate} and {updated} are filled
 //   (lib/calc.js); never write a length, a number of years or an episode number by hand.
 // · Approved copy only: a text enters main with Alan's yes on its delivery note (tools/copy.js lists it EN beside ES).
 (function (root, data) {
@@ -38,9 +38,9 @@
     // image marks only what is Alan's (Alan, 12-02).
     share: { line: { en: "AI agents inside **a harness I designed**", es: "agentes de IA dentro de **un harness que yo diseñé**" } },
     lede: {
-      quick: { en: "{careerYears}+ years of Android client apps in banking, telecom and consumer products. In 2026 I wrote a modern Android app by hand; now I build the next one with **AI agents inside a harness I designed**: rules and checks they can't skip.", es: "{careerYears}+ años de apps Android para clientes en banca, telecom y productos de consumo. En 2026 escribí a mano una app Android moderna; ahora construyo la siguiente con **agentes de IA dentro de un harness que yo diseñé**: reglas y checks que no pueden saltarse." },
+      quick: { en: "{androidYears}+ years building Android apps, {careerYears}+ of them for clients in banking, telecom and consumer products. In 2026 I wrote a modern Android app by hand; now I build the next one with **AI agents inside a harness I designed**: rules and checks they can't skip.", es: "{androidYears}+ años haciendo apps Android, {careerYears}+ de ellos para clientes de banca, telecom y productos de consumo. En 2026 escribí a mano una app Android moderna; ahora construyo la siguiente con **agentes de IA dentro de un harness que yo diseñé**: reglas y checks que no pueden saltarse." },
       // the lede's first idea; the AI pill under it carries the AI phrase
-      cartoon: { en: "{careerYears}+ years of Android client apps · banking, telecom and consumer products", es: "{careerYears}+ años de apps Android para clientes · banca, telecom y productos de consumo" }
+      cartoon: { en: "{androidYears}+ years of Android apps, {careerYears}+ for clients · banking, telecom and consumer products", es: "{androidYears}+ años de apps Android, {careerYears}+ para clientes · banca, telecom y productos de consumo" }
     },
     contact: {
       quick: { en: "Let's talk.", es: "Hablemos." },
@@ -331,8 +331,8 @@
     status: { en: "Mexico City (UTC−6) · Remote or relocation · Available now", es: "Ciudad de México (UTC−6) · Remoto o reubicación · Disponible de inmediato" },
     overlap: { en: "Flexible by up to 3 hours to overlap with European afternoons; full overlap with US hours.", es: "Flexible hasta 3 horas para coincidir con las tardes de Europa; coincidencia total con el horario de EE. UU." },
     summary: {
-      en: "Android developer with {careerYears}+ years of client apps in banking, telecom and consumer products, in Java and Kotlin. In 2026 I wrote a modern Android app by hand; now I build the next one with **AI agents inside a harness I designed**: rules and checks they can't skip. Looking for Senior Android or Android + AI roles.",
-      es: "Desarrollador Android con {careerYears}+ años en apps para clientes de banca, telecomunicaciones y consumo, en Java y Kotlin. En 2026 escribí a mano una app Android moderna; ahora construyo la siguiente con **agentes de IA dentro de un harness que yo diseñé**: reglas y checks que no pueden saltarse. Busco puestos de Senior Android o Android + IA."
+      en: "Android developer with {androidYears}+ years of experience, {careerYears}+ of them on client apps in banking, telecom and consumer products, in Java and Kotlin. In 2026 I wrote a modern Android app by hand; now I build the next one with **AI agents inside a harness I designed**: rules and checks they can't skip. Looking for Senior Android or Android + AI roles.",
+      es: "Desarrollador Android con {androidYears}+ años de experiencia, {careerYears}+ de ellos en apps para clientes de banca, telecomunicaciones y consumo, en Java y Kotlin. En 2026 escribí a mano una app Android moderna; ahora construyo la siguiente con **agentes de IA dentro de un harness que yo diseñé**: reglas y checks que no pueden saltarse. Busco puestos de Senior Android o Android + IA."
     },
     h: {
       skills: { en: "Skills", es: "Habilidades" }, projects: { en: "Own projects", es: "Proyectos propios" }, experience: { en: "Experience", es: "Experiencia" },
@@ -380,7 +380,7 @@
         cartoon: { en: "Alan Hernández · Senior Android Developer · Cartoon version", es: "Alan Hernández · Senior Android Developer · Versión caricatura" },
         cv: { en: "Alan Hernández · CV", es: "Alan Hernández · CV" }
       },
-      description: { en: "Senior Android Developer in Mexico City: {careerYears}+ years of client apps in banking, telecom and consumer products, now building with AI agents inside a harness I designed.", es: "Senior Android Developer en Ciudad de México: {careerYears}+ años de apps para clientes en banca, telecom y productos de consumo; ahora construyo con agentes de IA dentro de un harness que yo diseñé." }
+      description: { en: "Senior Android Developer in Mexico City: {androidYears}+ years in Android, {careerYears}+ on client apps in banking, telecom and consumer products, now building with AI agents inside a harness I designed.", es: "Senior Android Developer en Ciudad de México: {androidYears}+ años en Android, {careerYears}+ en apps para clientes de banca, telecom y productos de consumo; ahora construyo con agentes de IA dentro de un harness que yo diseñé." }
     },
     nav: {
       // "Proyecto actual", not a word-for-word "Ahora construyo"; it is also the heading of Quick's box (Alan)
