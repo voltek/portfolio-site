@@ -153,7 +153,7 @@
   /* f4: the menu keeps only its icon (the word stays as its accessible name) */
   nav.top.f4 .wrap{gap:8px} nav.top.f4 .quick{padding:0 10px;gap:6px} nav.top.f4 :is(.theme,.menu){width:42px}
   nav.top.f4 .menu{padding:0;justify-content:center;font-size:0;gap:0} nav.top.f4 .menu svg{width:20px;height:20px}
-  /* f5, the narrowest phones (below 360 px, where a crowded look stays): tighter gaps and buttons */
+  /* f5, the narrowest phones (below 360 px): tighter gaps and buttons, only so the menu button stays on screen at 320 px */
   nav.top.f5 .wrap{gap:4px} nav.top.f5 .quick{padding:0 8px;gap:4px} nav.top.f5 :is(.theme,.menu){width:38px}
 
   /* the rows pack together, centred: the arched name, the host under it, then who he is */
@@ -714,6 +714,29 @@
   </button>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>{{copy.aria.menu}}</button>
 </div></nav>
+<script>
+  // the bar's steps (f1–f5 in the CSS), set here, before the page's other scripts load, so the first paint has them: the
+  // first step that fits, with 40 px to spare between the name and the rest while the sections are inline. The name's box
+  // is counted at its rest size, photo included, so the photo's entrance never moves the bar a step. It runs again when
+  // the bar or what it holds changes size (a resize, a late font, text zoom). A step that hides what has the keyboard's
+  // focus hands it on (the menu button, or the first section), and leaving the menu's steps closes it
+  (() => {
+    const bar = document.getElementById("top"), wrap = bar.querySelector(".wrap"), nm = bar.querySelector(".mark .nm");
+    const links = document.getElementById("links"), menu = document.getElementById("menu"), STEPS = 5;
+    let step = -1;
+    const fit = () => { const had = bar.contains(document.activeElement) && document.activeElement; let k = 0;
+      for (; k <= STEPS; k++) { for (let i = 1; i <= STEPS; i++) bar.classList.toggle("f" + i, i <= k);
+        const gap = parseFloat(getComputedStyle(wrap).columnGap), w = e => e.getBoundingClientRect().width;
+        const used = [...wrap.children].filter(c => c.getClientRects().length && getComputedStyle(c).position !== "absolute");
+        const need = used.reduce((s, c) => s + (c.classList.contains("mark") ? (k ? 42 : w(nm) + 52) : w(c)), 0) + gap * (used.length - 1);
+        if (k === STEPS || w(wrap) - need >= (k < 3 ? 40 : 1)) break; }
+      if (k < 3 && links.classList.contains("open")) { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }
+      if (had && k !== step && !had.getClientRects().length) (k < 3 ? links.querySelector("a") : menu).focus({ preventScroll:true });
+      step = k; };
+    const watch = new ResizeObserver(fit); [wrap, nm, links, bar.querySelector(".quick")].forEach(e => watch.observe(e));
+    fit(); document.fonts.ready.then(fit);
+  })();
+</script>
 
 <main id="main">
 <header class="room" id="room">
@@ -900,18 +923,6 @@
   // the menu also closes with one of its links
   const { shut } = barMenu(bar, links, menu);
   links.addEventListener("click", e => { if (e.target.closest("a")) shut(false); });
-  // the bar's steps (f1–f5 in the CSS): the first that fits, with 40 px to spare between the name and the rest while the
-  // sections are inline. The name's box is counted at its rest size, photo included, so the photo's entrance never
-  // moves the bar a step
-  const wrap = bar.querySelector(".wrap"), nm = bar.querySelector(".mark .nm"), STEPS = 5;
-  const fit = () => { let k = 0;
-    for (; k <= STEPS; k++) { for (let i = 1; i <= STEPS; i++) bar.classList.toggle("f" + i, i <= k);
-      const gap = parseFloat(getComputedStyle(wrap).columnGap);
-      const used = [...wrap.children].filter(c => c.getClientRects().length && getComputedStyle(c).position !== "absolute");
-      const need = used.reduce((s, c) => s + (c.classList.contains("mark") ? (k ? 42 : nm.offsetWidth + 52) : c.offsetWidth), 0) + gap * (used.length - 1);
-      if (k === STEPS || wrap.clientWidth - need >= (k < 3 ? 40 : 0)) break; }
-    if (k < 3) shut(false); };
-  new ResizeObserver(fit).observe(wrap); document.fonts.ready.then(fit);
   currentSection(links);
   // the bar's photo shows once the name and the host under it have scrolled away. It watches the lockup, not the host:
   // a host that fails to load leaves the page, and a watched element that leaves reads as scrolled away
