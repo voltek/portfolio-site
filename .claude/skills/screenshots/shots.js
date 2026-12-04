@@ -261,7 +261,7 @@ const sweep = async (w, floor) => {
       if (lost) throw Error("Edge closed");
       const errors = new Set(), over = new Set(), blur = new Set();
       const load = async (theme, still, then) => { const p = await open(page, width, theme, still, errors);
-        try { await p.ready(!still || opt.full || opt.el); const o = await p.run(inPage(overflow, width)); if (o) over.add(o);
+        try { await p.ready(!still || !!(opt.full || opt.el)); const o = await p.run(inPage(overflow, width)); if (o) over.add(o);
           if (!still && width >= FLOOR) (await p.run(inPage(stretched, STRETCH))).forEach(b => blur.add(b));
           await then?.(p); } finally { await p.close().catch(() => {}); } };
       // one page that fails still reports what it logged, and the rest are checked
