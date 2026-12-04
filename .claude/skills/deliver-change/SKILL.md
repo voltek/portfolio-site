@@ -52,5 +52,5 @@ large one is its own session.
      the merge alone merges and stops there.
 7. **On the merge yes**: `gh pr merge <n> --squash`. GitHub deletes the remote branch; then `git switch main &&
    git pull --ff-only && git fetch --prune`, and delete each local branch whose remote is gone (`git branch -vv`,
-   `: gone]`; `-D`, since squash leaves it unmerged to git). Delete the `_comps/<topic>/` folders the merged work
-   served (Alan): old comps serve nothing. Then start block X, or invoke `close-session`.
+   `: gone]`; `-D`, since squash leaves it unmerged to git). Delete the comps the merged work served, the
+   `_comps/<topic>/` folders and their artifacts (`delete_artifact`) (Alan): old comps serve nothing. Then start block X, or invoke `close-session`.
