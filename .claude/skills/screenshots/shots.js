@@ -7,6 +7,11 @@
 //   --el=<css>      capture only that element        --full   whole page, in pieces that stay readable
 //   --check         no images                        --out=<dir>  --name=<suffix>
 //   --missing       the addresses given are missing on purpose: their own 404 (with 404.html) is expected, not an error
+//   --sweep         no images and no --width: one load per page and theme, then every width from 320 to 1920 px in
+//                   steps of 10, measured: anything past the screen's sides, text cut off by a box that clips it or out
+//                   of its card, a short label (button, chip, bar link) on two lines, pieces overlapping in a bar or a
+//                   button group. Prints each defect with the widths where it shows. Loads with reduced motion only:
+//                   errors that need the animations are --check's.
 // Every page is first loaded with its animations on, on a 2x screen, for JavaScript errors, failed requests, sideways
 // overflow and, from 360 px up, images stretched past their pixels (blurry); the images are taken at 1x with reduced motion, so they are
 // settled. Exit 1 if anything was found.
@@ -15,14 +20,14 @@ const EDGE = [process.env.CHROME_PATH, "C:/Program Files (x86)/Microsoft/Edge/Ap
   "C:/Program Files/Microsoft/Edge/Application/msedge.exe", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(p => p && fs.existsSync(p));
 const stop = why => { console.log(why); process.exit(2); };
 
-const KNOWN = ["width", "theme", "height", "query", "click", "el", "full", "check", "out", "name", "missing"], opt = { click:[] }, pages = [];
+const KNOWN = ["width", "theme", "height", "query", "click", "el", "full", "check", "out", "name", "missing", "sweep"], opt = { click:[] }, pages = [];
 for (const a of process.argv.slice(2)) {
   const m = a.match(/^--([a-z]+)(?:=([\s\S]*))?$/);
   if (!m) pages.push(a);
   else if (!KNOWN.includes(m[1])) stop(`unknown option ${a}`);
   else if (m[1] === "click") opt.click.push(m[2]);
   else opt[m[1]] = m[2] ?? true;
-  if (m && !["full", "check", "missing"].includes(m[1]) && !m[2]) stop(`--${m[1]} needs a value`);
+  if (m && !["full", "check", "missing", "sweep"].includes(m[1]) && !m[2]) stop(`--${m[1]} needs a value`);
 }
 const isUrl = p => /^https?:\/\//.test(p);
 // an address without its query or fragment, as the browser writes it ("http://host" → "http://host/")
@@ -43,9 +48,10 @@ if (themes.some(t => !["light", "dark"].includes(t))) stop("--theme takes light,
 const base = p => path.basename(p, ".html"), urlName = p => new URL(p).pathname.replace(/^\/|\.html$|\/$/g, "").replace(/\//g, "-") || "index";
 const names = new Map(pages.map(p => [p, isUrl(p) ? urlName(p) : pages.some(q => !isUrl(q) && path.resolve(q) !== path.resolve(p) && base(q) === base(p))
   ? `${path.basename(path.dirname(path.resolve(p)))}-${base(p)}` : base(p)]));
-if (new Set(names.values()).size < names.size) stop("two pages would save over each other: capture them with different --out");
+if (!opt.sweep && new Set(names.values()).size < names.size) stop("two pages would save over each other: capture them with different --out");
 if (widths.some(w => !(w > 0)) || !(height > 0)) stop("--width and --height take numbers");
-if (!opt.check) fs.mkdirSync(out, { recursive:true });
+if (opt.sweep && ["width", "el", "full", "check", "out", "name"].some(k => opt[k])) stop("--sweep sets its own widths and takes no images: drop --width, --el, --full, --check, --out and --name");
+if (!opt.check && !opt.sweep) fs.mkdirSync(out, { recursive:true });
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "shots-"));
 const edge = spawn(EDGE, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--no-first-run",
@@ -80,6 +86,8 @@ const STRETCH = 1.2;
 // below FLOOR a page is checked for errors and sideways scroll only: a look that crowds there stays (DESIGN.md →
 // Layout; tools/browsers.js keeps the same FLOOR)
 const FLOOR = 360;
+// the sweep: from, to, step (px)
+const SWEEP = [320, 1920, 10];
 const stretched = async max => (await Promise.all([...document.images].filter(i => i.complete && i.naturalWidth && i.getClientRects().length
   && !/\.svg([?#]|$)|^data:image\/svg/i.test(i.currentSrc || i.src)).map(async i => {
   const px = new Image(); px.src = i.currentSrc || i.src; await px.decode().catch(() => {}); if (!px.naturalWidth) return null;
@@ -104,6 +112,78 @@ const walk = async () => {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { scrollTo({ top:y, behavior:"instant" }); await wait(60); }
   scrollTo({ top:0, behavior:"instant" });
+};
+
+// what the width sweep reads at one width, one line per defect. Text hidden on purpose (.sr, a box of 1 px) is left out;
+// below FLOOR only what is cut off counts: text past its box is read only where the box clips it, short labels may wrap
+const sweep = async (w, floor) => {
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const out = new Set();
+  const name = e => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + [...e.classList].map(c => "." + c).join("");
+  // the element, its parent and its first words: enough to find it
+  const path = e => (e.parentElement && e.parentElement !== document.body ? name(e.parentElement) + " > " : "") + name(e)
+    + ` "${e.textContent.trim().replace(/\s+/g, " ").slice(0, 30)}"`;
+  // a box of display:contents has none of its own: it is shown when something in it is
+  const shown = e => getComputedStyle(e).display === "contents" ? [...e.children].some(shown)
+    : e.getClientRects().length && e.checkVisibility({ opacityProperty:true, visibilityProperty:true });
+  const sr = e => { if (e.closest(".sr")) return true;
+    for (let p = e; p && p !== document.body; p = p.parentElement) { if (getComputedStyle(p).display === "contents") continue;
+      const r = p.getBoundingClientRect(); if (r.width <= 1 && r.height <= 1) return true; } };
+  const clipped = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== "visible") return true; };
+  const all = [...document.body.querySelectorAll("*")].filter(e => !sr(e) && shown(e));
+  // 1. past the screen's sides
+  for (const e of all) { const r = e.getBoundingClientRect(); if (r.width && (r.right > w + 1 || r.left < -1) && !clipped(e))
+    out.add(`past the side: ${path(e)}`); }
+  // 2. text past an edge, each axis on its own. Sideways: its own box where it is painted (a background or a border),
+  // then the nearest box that clips it or is painted, else the screen; up and down: the nearest box that clips it. Cut
+  // off where that box clips, out of its box where it is painted; text that runs into plain page or padding is not read,
+  // nor a box that scrolls on that axis (the screenshot tracks show the rest when scrolled).
+  const hid = v => v === "hidden" || v === "clip", rolls = v => v === "auto" || v === "scroll";
+  const paints = cs => cs.display !== "inline" && (cs.backgroundColor !== "rgba(0, 0, 0, 0)" || cs.backgroundImage !== "none"
+    || parseFloat(cs.borderLeftWidth) || parseFloat(cs.borderRightWidth));
+  for (const e of all) { const texts = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()); if (!texts.length) continue;
+    // a label placed on purpose (absolute: a tag that hangs off its card, a stop's name beside its dot) is read
+    // against its own box, a box that clips it and the screen only
+    const placed = /absolute|fixed/.test(getComputedStyle(e).position), edges = [];
+    let x = true;
+    for (let p = e; p && p !== document.documentElement; p = p.parentElement) { const cs = getComputedStyle(p);
+      if (cs.display === "contents") continue;
+      if (rolls(cs.overflowX)) { x = false; break; }
+      if (hid(cs.overflowX)) { edges.push({ box:p, x:true, cut:true }); x = false; break; }
+      if (paints(cs) && (p === e || !placed)) { edges.push({ box:p, x:true }); if (p !== e) { x = false; break; } } }
+    if (x) edges.push({ box:null, x:true });
+    for (let p = e; p && p !== document.documentElement; p = p.parentElement) { const cs = getComputedStyle(p);
+      if (cs.display === "contents") continue;
+      if (rolls(cs.overflowY)) break;
+      if (hid(cs.overflowY)) { edges.push({ box:p, x:false, cut:true }); break; } }
+    // a quarter of the type's size to spare up and down: a line's box is taller than its letters, so a tight heading is not cut
+    const em = parseFloat(getComputedStyle(e).fontSize) / 4;
+    const rects = texts.flatMap(n => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()].filter(r => r.width > 0.5); });
+    for (const { box, x, cut } of edges) { if (!cut && w < floor) continue;
+      const r = box ? box.getBoundingClientRect() : { left:0, right:w }, cs = box ? getComputedStyle(box) : null, b = s => cs ? parseFloat(cs[s]) : 0;
+      const past = x ? rects.some(t => t.right > r.right - b("borderRightWidth") + 1 || t.left < r.left + b("borderLeftWidth") - 1)
+        : rects.some(t => t.bottom > r.bottom - b("borderBottomWidth") + em || t.top < r.top + b("borderTopWidth") - em);
+      if (past) out.add(`${cut ? "text cut off" : "text out of its box"}: ${path(e)}`); } }
+  // 3. a short label (40 characters at most: a card that is a button is not one) broken onto two lines
+  const lines = e => { const rs = [];
+    const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n; (n = tw.nextNode());) {
+      if (!n.textContent.trim() || sr(n.parentElement) || !shown(n.parentElement)) continue;
+      const g = document.createRange(); g.selectNodeContents(n); rs.push(...[...g.getClientRects()].filter(r => r.width > 0.5)); }
+    rs.sort((a, b) => a.top - b.top); let k = 0, bottom = -1e9;
+    for (const r of rs) if (r.top >= bottom - 2) { k++; bottom = r.bottom; } else bottom = Math.max(bottom, r.bottom);
+    return k; };
+  const LABELS = "button, .btn, .chip, .chips > li, .hchips > *, nav a, .topbar a, .sbtn";
+  if (w >= floor) for (const e of all) if (e.matches(LABELS) && e.textContent.trim().length <= 40 && lines(e) > 1) out.add(`label on two lines: ${path(e)}`);
+  // 4. overlaps inside a bar or a button group (a crowded look below FLOOR stays)
+  const GROUPS = ".topbar, nav.top, .ctas, .chips, .hchips";
+  if (w >= floor) for (const g of document.querySelectorAll(GROUPS)) { if (!shown(g)) continue;
+    const items = [...g.querySelectorAll("a, button, li, .nm, img")].filter(e => shown(e) && !sr(e));
+    const top = items.filter(e => !items.some(o => o !== e && o.contains(e)));
+    for (let i = 0; i < top.length; i++) for (let j = i + 1; j < top.length; j++) {
+      const a = top[i].getBoundingClientRect(), b = top[j].getBoundingClientRect();
+      if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1)
+        out.add(`overlap in ${name(g)}: ${name(top[i])} × ${name(top[j])}`); } }
+  return [...out];
 };
 
 (async () => {
@@ -159,7 +239,24 @@ const walk = async () => {
       return { cdp, run, ready, close };
     };
 
-    for (const page of pages) for (const width of widths) {
+    // the width sweep: one load per page and theme, then the screen steps through every width, measured only
+    if (opt.sweep) for (const page of pages) for (const theme of themes) {
+      if (lost) throw Error("Edge closed");
+      const errors = new Set(), at = new Map();
+      try { const p = await open(page, SWEEP[0], theme, true, errors);
+        try { await p.ready(true);
+          for (let w = SWEEP[0]; w <= SWEEP[1]; w += SWEEP[2]) {
+            await p.cdp("Emulation.setDeviceMetricsOverride", { width:w, height, deviceScaleFactor:1, mobile:w < 900 });
+            for (const d of await p.run(inPage(sweep, w, FLOOR))) at.set(d, [...(at.get(d) || []), w]);
+          } } finally { await p.close().catch(() => {}); }
+      } catch (e) { found = true; console.log(`FAILED ${names.get(page)} ${theme}: ${e.message}`); }
+      if (errors.size || at.size) found = true;
+      const spans = ws => ws.reduce((s, w) => { const l = s[s.length - 1]; if (l && w - l[1] === SWEEP[2]) l[1] = w; else s.push([w, w]); return s; }, [])
+        .map(([a, b]) => a === b ? a : `${a}–${b}`).join(", ");
+      console.log(`${names.get(page)} ${theme}, ${SWEEP[0]}–${SWEEP[1]} px: ${errors.size ? "ERRORS " + [...errors].join(" | ") : "no errors"} · ${at.size ? at.size + " defects" : "no defects"}`);
+      for (const [d, ws] of at) console.log(`  ${d} at ${spans(ws)}`);
+    }
+    else for (const page of pages) for (const width of widths) {
       if (lost) throw Error("Edge closed");
       const errors = new Set(), over = new Set(), blur = new Set();
       const load = async (theme, still, then) => { const p = await open(page, width, theme, still, errors);
