@@ -4,7 +4,7 @@
 
    Roles every world defines, so the shared rules in DESIGN.md hold whatever the palette:
      --go            the one clickable color (never decoration)
-     --own           purple = own builds          --client   client work, a pale blue in each world
+     --own           purple = own builds          --client   client work, a blue of its own in each world
                                                   --client-mark  the same, deep enough for a small mark (3:1)
      --wip --done    status only (in progress, completed)
      --lv1 --lv2 --lv3 (+ -ink, -line)            Skills levels: Core, Strong, Familiar, one hue in three solid steps
