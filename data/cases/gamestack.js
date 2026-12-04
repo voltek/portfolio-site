@@ -8,7 +8,7 @@
 //   "/" opens the folder.
 module.exports = {
   id: "gs",
-  pin: { commit: "5fb80bc", date: "2026-11-12" },
+  pin: { commit: "a70e7d7", date: "2026-11-26" },
   roots: {
     repo: "",
     main: "app/src/main/java/com/gamestack/",

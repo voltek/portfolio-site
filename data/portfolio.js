@@ -203,7 +203,7 @@
         { src: "assets/projects/gamestack/search_no_results.png", label: { en: "No results", es: "Sin resultados" }, alt: { en: "GameStack search with the message No Results Found and a Go To Library button", es: "Búsqueda de GameStack con el mensaje No Results Found y un botón Go To Library" }, on: ["case"] }
       ],
       // The commit and day the site's claims were last checked against the repo (DATA.md → Re-pin GameStack).
-      pin: { date: "2026-11-12", commit: "5fb80bc" },
+      pin: { date: "2026-11-26", commit: "a70e7d7" },
       // "Now building": the proof, qualitative (no counts: the system is the value, not the quantity). on: where each
       // row shows ("quick", "cartoon"), each with its evidence (files: refs as in data/cases/, read with that case's roots);
       // the case study says them piece by piece, in its harness.
