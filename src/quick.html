@@ -81,7 +81,7 @@
     .lead,.lead .role{display:contents}
     .lead .status{grid-area:status;justify-self:start;margin-top:22px}
     .lead .deck{grid-area:deck} .lead .stack{grid-area:stack} .lead .ctas{grid-area:ctas;margin-bottom:36px}
-    .rise{grid-area:card;height:calc(var(--p) * .56);margin-top:calc(var(--p) * .19);display:flex;justify-content:flex-end;align-items:flex-end;border-radius:6px;background:var(--on-field);overflow-x:clip}
+    .rise{grid-area:card;height:calc(var(--p) * .56);margin-top:calc(var(--p) * .19);display:flex;justify-content:flex-end;align-items:flex-end;border-radius:6px;background:var(--photo-panel);overflow-x:clip}
     .rise .cut{flex:none;display:block;width:var(--p);max-width:none;height:auto;margin-right:var(--shx);clip-path:inset(-60% 0 0 0 round 0 0 6px 6px)}
     .open h1,.ink{grid-area:card;position:relative;left:auto;top:auto;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 16px 18px;font-size:var(--nf);color:var(--field);pointer-events:none}
     .open h1{z-index:1;padding-bottom:calc(16px + 2px + var(--rf) * 1.15)}
@@ -90,7 +90,6 @@
     /* the copy is cream and shows only where the photo is: the letters over the shirt or the hair turn cream */
     .ink{visibility:visible;z-index:2;color:var(--on-field);
       -webkit-mask:var(--cut) no-repeat right var(--shx) bottom 0/var(--p) auto;mask:var(--cut) no-repeat right var(--shx) bottom 0/var(--p) auto}
-    :root[data-theme="dark"] .rise{background:#2A47C4}
     :root[data-theme="dark"] .open h1,:root[data-theme="dark"] .lead .role strong{color:var(--on-field)}
     :root[data-theme="dark"] .ink{visibility:hidden;-webkit-mask:none;mask:none}
   }

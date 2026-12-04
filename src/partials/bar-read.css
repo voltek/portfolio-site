@@ -33,7 +33,7 @@
      so a longer label or a new section moves the switch on its own */
   .menu{display:none;border-radius:4px;width:44px}
   .mast.compact .menu{display:inline-grid}
-  .mast.compact nav{display:none;position:absolute;top:calc(100% - 4px);right:16px;flex-direction:column;align-items:stretch;gap:2px;width:min(240px,calc(100% - 32px));padding:6px;background:var(--field);color:var(--on-field);border:1px solid var(--field-rule);border-radius:6px;box-shadow:0 14px 28px -12px rgba(5,10,30,.65)}
+  .mast.compact nav{display:none;position:absolute;top:calc(100% - 4px);right:16px;flex-direction:column;align-items:stretch;gap:2px;width:min(240px,calc(100% - 32px));padding:6px;background:var(--field);color:var(--on-field);border:1px solid var(--field-rule);border-radius:6px;box-shadow:var(--menu-shadow)}
   .mast.compact nav.open{display:flex}
   /* each item is the whole row; the current one: the darker field plus a 3 px ink bar on its left edge */
   .mast.compact nav a{padding:11px 12px;border-bottom:0;border-radius:4px;font-size:16px}

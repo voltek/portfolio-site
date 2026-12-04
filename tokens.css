@@ -54,6 +54,15 @@
   --bar-shadow:0 10px 24px -14px rgba(5,10,30,.7);
   --lift:0 18px 40px -18px rgba(5,10,30,.55);
   --scrim:rgba(5,10,30,.82);                                /* behind the open screenshot viewer */
+  /* controls laid over a screenshot (the play button; the viewer's arrows and close), the same in both themes */
+  --over:rgba(5,10,30,.62); --over-hover:rgba(5,10,30,.8); --over-soft:rgba(5,10,30,.55);
+  --over-ink:var(--on-field); --over-line:rgba(244,239,230,.75); --over-line-soft:rgba(244,239,230,.5);
+  --menu-shadow:0 14px 28px -12px rgba(5,10,30,.65);         /* the phone menu under the bar */
+  --btn-lift:0 8px 18px -8px rgba(5,10,30,.6);              /* a contact button on hover */
+  --photo-panel:var(--on-field);                            /* the panel behind the cut-out photo, on phones */
+  /* the case diagrams: the line and my pieces, plain pieces, the agents' pieces, an outline for what runs by itself;
+     bands and lanes are --cell where the theme sets no --dg-band */
+  --dg-line:#1F3FBF; --dg-line-ink:#FFFFFF; --dg-piece:#FFFFFF; --dg-piece-ai:#C3D1FB; --dg-edge:#4F5672;
   /* level chips: cobalt, pale cobalt, white with a cobalt line */
   --lv1:#1F3FBF; --lv1-ink:#FFFFFF;
   --lv2:#D6DFFB; --lv2-ink:var(--paper-ink); --lv2-line:transparent;
@@ -69,6 +78,8 @@
   --rule-raised:#424A5C; --cell-raised:#2D3445;
   /* the case diagrams: bands and lanes a step above the paper, pieces in the cobalt's own blue so they part by color */
   --dg-band:#252E42; --dg-piece:#2C4382; --dg-piece-ai:#2E4690;
+  --dg-line:#8FA8FF; --dg-line-ink:var(--paper); --dg-edge:#A3AEDB;
+  --photo-panel:#2A47C4;
   --scrim:rgba(11,15,24,.82);                               /* behind the open screenshot viewer */
   --own:#A99BFF; --client:#4F6AD2; --client-mark:#6E8BF0;
   --select:#3653D6; --select-ink:#FFFFFF;
