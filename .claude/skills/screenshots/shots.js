@@ -10,7 +10,8 @@
 //   --sweep         no images and no --width: one load per page and theme, then every width from 320 to 1920 px in
 //                   steps of 10, measured: anything past the screen's sides, text cut off by a box that clips it or out
 //                   of its card, a short label (button, chip, bar link) on two lines, pieces overlapping in a bar or a
-//                   button group. Prints each defect with the widths where it shows.
+//                   button group. Prints each defect with the widths where it shows. Loads with reduced motion only:
+//                   errors that need the animations are --check's.
 // Every page is first loaded with its animations on, on a 2x screen, for JavaScript errors, failed requests, sideways
 // overflow and, from 360 px up, images stretched past their pixels (blurry); the images are taken at 1x with reduced motion, so they are
 // settled. Exit 1 if anything was found.
@@ -47,9 +48,9 @@ if (themes.some(t => !["light", "dark"].includes(t))) stop("--theme takes light,
 const base = p => path.basename(p, ".html"), urlName = p => new URL(p).pathname.replace(/^\/|\.html$|\/$/g, "").replace(/\//g, "-") || "index";
 const names = new Map(pages.map(p => [p, isUrl(p) ? urlName(p) : pages.some(q => !isUrl(q) && path.resolve(q) !== path.resolve(p) && base(q) === base(p))
   ? `${path.basename(path.dirname(path.resolve(p)))}-${base(p)}` : base(p)]));
-if (new Set(names.values()).size < names.size) stop("two pages would save over each other: capture them with different --out");
+if (!opt.sweep && new Set(names.values()).size < names.size) stop("two pages would save over each other: capture them with different --out");
 if (widths.some(w => !(w > 0)) || !(height > 0)) stop("--width and --height take numbers");
-if (opt.sweep && ["width", "el", "full", "check"].some(k => opt[k])) stop("--sweep sets its own widths and takes no images: drop --width, --el, --full and --check");
+if (opt.sweep && ["width", "el", "full", "check", "out", "name"].some(k => opt[k])) stop("--sweep sets its own widths and takes no images: drop --width, --el, --full, --check, --out and --name");
 if (!opt.check && !opt.sweep) fs.mkdirSync(out, { recursive:true });
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "shots-"));
@@ -122,37 +123,47 @@ const sweep = async (w, floor) => {
   // the element, its parent and its first words: enough to find it
   const path = e => (e.parentElement && e.parentElement !== document.body ? name(e.parentElement) + " > " : "") + name(e)
     + ` "${e.textContent.trim().replace(/\s+/g, " ").slice(0, 30)}"`;
-  const shown = e => e.getClientRects().length && e.checkVisibility({ opacityProperty:true, visibilityProperty:true });
-  const sr = e => { if (e.closest(".sr")) return true; for (let p = e; p && p !== document.body; p = p.parentElement) { const r = p.getBoundingClientRect(); if (r.width <= 1 && r.height <= 1) return true; } };
+  // a box of display:contents has none of its own: it is shown when something in it is
+  const shown = e => getComputedStyle(e).display === "contents" ? [...e.children].some(shown)
+    : e.getClientRects().length && e.checkVisibility({ opacityProperty:true, visibilityProperty:true });
+  const sr = e => { if (e.closest(".sr")) return true;
+    for (let p = e; p && p !== document.body; p = p.parentElement) { if (getComputedStyle(p).display === "contents") continue;
+      const r = p.getBoundingClientRect(); if (r.width <= 1 && r.height <= 1) return true; } };
   const clipped = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== "visible") return true; };
   const all = [...document.body.querySelectorAll("*")].filter(e => !sr(e) && shown(e));
   // 1. past the screen's sides
   for (const e of all) { const r = e.getBoundingClientRect(); if (r.width && (r.right > w + 1 || r.left < -1) && !clipped(e))
     out.add(`past the side: ${path(e)}`); }
-  // 2. text past the edge of the nearest box that clips it or is painted (a background or a border; else the screen):
-  // cut off where that box clips, out of its card where it is painted. Text that runs into plain page or padding is not read.
-  const hid = v => v !== "visible";
-  const paints = cs => cs.backgroundColor !== "rgba(0, 0, 0, 0)" || cs.backgroundImage !== "none" || parseFloat(cs.borderLeftWidth) || parseFloat(cs.borderRightWidth);
+  // 2. text past an edge, each axis on its own. Sideways: its own box where it is painted (a background or a border),
+  // then the nearest box that clips it or is painted, else the screen; up and down: the nearest box that clips it. Cut
+  // off where that box clips, out of its box where it is painted; text that runs into plain page or padding is not read,
+  // nor a box that scrolls on that axis (the screenshot tracks show the rest when scrolled).
+  const hid = v => v === "hidden" || v === "clip", rolls = v => v === "auto" || v === "scroll";
+  const paints = cs => cs.display !== "inline" && (cs.backgroundColor !== "rgba(0, 0, 0, 0)" || cs.backgroundImage !== "none"
+    || parseFloat(cs.borderLeftWidth) || parseFloat(cs.borderRightWidth));
   for (const e of all) { const texts = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()); if (!texts.length) continue;
-    let edge = null, cut = false, scrolls = false;
+    // a label placed on purpose (absolute: a tag that hangs off its card, a stop's name beside its dot) is read
+    // against its own box, a box that clips it and the screen only
+    const placed = /absolute|fixed/.test(getComputedStyle(e).position), edges = [];
+    let x = true;
     for (let p = e; p && p !== document.documentElement; p = p.parentElement) { const cs = getComputedStyle(p);
-      // a box that scrolls (the screenshot tracks) shows the rest when scrolled
-      if (/auto|scroll/.test(cs.overflowX + cs.overflowY)) { scrolls = true; break; }
-      if (hid(cs.overflowX) || hid(cs.overflowY)) { edge = p; cut = true; break; }
-      // a label placed on purpose (absolute: a tag that hangs off its card, a stop's name beside its dot) is read
-      // against a box that clips it and the screen only
-      if (p !== e && paints(cs) && !/absolute|fixed/.test(getComputedStyle(e).position)) { edge = p; break; } }
-    if (scrolls || (!cut && w < floor)) continue;
-    let L = 0, R = w, T = -1e9, B = 1e9;
-    if (edge) { const r = edge.getBoundingClientRect(), cs = getComputedStyle(edge);
-      L = r.left + parseFloat(cs.borderLeftWidth); R = r.right - parseFloat(cs.borderRightWidth);
-      if (cut) { T = r.top + parseFloat(cs.borderTopWidth); B = r.bottom - parseFloat(cs.borderBottomWidth); } }
-    // up and down only where the box clips, with a quarter of the type's size to spare: a line's box is taller than its
-    // letters, so a tight heading is not cut
+      if (cs.display === "contents") continue;
+      if (rolls(cs.overflowX)) { x = false; break; }
+      if (hid(cs.overflowX)) { edges.push({ box:p, x:true, cut:true }); x = false; break; }
+      if (paints(cs) && (p === e || !placed)) { edges.push({ box:p, x:true }); if (p !== e) { x = false; break; } } }
+    if (x) edges.push({ box:null, x:true });
+    for (let p = e; p && p !== document.documentElement; p = p.parentElement) { const cs = getComputedStyle(p);
+      if (cs.display === "contents") continue;
+      if (rolls(cs.overflowY)) break;
+      if (hid(cs.overflowY)) { edges.push({ box:p, x:false, cut:true }); break; } }
+    // a quarter of the type's size to spare up and down: a line's box is taller than its letters, so a tight heading is not cut
     const em = parseFloat(getComputedStyle(e).fontSize) / 4;
-    const past = texts.some(n => { const g = document.createRange(); g.selectNodeContents(n);
-      return [...g.getClientRects()].some(r => r.width > 0.5 && (r.right > R + 1 || r.left < L - 1 || r.bottom > B + em || r.top < T - em)); });
-    if (past) out.add(`${cut ? "text cut off" : "text out of its box"}: ${path(e)}`); }
+    const rects = texts.flatMap(n => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()].filter(r => r.width > 0.5); });
+    for (const { box, x, cut } of edges) { if (!cut && w < floor) continue;
+      const r = box ? box.getBoundingClientRect() : { left:0, right:w }, cs = box ? getComputedStyle(box) : null, b = s => cs ? parseFloat(cs[s]) : 0;
+      const past = x ? rects.some(t => t.right > r.right - b("borderRightWidth") + 1 || t.left < r.left + b("borderLeftWidth") - 1)
+        : rects.some(t => t.bottom > r.bottom - b("borderBottomWidth") + em || t.top < r.top + b("borderTopWidth") - em);
+      if (past) out.add(`${cut ? "text cut off" : "text out of its box"}: ${path(e)}`); } }
   // 3. a short label (40 characters at most: a card that is a button is not one) broken onto two lines
   const lines = e => { const rs = [];
     const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n; (n = tw.nextNode());) {
@@ -163,9 +174,9 @@ const sweep = async (w, floor) => {
     return k; };
   const LABELS = "button, .btn, .chip, .chips > li, .hchips > *, nav a, .topbar a, .sbtn";
   if (w >= floor) for (const e of all) if (e.matches(LABELS) && e.textContent.trim().length <= 40 && lines(e) > 1) out.add(`label on two lines: ${path(e)}`);
-  // 4. overlaps inside a bar or a button group
+  // 4. overlaps inside a bar or a button group (a crowded look below FLOOR stays)
   const GROUPS = ".topbar, nav.top, .ctas, .chips, .hchips";
-  for (const g of document.querySelectorAll(GROUPS)) { if (!shown(g)) continue;
+  if (w >= floor) for (const g of document.querySelectorAll(GROUPS)) { if (!shown(g)) continue;
     const items = [...g.querySelectorAll("a, button, li, .nm, img")].filter(e => shown(e) && !sr(e));
     const top = items.filter(e => !items.some(o => o !== e && o.contains(e)));
     for (let i = 0; i < top.length; i++) for (let j = i + 1; j < top.length; j++) {
