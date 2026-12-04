@@ -38,6 +38,9 @@ words run together (`LinkedInGitH`) is a group measured as one box; `--items` sp
   there; a first-screen capture is taken without scrolling. A capture that leaves the screen (every `--full` piece,
   an `--el` larger than the screen) enlarges the view while it is taken, so a part that watches the scroll (Cartoon's
   bar) may show its scrolled state there.
+- In a long run (many pages, `--full`) a large piece (Cartoon's TV at 1440) is sometimes painted tiled or cut off;
+  capture that page alone again before blaming a change. Images are named after the page's folder (`_site-index`,
+  `es-index`), so a copy of `_site/` elsewhere gives other names. Live text (the pill's clock) differs between runs.
 - The stretch check sees `<img>` only: a CSS background or mask image is not measured.
 - A class name reused across sections, or a top-level `const top` (clashes with `window.top`), breaks a page silently.
 
