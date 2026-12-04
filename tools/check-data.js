@@ -310,7 +310,7 @@ JSON.stringify(caseCopy).replace(/\{(\w+)\}/g, (m, k) => { if (!["name", "commit
 // computed values, for review (their formats: tests/calc.test.js)
 if (process.argv.includes("--calc")) {
   const day = now.toISOString().slice(0, 10), years = C.careerYears(data, now), android = C.androidYears(data, now);
-  console.log(`Computed against ${day}\n\ncareer: ${years}+ years (client work) · android: ${android}+ years (every place)`);
+  console.log(`Computed against ${day}\n\ncareer: ${years}+ years (client work) · android: ${android}+ years (the Android SDK skill)`);
   console.log("\nepisodes and lengths");
   for (const w of C.episodes(data)) console.log(`  Episode ${C.episode(data, w.id)} · ${w.name.padEnd(22)} ${C.lapse(w.start, w.end, now).padEnd(16)} ${C.range(w.start, w.end)}  ·  ${C.range(w.start, w.end, "es")}`);
   for (const [id, e] of Object.entries(data.employers)) console.log(`  ${e.name} · ${C.fill((e.note.en || e.note).split("**").join(""), { lapse: C.lapse(e.start, e.end, now) }).replace(/\{places\}/g, () => { try { return placesWord(data, id); } catch (x) { return "{places}"; } })}  (${C.range(e.start, e.end)})`);

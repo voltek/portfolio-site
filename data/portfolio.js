@@ -7,7 +7,7 @@
 // · Texts are { en, es }: an English text written or changed brings its Spanish in the same change, also where only the
 //   site shows it (English today, Spanish planned). A plain string is a site text whose Spanish is still to write;
 //   es: null = Spanish still to approve (check-data lists them).
-// · **…** marks the words a page highlights. {careerYears} (client work), {androidYears} (every place), {lapse}, {pinDate} and {updated} are filled
+// · **…** marks the words a page highlights. {careerYears} (client work), {androidYears} (the Android SDK skill), {lapse}, {pinDate} and {updated} are filled
 //   (lib/calc.js); never write a length, a number of years or an episode number by hand.
 // · Approved copy only: a text enters main with Alan's yes on its delivery note (tools/copy.js lists it EN beside ES).
 (function (root, data) {
