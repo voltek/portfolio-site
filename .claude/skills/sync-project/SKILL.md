@@ -22,8 +22,8 @@ worth saying, and moves the pin. Stop where a step says so; nothing reaches `dat
    - it exists and is switched on at HEAD (a workflow enabled, a rule enforced), never planned;
    - Alan can defend it in an interview: say what it is, why, and what it cost.
    Note beside each one the nuance that keeps it honest (what it does not cover).
-5. **Update the truth, private repo:** the project's section in `FACTS.md`, its section in `case-inventory.md`,
-   and the ledger (new rows, new sources, dead rows deleted). Then grep `FACTS.md` for the project's name outside its
+5. **Update the truth, private repo:** the project's section in `FACTS.md` (its gaps and the nuances that keep
+   each claim honest included) and the ledger (new rows, new sources, dead rows deleted). Then grep `FACTS.md` for the project's name outside its
    section: a line there that describes the repo moves into the section, so each fact keeps one home.
 6. **Stop: copy.** In the reply, one table of every text that changes: data path · current · proposed (EN and ES) ·
    source. Say where Alan's own framing holds or not. Wait for his answer on each row; ask him for anything only he
