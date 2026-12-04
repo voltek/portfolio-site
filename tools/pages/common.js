@@ -56,7 +56,8 @@ const calc = {
   // a skill's length on the pages (C.skillLength: "7+ yrs" or nothing); marked while a place that adds years still runs
   len: (ctx, i) => {
     const s = ctx.data.skills[i], v = C.skillLength(s, ctx.data, ctx.now, ctx.lang);
-    const live = s.len !== false && s.at.some(r => typeof r === "object" ? !r.part && r.end === undefined && open(ctx.data, r.id) : open(ctx.data, r));
+    const emp = r => { const w = ctx.data.work.find(x => x.id === (r.id || r)); return w && w.employer && ctx.data.employers[w.employer].end == null; };
+    const live = s.len !== false && s.at.some(r => typeof r === "object" ? !r.part && r.end === undefined && open(ctx.data, r.id) : open(ctx.data, r) || (s.span && emp(r)));
     return live ? `<span data-calc="skill-len" data-i="${i}">${v}</span>` : v;
   },
   // a place's years, short ("’20–26"), for the place matrix's column heads and key line

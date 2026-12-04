@@ -68,6 +68,10 @@ test("androidYears: the span:true skill's first place to its last, bench and gap
   assert.equal(C.differ({ androidYears: 11, careerYears: 9 }), true);
   // the skill's own length is the same span
   assert.equal(C.skillLength(open.skills[0], open, NOW), "11+ yrs");
+  // and its "when" is one run, even across a gap of a year or more
+  assert.equal(C.skillSpan(open.skills[0], open, NOW), "since 2015 · 11+ yrs");
+  // without both numbers, [[…]] keeps its words
+  assert.equal(C.differ({}), true);
   assert.throws(() => C.androidYears({ work: [], employers: {}, skills: [] }, NOW));
 });
 

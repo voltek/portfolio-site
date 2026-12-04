@@ -68,7 +68,7 @@ const tokens = (t, where, lapse = false) => {
     if (left) err(`${where}: unknown template ${left.join(" ")}`);
     const open = (s.match(/\[\[/g) || []).length;
     if (open !== (s.match(/\]\]/g) || []).length || /\[\[[^\]]*\[\[/.test(s)) err(`${where}: [[…]] not closed, or nested`);
-    if (open && !/\{careerYears\}/.test(s) && !/\[\[[^\]]*\{careerYears\}[^\]]*\]\]/.test(s)) err(`${where}: [[…]] drops words beside {careerYears}; this text has none`);
+    for (const [, x] of s.matchAll(/\[\[(.*?)\]\]/g)) if (!/\{careerYears\}/.test(x)) err(`${where}: [[…]] holds the words beside {careerYears}; this one has none: "${x}"`);
     if (/\b\d+(\.\d)?\+? (years?|months?|yrs?)\b/.test(s.replace(TOKEN, ""))) warn(`${where}: looks like a length written by hand: "${s}"`);
   }
 };
@@ -173,6 +173,14 @@ const LEVELS = Object.keys(data.copy.skills.levels).filter(l => l !== "legacy" &
 // every row with skills has its label, on the pages and on the CV
 for (const k of new Set(data.skills.map(s => s.legacy ? "legacy" : s.ai ? "ai" : s.level)))
   if (!data.copy.skills.levels[k] || !cv.levels[k]) err(`skills: the "${k}" row has no label in copy.skills.levels or cv.levels`);
+const spans = data.skills.filter(s => s.span !== undefined);
+if (spans.length !== 1 || spans[0].span !== true) err("skills: exactly one skill takes span: true (Android SDK: it gives {androidYears})");
+else {
+  const sp = spans[0], ids = sp.at.map(r => typeof r === "string" ? r : r.id);
+  if (sp.at.some(r => typeof r !== "string")) err(`skills "${sp.name}": span: true takes plain place ids (a narrowed start or end would not count)`);
+  for (const w of data.work.filter(w => w.type === "job" && !ids.includes(w.id))) err(`skills "${sp.name}": span: true must list every job; "${w.id}" is missing, so {androidYears} could fall below {careerYears}`);
+  if (C.androidYears(data, now) < C.careerYears(data, now)) err("{androidYears} is below {careerYears} on the build day");
+}
 data.skills.forEach((s, i) => {
   const at = `skills.${s.name || i}`;
   if (!s.name) err(`skills[${i}]: missing name`); else if (names.has(s.name)) err(`${at}: duplicate`); else names.add(s.name);
