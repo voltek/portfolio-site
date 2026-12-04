@@ -11,6 +11,8 @@ const { printCv } = require("./cv.js");
 
 const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || "").split("=")[1];
 const now = arg("today") ? C.parse(arg("today")) : new Date();
+const pad = n => String(n).padStart(2, "0");
+const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 
 // 1) the checks before the build, each in its own process: a failure, or a check that could not run, stops the build
 const run = (file, stop, args = []) => {
@@ -98,12 +100,12 @@ const copy = (from, to = from) => fs.cpSync(path.join(root, from), path.join(out
 copy("tokens.css"); copy("lib/calc.js"); copy("src/live.js", "live.js"); copy("assets");
 fs.renameSync(path.join(out, "assets/favicon.ico"), path.join(out, "favicon.ico"));   // browsers ask the root for it
 
-// 4) for search engines: the sitemap lists the pages in both languages, each with its twin, robots.txt points to it
-const site = data.profile.links.site, pad = n => String(n).padStart(2, "0");
-const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+// 4) for search engines: the sitemap lists the pages in both languages, each with its twin, robots.txt points to it.
+//    No lastmod: a build-day stamp on every page would be wrong, and Google ignores a lastmod it cannot trust.
+const site = data.profile.links.site;
 fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LANGS.flatMap(l => PAGES.map(p => `  <url><loc>${pageUrl(site, p.file, l)}</loc><lastmod>${day}</lastmod>${[...LANGS, "x-default"].map(a =>
+${LANGS.flatMap(l => PAGES.map(p => `  <url><loc>${pageUrl(site, p.file, l)}</loc>${[...LANGS, "x-default"].map(a =>
   `\n    <xhtml:link rel="alternate" hreflang="${a}" href="${pageUrl(site, p.file, a === "x-default" ? "en" : a)}"/>`).join("")}\n  </url>`)).join("\n")}
 </urlset>
 `);
