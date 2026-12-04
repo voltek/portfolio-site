@@ -379,7 +379,7 @@
   .card.feat .head{grid-column:1;grid-row:1}
   .card.feat .bug{grid-column:1;grid-row:2;align-self:end;width:min(100%,170px);transform:rotate(-4deg)}
   .card.feat .bug svg{display:block;width:100%;height:auto}
-  .shots{grid-column:2;grid-row:1 / span 2;display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.6vw,18px)}
+  .shots{--gap:clamp(8px,1.6vw,18px);grid-column:2;grid-row:1 / span 2;display:flex;justify-content:center;align-items:center;gap:var(--gap)}
   /* phones are sized from the screen's height, so they always fit the TV */
   .shot{--h:calc(100cqh - 2 * clamp(18px,2.6vw,30px) - 34px);display:flex;flex-direction:column;align-items:center;gap:7px;width:calc(var(--h) * .41);transition:transform var(--t-slow) var(--pop)}
   .shot:nth-child(1){transform:rotate(-6deg) translateY(10px)} .shot:nth-child(3){transform:rotate(6deg) translateY(10px)}
@@ -387,7 +387,8 @@
   .shot:hover{transform:translateY(-6px)}
   .shot .frame-p{display:block;width:100%;aspect-ratio:9/20;background:var(--screen);border:4px solid var(--screen);border-radius:18px;padding:4px;box-shadow:var(--drop)}
   .shot img,.shot .empty{display:grid;place-items:center;width:100%;height:100%;border-radius:13px;object-fit:cover;object-position:top;background:var(--screen-empty);color:var(--muted);font-size:11px;text-align:center;padding:6px}
-  .shot .lbl{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:1px 8px;font-weight:800;font-size:12.5px;white-space:nowrap}
+  /* a label may hang past its shot by half the gap on each side, never onto the next label: wider than that, it breaks into lines */
+  .shot .lbl{max-width:calc(100% + var(--gap));background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:1px 8px;font-weight:800;font-size:12.5px;line-height:1.2;text-align:center}
   .shots-note{margin-top:12px;font-size:14px;color:var(--muted)}
 
   /* screenshot viewer */
@@ -643,7 +644,7 @@
     .card.feat .bug{display:none}
     .shots{grid-column:1;grid-row:auto;padding:4px 0 6px}
     .shot{width:27%} .shot:nth-child(2){width:31%}
-    .shot .lbl{white-space:normal;text-align:center;font-size:11.5px;line-height:1.2}
+    .shot .lbl{font-size:11.5px}
     .card .prop{grid-column:1;grid-row:auto;max-width:360px;justify-self:center;order:0}
     .card .head{order:-1}
     .card .what,.card .credits,.card .hl,.card .cardlinks,.card .road,.card .credline,.card .featline{order:1}

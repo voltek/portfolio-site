@@ -10,8 +10,8 @@
 //   --sweep         no images and no --width: one load per page and theme, then every width from 320 to 1920 px in
 //                   steps of 10, measured: anything past the screen's sides, text cut off by a box that clips it or out
 //                   of its card, a short label (button, chip, bar link) on two lines, pieces overlapping in a bar or a
-//                   button group. Prints each defect with the widths where it shows. Loads with reduced motion only:
-//                   errors that need the animations are --check's.
+//                   button group, labels under the case shots overlapping. Prints each defect with the widths where it
+//                   shows. Loads with reduced motion only: errors that need the animations are --check's.
 // Every page is first loaded with its animations on, on a 2x screen, for JavaScript errors, failed requests, sideways
 // overflow and, from 360 px up, images stretched past their pixels (blurry); the images are taken at 1x with reduced motion, so they are
 // settled. Exit 1 if anything was found.
@@ -174,15 +174,16 @@ const sweep = async (w, floor) => {
     return k; };
   const LABELS = "button, .btn, .chip, .chips > li, .hchips > *, nav a, .topbar a, .sbtn";
   if (w >= floor) for (const e of all) if (e.matches(LABELS) && e.textContent.trim().length <= 40 && lines(e) > 1) out.add(`label on two lines: ${path(e)}`);
-  // 4. overlaps inside a bar or a button group (a crowded look below FLOOR stays)
-  const GROUPS = ".topbar, nav.top, .ctas, .chips, .hchips";
-  if (w >= floor) for (const g of document.querySelectorAll(GROUPS)) { if (!shown(g)) continue;
-    const items = [...g.querySelectorAll("a, button, li, .nm, img")].filter(e => shown(e) && !sr(e));
+  // 4. overlaps inside a bar or a button group, and between the labels that hang under the case shots (a crowded look
+  // below FLOOR stays). A tilted label's box is wider than the label: 3 px of it may meet the next one
+  const GROUPS = [[".topbar, nav.top, .ctas, .chips, .hchips", "a, button, li, .nm, img", 1], [".shots", ".lbl", 3]];
+  if (w >= floor) for (const [groups, pieces, slack] of GROUPS) for (const g of document.querySelectorAll(groups)) { if (!shown(g)) continue;
+    const items = [...g.querySelectorAll(pieces)].filter(e => shown(e) && !sr(e));
     const top = items.filter(e => !items.some(o => o !== e && o.contains(e)));
     for (let i = 0; i < top.length; i++) for (let j = i + 1; j < top.length; j++) {
       const a = top[i].getBoundingClientRect(), b = top[j].getBoundingClientRect();
-      if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1)
-        out.add(`overlap in ${name(g)}: ${name(top[i])} × ${name(top[j])}`); } }
+      if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > slack && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > slack)
+        out.add(`overlap in ${name(g)}: ${path(top[i])} × ${path(top[j])}`); } }
   return [...out];
 };
 
