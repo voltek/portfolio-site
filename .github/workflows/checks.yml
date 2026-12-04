@@ -49,7 +49,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node tools/check-links.js
-      - name: Pages in a browser (JS errors, failed loads, sideways overflow, blurry images)
+      - name: Pages in a browser (JS errors, failed loads, sideways overflow, blurry images, every width)
         # 404.html loads from the root, as Pages serves it at any address: it is checked served, at a missing address in
         # each language; every other page as a file
         run: |
@@ -57,6 +57,9 @@ jobs:
           for i in $(seq 50); do curl -s -o /dev/null localhost:8080/ && break; sleep 0.2; done
           node .claude/skills/screenshots/shots.js $(ls _site/*.html | grep -v '/404\.html$') _site/es/*.html --check --width=320,390,1440 --theme=light,dark
           node .claude/skills/screenshots/shots.js http://localhost:8080/missing http://localhost:8080/es/missing --missing --check --width=320,390,1440 --theme=light,dark
+          # every width from 320 to 1920 px: past the sides, text cut off, labels on two lines, overlaps
+          node .claude/skills/screenshots/shots.js $(ls _site/*.html | grep -v '/404\.html$') _site/es/*.html --sweep
+          node .claude/skills/screenshots/shots.js http://localhost:8080/missing http://localhost:8080/es/missing --missing --sweep
       - name: A year ahead (the numbers that grow with the date still fit and read)
         run: |
           ahead=$(date -u -d '+1 year' +%F)
