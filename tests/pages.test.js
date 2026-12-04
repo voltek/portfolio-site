@@ -82,3 +82,16 @@ test("404.html", () => {
   assert.deepEqual(rel, [], "addresses that do not start at the root");
   assert.ok(!/url\(['"]?(?!\/|data:|#)/.test(html), "a CSS url() that does not start at the root");
 });
+
+// tools/build.js strips the source comments; data scripts (JSON-LD, calc-data), <pre> and <textarea> keep theirs
+test("no page ships a source comment", () => {
+  for (const p of [...pages, "404.html"]) {
+    const html = fs.readFileSync(path.join(site, p), "utf8")
+      .replace(/<(pre|textarea)\b[\s\S]*?<\/\1>|<script\b[^>]*\stype=["']?(?!module|text\/javascript)[^>]*>[\s\S]*?<\/script>/gi, "");
+    assert.ok(!html.includes("<!--"), `${p}: an HTML comment`);
+    for (const [, body] of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/gi)) {
+      assert.ok(!body.includes("/*"), `${p}: a CSS or JS block comment`);
+      assert.ok(!/^[ \t]*\/\//m.test(body), `${p}: a whole-line // comment`);
+    }
+  }
+});
