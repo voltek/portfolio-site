@@ -89,11 +89,12 @@ const matrix = data => {
   return { jobs, builds, places, state, say };
 };
 
-// A text from the data as HTML: escaped, highlighted, its templates filled. `id` is the entry {lapse} refers to,
-// `pin` and `updated` feed {pinDate} and {updated} (facts, never recomputed).
+// A text from the data as HTML: escaped, highlighted, its templates filled. `id` is the entry {lapse} refers to
+// and whose places {places} counts in words; `pin` and `updated` feed {pinDate} and {updated} (facts, never recomputed).
 const text = (ctx, s, { id, pin, updated, tag } = {}) => md(esc(s), tag)
   .replace(/\{careerYears\}/g, () => calc.career(ctx))
   .replace(/\{lapse\}/g, () => calc.lapse(ctx, id))
+  .replace(/\{places\}/g, () => tr(ctx.data.copy.experience.count[ctx.data.work.filter(w => w.employer === id).length]))
   .replace(/\{(pinDate|updated)\}/g, m => C.fill(m, { pin, updated, lang: ctx.lang }));
 
 // What live.js needs to recompute the marked values: places, employers and skills, without any copy.

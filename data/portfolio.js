@@ -60,13 +60,13 @@
   },
 
   // An employer behind several places, with its own dates (Globant ran past Openbank: bench until May 21, 2026).
-  // note: Quick, under the employer's name, above its places. kind: what the employer is, on its CV line.
+  // note: Quick, under the employer's name, above its places; {places} counts them in words (copy.experience.count). kind: what the employer is, on its CV line.
   employers: {
     globant: {
       name: "Globant", start: "2020-02", end: "2026-05-21",
       role: { en: "Senior Android Developer", es: "Senior Android Developer" },
       place: { en: "Mexico City", es: "Ciudad de México" }, // CV
-      note: { en: "**{lapse} in total**, across the two clients below", es: "**{lapse} en total**, entre los dos clientes de abajo" }
+      note: { en: "**{lapse} in total**, across the {places} clients below", es: "**{lapse} en total**, entre los {places} clientes de abajo" }
     },
     // its own agency work, then a full-time assignment to América Móvil (Claro Drive)
     ironbit: {
@@ -457,6 +457,8 @@
         credits: { studio: { en: "Studio", es: "Estudio" }, dates: { en: "Dates", es: "Fechas" }, total: { en: "Total", es: "Total" }, featuring: { en: "Featuring", es: "Con" } },
         nowKick: { en: "What I'm building now", es: "Lo que construyo ahora" } },
       kind: { project: { en: "Own build", es: "Proyecto propio" }, "in-progress": { en: "In progress", es: "En curso" }, completed: { en: "Completed", es: "Completado" } },
+      // {places} in an employer's note: how many places it has, in words
+      count: { 2: { en: "two", es: "dos" }, 3: { en: "three", es: "tres" }, 4: { en: "four", es: "cuatro" }, 5: { en: "five", es: "cinco" } },
       since: { en: "since", es: "desde" }, // Quick, Now building: "Own build · since Jul 2026"
       // the same box's kind: "Propio", as "Proyecto" is already its heading, "Proyecto actual" (Alan)
       nowKind: { en: "Own build", es: "Propio" },
