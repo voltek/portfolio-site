@@ -11,7 +11,7 @@ Portfolio of Alan Hernández (Senior Android Developer) for technical recruiters
   build prints from `src/cv.html` with `tools/cv.js` (`--check` reads them back; `--phone --full-name` makes the ones Alan sends).
 
 ```sh
-node tools/build.js        # runs tools/check-data.js and check-copies.js first, then src/ + data → _site/
+node tools/build.js        # runs tools/check-data.js, check-copies.js and check-colors.js first, then src/ + data → _site/
 node --test "tests/*.test.js"   # after the build
 node tools/serve.js        # http://localhost:8080/  (--port=N)
 node tools/browsers.js     # Firefox + WebKit pass (Playwright, local only): before delivering interaction, theme or motion

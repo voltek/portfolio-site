@@ -115,6 +115,7 @@ flowchart LR
 |---|---|---|---|
 | **Data** | [`check-data.js`](tools/check-data.js) | Before every build, and in CI | Broken ids, invalid dates, a text without its Spanish, a change in the count of English-only texts, a pin without a date, a screen that does not exist |
 | **Copies** | [`check-copies.js`](tools/check-copies.js) | Before every build, and in CI | A line of 40+ characters copied into two page templates (or from a partial into a page) instead of shared from `src/partials/`, outside a short list of deliberate copies |
+| **Colors** | [`check-colors.js`](tools/check-colors.js) | Before every build, and in CI | A literal color (`#hex`, `rgb()`, `hsl()`) in a page's or partial's CSS instead of a named token |
 | **Build** | [`build.js`](tools/build.js) | Locally, and in CI | Any local link or image that does not exist in the built site |
 | **GitHub links** | [`check-links.js`](tools/check-links.js) | In CI | A code link to a file or folder missing at its pinned commit, lines past the end of the file, a missing commit, issue, pull request or repo |
 | **Tests** | [`tests/`](tests) (`node --test`) | Locally, and in CI | A wrong length, year, range or episode from `lib/calc.js` at a fixed day; a built page without its language, title, description, favicon or share image, its Spanish twin or its `hreflang` alternates; an English text of `data/` on a Spanish page; or showing `NaN`, `undefined` or `{{` |
