@@ -26,7 +26,8 @@
   .theme:hover{border-color:var(--go)}
   .theme svg{width:18px;height:18px}
   /* the same page in the other language: the theme's circle, holding the other language's code */
-  .theme.lang{font-weight:800;font-size:13px;letter-spacing:.04em;text-decoration:none}
+  /* a block that centers its one line, trimmed to the capitals: the code sits in the circle's middle, not the font's line box */
+  .theme.lang{display:inline-block;text-align:center;align-content:center;text-box:trim-both cap alphabetic;font-weight:800;font-size:13px;letter-spacing:.04em;text-decoration:none}
   /* a tap answers at once: no wait to tell it from a double-tap zoom, and quick taps are each a tap */
   .topbar a,.topbar button{touch-action:manipulation}
   /* when the sections don't fit the bar, they sit behind a menu button; the script measures the bar and sets .compact,
