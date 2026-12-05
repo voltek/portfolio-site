@@ -3,8 +3,6 @@ name: Alan Hernández — Portfolio
 description: Rules shared by Quick, Cartoon and every page of Quick's world. Each world's palette, faces and material live in its surface brief; the tokens live in tokens.css.
 ---
 
-<!-- The bento / glass / Aurum-Aqua system is an anti-reference (its old DESIGN.md: private commit df28821). -->
-
 # Design System: Alan Hernández — Portfolio
 
 ## Overview
@@ -94,6 +92,6 @@ Material and depth belong to each world; their shadows are tokens too. Colored g
 
 ### Don't:
 - **Don't** write a literal color, shadow or duration in a page or partial for an interface role; add or reuse a token.
-- **Don't** inherit the retired bento grid, glass panes, aurora field or Aurum/Aqua gradients.
+- **Don't** use the bento grid, glass panes, aurora field or Aurum/Aqua gradients.
 - **Don't** use gradient text, or ornament that carries no meaning in the chosen world.
 - **Don't** add hover effects to non-interactive elements.

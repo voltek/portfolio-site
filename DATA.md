@@ -1,8 +1,9 @@
 # DATA.md — how to change the portfolio
 
-Every page and both CVs draw `data/portfolio.js`: a change is an edit there and nowhere else. Lengths, years, episode
-numbers and "Now building" are computed (`lib/calc.js`); never type them. After any edit, `node tools/build.js` (it runs
-`check-data.js` first); `node tools/check-data.js --calc` prints every computed value to review.
+Every page and both CVs draw `data/portfolio.js`, and each case page also its `data/cases/<page>.js`: a change is an
+edit there and nowhere else. Lengths, years, episode numbers and "Now building" are computed (`lib/calc.js`); never
+type them. After any edit, `node tools/build.js` (it runs `check-data.js` first); `node tools/check-data.js --calc`
+prints every computed value to review.
 
 Alan asks for a change in his own words ("I started at X", "ModernNotes is done"), never by field. Each recipe's
 **Ask Alan** line lists what to get from him before editing; what a public repo already shows, read there instead.
@@ -163,4 +164,4 @@ The `new-case-study` skill runs the whole flow (truth, copy, landings); this is 
    `kind` (`blocks`, `waits`, `guides`: copy.case.harness) and its files,
    and `next` draws its `roadmap` (status `designed` = an approved mockup) and `learningPath`.
 7. "Next case" goes from the newest project with a case study to the oldest, then back to the newest.
-8. Check the page (`.claude/rules/design.md`): Lighthouse, impeccable `audit`, `polish` and the finish review.
+8. Finish it as `.claude/rules/design.md` → *The finish* says.

@@ -7,8 +7,7 @@ description: Close a portfolio work session - check that no public branch or PR 
 
 Finished blocks were already delivered (`deliver-change`); the notes record what is left. Write each file once. The
 handoff is already in context (the SessionStart hook injected it): never re-read it, and never read a whole
-`DECISIONS.md`, `FACTS.md` or anything in `_private/archive/`. Stage files by name, never scratch or temp copies; end
-every commit message with the attribution lines from the system reminder.
+`DECISIONS.md`, `FACTS.md` or anything in `_private/archive/`. Stage files by name, never scratch or temp copies.
 
 1. **Filter.** Keep only what the site, the CV or the way of working depends on. Side topics (personal tooling,
    security setup, accounts) were answered in chat and go nowhere. Anything reusable found this session (a shared
@@ -23,7 +22,8 @@ every commit message with the attribution lines from the system reminder.
    *Next session*: the concrete block, numbered steps, a "Done when:" line and "Model: Opus | Sonnet" with one reason.
    It includes what step 2 left open (a branch or PR not merged, a finding waiting for Alan). State only
    (`.claude/rules/harness.md`): finished items disappear, nothing is marked done.
-4. **Standing changes only** (skip if none): grep the heading in `DECISIONS.md` / `FACTS.md`, read that range, edit.
+4. **Standing changes only** (skip if none): grep the heading in `DECISIONS.md` / `FACTS.md`, read that range, edit;
+   a new `DECISIONS.md` line passes `.claude/rules/harness.md` → *A `DECISIONS.md` line earns its place*.
    Present tense, "(Alan)" when he decided; a replaced decision is overwritten and the commit says what changed. A
    plan for a later phase goes to `_private/phases/phase-N.md`.
 5. **Private repo**, one call: `git -C _private status --short`, then commit with subject `Session <id>: <summary>`,
