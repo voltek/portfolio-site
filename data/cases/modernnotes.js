@@ -10,7 +10,7 @@
 //   that say something the page has not said yet (DECISIONS.md → Case page rules).
 module.exports = {
   id: "mn",
-  pin: { commit: "f25f38c", date: "2026-12-04" },
+  pin: { commit: "e2af60b", date: "2026-12-05" },
   roots: {
     repo: "",
     main: "app/src/main/java/com/example/modernnotes/",

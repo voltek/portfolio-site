@@ -174,7 +174,7 @@
       ],
       stack: ["Kotlin", "Compose", "Coroutines", "Flow", "Hilt", "Room", "DataStore", "Retrofit", "MVVM", "Clean Architecture", "JUnit", "MockK"],
       links: { repo: "https://github.com/voltek/ModernNotes", caseStudy: "modernnotes.html" },
-      pin: { date: "2026-12-04", commit: "f25f38c" }, // the case file's pin; tools/repo-changes.js reads it here
+      pin: { date: "2026-12-05", commit: "e2af60b" }, // the case file's pin; tools/repo-changes.js reads it here
       // on: where each screen appears ("quick", "cartoon", "case"). No screens = the designed empty state.
       shots: [
         { src: "assets/projects/modernnotes/home.png", label: { en: "Home", es: "Inicio" }, alt: { en: "ModernNotes list screen titled My notes, with two notes and a sort menu set to Date descending", es: "Pantalla de lista de ModernNotes titulada My notes, con dos notas y un menú de orden en Date descending" }, on: ["case"] },
