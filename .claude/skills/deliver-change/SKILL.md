@@ -1,6 +1,6 @@
 ---
 name: deliver-change
-description: Deliver a finished block of work to the public repo - review the branch with /code-review at the level its diff needs, fix what the review confirms, send Alan a short note; on his yes open the PR and wait for the checks; on a second yes merge, then go on to the next block or run close-session. Use whenever a block is done (UI work after Alan's visual review and the finish checks), at any point in the session, not only at its close.
+description: Deliver a finished block of work to the public repo - review the branch with /code-review at the level its diff needs, fix what the review confirms, send Alan a short note; on his yes open the PR and wait for the checks; on a second yes merge, then go on to the next block or run close-session. Use whenever a block is done (UI work after Alan's visual review, and the finish when it applies), at any point in the session, not only at its close.
 ---
 
 # Deliver a change
@@ -11,9 +11,9 @@ large one is its own session.
 1. **Branch and commit.** Never on `main`: create `{type}/{kebab-name}` with its final type (renaming a branch on
    GitHub closes its PR). Commit as `CLAUDE.md` says, staging files by name (never scratch or temp copies), and push
    whenever useful: pushing needs no yes.
-2. **Before the review.** UI changes were checked in the `screenshots` mode that fits (its table). Finished visual
-   work in `src/`, `tokens.css` or `assets/` went through `.claude/rules/design.md`'s finish, the
-   `impeccable-finish-reviewer` agent included; if it did not, the note says why. `node tools/build.js`,
+2. **Before the review.** UI changes were checked in the `screenshots` mode that fits (its table). A new page or a
+   redesigned section went through `.claude/rules/design.md`'s finish, the `impeccable-finish-reviewer` agent
+   included; if it did not, the note says why. `node tools/build.js`,
    `node --test "tests/*.test.js"`, `node tools/check-repo.js`, `node tools/check-links.js` and `cv.js --check` pass
    locally, and `shots.js --check` on the built pages after UI changes, so the PR's checks should need no file change
    (title, body and branch format are checked in CI only).

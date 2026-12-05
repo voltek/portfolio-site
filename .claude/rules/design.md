@@ -17,11 +17,11 @@ paths:
 - Shared pieces of either world live in `src/partials/`: include them, never copy or rebuild them.
 - A page's `body` (not only `html`) carries background, color and the 16 px base: the artifact viewer wraps pages in
   its own `body`.
-- **The finish, in this order**, for a new page or a redesigned section: build it and check it in `screenshots`
+- **The finish, in this order**, only for a new page or a redesigned section: build it and check it in `screenshots`
   quick mode; Alan looks at it and asks for changes until he has none; only then `polish` (if needed), impeccable `audit`
   with the detector, the `impeccable-finish-reviewer` agent and Lighthouse mobile and desktop (skill `screenshots`),
   showing him again any fix that changes what he saw; then `deliver-change`. Report scores and findings,
-  also what was not fixed.
+  also what was not fixed. Any other UI change stops at `screenshots` quick mode and Alan's look.
 
 ## Deciding visual options with Alan
 

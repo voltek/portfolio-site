@@ -7,8 +7,7 @@ description: Close a portfolio work session - check that no public branch or PR 
 
 Finished blocks were already delivered (`deliver-change`); the notes record what is left. Write each file once. The
 handoff is already in context (the SessionStart hook injected it): never re-read it, and never read a whole
-`DECISIONS.md`, `FACTS.md` or anything in `_private/archive/`. Stage files by name, never scratch or temp copies; end
-every commit message with the attribution lines from the system reminder.
+`DECISIONS.md`, `FACTS.md` or anything in `_private/archive/`. Stage files by name, never scratch or temp copies.
 
 1. **Filter.** Keep only what the site, the CV or the way of working depends on. Side topics (personal tooling,
    security setup, accounts) were answered in chat and go nowhere. Anything reusable found this session (a shared
