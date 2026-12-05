@@ -1,6 +1,6 @@
 // Builds the site into _site/ (gitignored): checks the data, fills each page template in src/ from data/portfolio.js
 // with its renderer in tools/pages/, and copies what the pages load. Plain Node, no npm dependencies.
-// Runs locally to preview and in the phase 10 Action, which deploys _site/ to GitHub Pages.
+// Runs locally to preview and in .github/workflows/deploy.yml, which deploys _site/ to GitHub Pages.
 // Usage: node tools/build.js                    build against today
 //        node tools/build.js --today=2027-09-15  build as if it were another day
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
