@@ -20,6 +20,15 @@ node tools/browsers.js     # Firefox + WebKit pass (Playwright, local only): bef
 Recipes for data changes: `DATA.md`. Visual rules: `DESIGN.md`. Product truth: `PRODUCT.md`.
 Keep shell output short: pipe build, detector, Lighthouse and git output through `tail`/`grep` and report a summary.
 
+## When Alan asks for a change
+
+He asks in his own words, never by field. Route it, get what the recipe's **Ask Alan** line lists, then edit `data/`:
+
+- A job or project started, a project finished, a skill, screenshots, a video, a learning-path block: `DATA.md` →
+  its recipe.
+- A project's repo moved, or a re-pin: `sync-project <id>`. A new case study: `new-case-study <id>`.
+- A look or layout change: `impeccable`, seen with `screenshots`.
+
 ## `_private/` (private repo `voltek/portfolio-notes`, gitignored here)
 
 - `handoff/HANDOFF.md`: hot state, injected at session start; rewritten once, at the close (`close-session`). Where it
