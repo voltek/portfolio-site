@@ -39,7 +39,9 @@ large one is its own session.
      them, and git is the record: what is on `main` is approved.
 6. **On his yes**, which opens the PR (and approves the copy in the note):
    - `gh pr create --base main --title "<commit-style title>" --body-file <scratch file>`. The PR is squash-merged:
-     its title and body become the one commit on `main` (GitHub appends the branch commits' co-authors).
+     its title and body become the one commit on `main` (GitHub appends the branch commits' co-authors). An issue a
+     workflow opened (pins) is named `Refs #N`, never a closing keyword: its workflow closes it once it checks out
+     (Alan). A person's issue gets `Closes #N`.
    - `gh pr checks <n> --watch`; fix and push until they pass. A fix that would need his call under step 4 asks
      before it is pushed. A `BLOCKED` PR whose newest `checks` run on the head
      is `cancelled` (a push and a body edit raced) needs `gh run rerun <id>`, never `--admin`; a PR with no run at
