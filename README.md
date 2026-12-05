@@ -84,6 +84,7 @@ flowchart LR
 - **No number typed by hand.** "10+ years", "≈ 4.5 months", years per skill and episode numbers come from the dates,
   through [`lib/calc.js`](lib/calc.js). The build fills the pages with the values of its day, for search engines and
   readers without JavaScript; [`src/live.js`](src/live.js) recomputes them against the day someone reads the page.
+  A rebuild every Monday keeps the built values, the CV's included, at most a week old.
 - **One renderer per page.** [`tools/pages/`](tools/pages/) fills each template's `{{@key}}` slots; a case study's
   sections are optional, and one left out of its data file leaves the page and its bar.
 - **Every page in two languages.** The build draws each page in English at the root and in Spanish under `/es/`, at
@@ -106,7 +107,7 @@ flowchart LR
 | **Images** | WebP with `srcset`, made with Edge headless: nothing to install ([`tools/images.js`](tools/images.js)) |
 | **CV** | Printed to PDF by Edge or Chrome headless at every build ([`tools/cv.js`](tools/cv.js)) |
 | **Share images** | One for the landings and one per case study, in English and Spanish, drawn from the data by [`tools/og.js`](tools/og.js) |
-| **CI** | GitHub Actions: one required check on every pull request ([`checks.yml`](.github/workflows/checks.yml)) |
+| **CI** | GitHub Actions: one required check on every pull request ([`checks.yml`](.github/workflows/checks.yml)); the build and deploy to Pages on every push to `main` and every Monday ([`deploy.yml`](.github/workflows/deploy.yml)) |
 | **Hosting** | GitHub Pages under a custom domain: the domain is the only running cost |
 
 ## ✅ What checks it

@@ -1,0 +1,61 @@
+# Builds the site and publishes _site/ to GitHub Pages: on every push to main (only pull requests that passed `checks`
+# reach it), every Monday, and by hand from the Actions tab. The Monday run refreshes what a build freezes at its day:
+# the years in the CV PDFs and in the page descriptions (live.js updates the pages themselves in the browser). A failed
+# step publishes nothing and the last deploy stays live. Free: a public repo's Actions minutes and Pages cost nothing.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Mondays 06:00 UTC, 00:00 in Mexico City. GitHub turns a public repo's schedule off after 60 days without a push,
+    # and emails before it does: any push, or "Enable workflow" in the Actions tab, turns it back on
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false # a deploy under way finishes; the next one waits for it
+
+env:
+  TZ: America/Mexico_City # the build's "today" is Alan's day, as in a local build
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Data and build
+        run: node tools/build.js
+      - name: Tests (every built page)
+        run: node --test "tests/*.test.js"
+      - name: CV read back as an applicant tracker would (pdftotext)
+        run: |
+          command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null; }
+          node tools/cv.js --check
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write # publish to Pages
+      id-token: write # a one-time token that proves to Pages the files come from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
