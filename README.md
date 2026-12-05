@@ -120,6 +120,7 @@ flowchart LR
 | **Build** | [`build.js`](tools/build.js) | Locally, and in CI | Any local link or image that does not exist in the built site |
 | **GitHub links** | [`check-links.js`](tools/check-links.js) | In CI | A code link to a file or folder missing at its pinned commit, lines past the end of the file, a missing commit, issue, pull request or repo |
 | **Tests** | [`tests/`](tests) (`node --test`) | Locally, and in CI | A wrong length, year, range or episode from `lib/calc.js` at a fixed day; a built page without its language, title, description, favicon or share image, its Spanish twin or its `hreflang` alternates; an English text of `data/` on a Spanish page; or showing `NaN`, `undefined` or `{{` |
+| **Pins** | [`check-pins.js`](tools/check-pins.js) | At every deploy | A cited file or folder of a project's repo gone since its pin, or changed when the project is finished; one issue per project until it is synced, never a blocked deploy |
 | **Copy** | [`copy.js`](tools/copy.js) | Before a pull request | Every text the branch adds, changes or removes in `data/`, English beside Spanish, for my approval |
 | **Repo rules** | [`check-repo.js`](tools/check-repo.js) | In CI | A private or generated path tracked; a private value in the pull request; its title, body or branch out of format |
 | **Private values** | [`pre-push`](tools/git-hooks/pre-push) | Before every push, and in CI | A phone, salary or personal email in a commit; the patterns live outside this repo |

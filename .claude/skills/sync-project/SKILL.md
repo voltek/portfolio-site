@@ -1,6 +1,6 @@
 ---
 name: sync-project
-description: Bring the portfolio in line with a project's public repo after it changed, or take in a new project. Use when Alan says a repo moved (GameStack, ModernNotes, a future app), asks for a re-pin, or adds a project. Pass the project id from data/portfolio.js as the argument.
+description: Bring the portfolio in line with a project's public repo after it changed, or take in a new project. Use when Alan says a repo moved (GameStack, ModernNotes, a future app), asks for a re-pin, adds a project, or an issue "…moved past the pin" (tools/check-pins.js) is open; the next deploy closes it. Pass the project id from data/portfolio.js as the argument.
 ---
 
 # Sync a project with its repo
