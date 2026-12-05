@@ -4,6 +4,9 @@ Every page and both CVs draw `data/portfolio.js`: a change is an edit there and 
 numbers and "Now building" are computed (`lib/calc.js`); never type them. After any edit, `node tools/build.js` (it runs
 `check-data.js` first); `node tools/check-data.js --calc` prints every computed value to review.
 
+Alan asks for a change in his own words ("I started at X", "ModernNotes is done"), never by field. Each recipe's
+**Ask Alan** line lists what to get from him before editing; what a public repo already shows, read there instead.
+
 ## Rules that hold in every recipe
 
 - **Three highlights per card.** What does not fit goes to the CV.
@@ -21,10 +24,15 @@ numbers and "Now building" are computed (`lib/calc.js`); never type them. After 
 
 ## I finished a project
 
+**Ask Alan:** only whether the end is the repo's last commit; whether its case study needs a closing word is his call.
+
 In its `work` entry: `status: "completed"` and `end: "YYYY-MM-DD"` (the last commit). Nothing else: "Now building",
 its length and its skills' years follow.
 
 ## I started a project
+
+**Ask Alan:** the repo link (start, stack and screens come from it), what the app is in one line, and whether the
+project now in progress is completed. Draft the three highlights from the repo for his yes.
 
 1. Add a `work` entry at the end: `id` (two letters, unique), `type: "project"`, `status: "in-progress"`, `start`,
    `end: null`, `what`, three `highlights`, `stack`, `links.repo`, and `cartoon.title` + `cartoon.prop` for its episode (an
@@ -35,6 +43,10 @@ its length and its skills' years follow.
 
 ## New job
 
+**Ask Alan:** the start date; the company that hired him, his role and the client, if any; what the product is and
+his stack there; three highlights he can defend (until he has them, whether to wait); whether he stops looking for
+work (step 3).
+
 1. Add a `work` entry in date order with `type: "job"`, `start`, `end: null`, `studio`, `role` (or `employer` if it is a
    place under an employer listed in `employers`), `what`, three `highlights`, `stack`, `cartoon`. A place under an employer also needs `note`
    (what it is, with its name on Quick and the CV), and a new employer its dates, `role`, `place` and
@@ -43,6 +55,8 @@ its length and its skills' years follow.
 3. `profile.status` (open to work) does not change by itself: change it, with Alan's yes, if he stops looking.
 
 ## New app screenshots (or a new photo)
+
+**Ask Alan:** the PNGs, which screens they replace, and where each shows (Quick, Cartoon, the case).
 
 Pages never load the original (a raw PNG is ~450 KB, Quick's whole first load budget is ~300 KB); the build publishes
 only its WebP copies.
@@ -58,6 +72,9 @@ only its WebP copies.
 4. `check-data` warns if a copy is missing, stale or over its budget (`lib/images.js`).
 
 ## New demo video (case studies)
+
+**Ask Alan:** the raw recording (step 1 tells him how), or which flow to record if he wants the agent to drive the
+emulator.
 
 One short MP4 in the repo, never Git LFS (Pages does not serve it); the page loads it only on play. It goes in the case
 file's `video` (`data/cases/<page>.js`), in the middle of the screens strip.
@@ -91,6 +108,9 @@ the image's fingerprint, so a new image gets a new address and the apps that kee
 
 ## New skill
 
+**Ask Alan:** where he used it and how deep (what he built with it), then check it against `FACTS.md` → *What can be
+claimed* before choosing its `level`.
+
 1. Add it to `skills`, in its row by how often Android openings ask for it, with `name`, `level` (`core` · `strong` ·
    `familiar`), `at` (where it was used) and, if useful, a one-line `note`. `ai: true` sends it to the "AI-assisted
    development" row (strong, if the pages show it; its line, `copy.skills.levels.ai`, names the project behind it);
@@ -103,6 +123,8 @@ the image's fingerprint, so a new image gets a new address and the apps that kee
    only for Core (chips and matrix rows), and there only when client work alone gives a year or more (`node tools/check-data.js --calc` lists them).
 
 ## New block in the learning path (or a block changes status)
+
+**Ask Alan:** which block closed; its files, PRs and decision records come from the repo.
 
 The path changes only when a block closes, so it never announces what comes next inside a block.
 
