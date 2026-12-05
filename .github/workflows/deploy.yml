@@ -1,7 +1,8 @@
 # Builds the site and publishes _site/ to GitHub Pages: on every push to main (only pull requests that passed `checks`
 # reach it), every Monday, and by hand from the Actions tab. The Monday run refreshes what a build freezes at its day:
 # the years in the CV PDFs and in the page descriptions (live.js updates the pages themselves in the browser). A failed
-# step publishes nothing and the last deploy stays live. Free: a public repo's Actions minutes and Pages cost nothing.
+# step publishes nothing and the last deploy stays live. Beside the deploy, the pins job keeps one issue per project whose
+# repo moved past what the site cites (tools/check-pins.js); it never holds the deploy back. Free: a public repo's Actions minutes and Pages cost nothing.
 name: deploy
 
 on:
@@ -27,6 +28,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      pins: ${{ steps.pins.outputs.report }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,6 +45,14 @@ jobs:
         run: |
           command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null; }
           node tools/cv.js --check
+      - name: Pins (what the site cites, against each project's HEAD)
+        id: pins
+        continue-on-error: true # GitHub's API being slow never stops a deploy
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          report=$(node tools/check-pins.js --json)
+          echo "report=$report" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
@@ -60,3 +71,24 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  pins:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.pins != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write # open, update and close the "moved past the pin" issues
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: One issue per project with something to sync
+        env:
+          PINS: ${{ needs.build.outputs.pins }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/check-pins.js --issues="$PINS"
