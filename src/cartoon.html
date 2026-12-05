@@ -133,7 +133,8 @@
   .theme{flex:none;display:inline-grid;place-items:center;width:46px;height:46px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);transition:transform var(--t-quick),box-shadow var(--t-quick)}
   .theme svg{width:22px;height:22px}
   /* the same page in the other language: a button like the theme's, holding the other language's code */
-  .theme.lang{font-weight:800;font-size:16px;text-decoration:none}
+  /* a block that centers its one line, trimmed to the capitals: the code sits in the middle, not the font's line box */
+  .theme.lang{display:inline-block;text-align:center;align-content:center;text-box:trim-both cap alphabetic;font-weight:800;font-size:16px;text-decoration:none}
   .menu{display:none;height:46px;padding:0 14px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-weight:800;font-size:16px;align-items:center;gap:8px}
   .menu svg{width:18px;height:18px}
   /* the bar sheds in steps while it does not fit, measured by script as Quick's bar is (f1–f5, each keeps the ones
