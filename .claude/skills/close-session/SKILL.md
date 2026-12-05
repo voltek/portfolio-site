@@ -22,7 +22,8 @@ handoff is already in context (the SessionStart hook injected it): never re-read
    *Next session*: the concrete block, numbered steps, a "Done when:" line and "Model: Opus | Sonnet" with one reason.
    It includes what step 2 left open (a branch or PR not merged, a finding waiting for Alan). State only
    (`.claude/rules/harness.md`): finished items disappear, nothing is marked done.
-4. **Standing changes only** (skip if none): grep the heading in `DECISIONS.md` / `FACTS.md`, read that range, edit.
+4. **Standing changes only** (skip if none): grep the heading in `DECISIONS.md` / `FACTS.md`, read that range, edit;
+   a new `DECISIONS.md` line passes `.claude/rules/harness.md` → *A `DECISIONS.md` line earns its place*.
    Present tense, "(Alan)" when he decided; a replaced decision is overwritten and the commit says what changed. A
    plan for a later phase goes to `_private/phases/phase-N.md`.
 5. **Private repo**, one call: `git -C _private status --short`, then commit with subject `Session <id>: <summary>`,
