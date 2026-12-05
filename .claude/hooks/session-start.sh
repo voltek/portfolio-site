@@ -33,14 +33,15 @@ else
   # the backlog numbers its items 1, 2, 3: a "3a" means an item was squeezed in without renumbering
   lettered=$(grep -oE '^[[:space:]#*-]*[0-9]+[A-Za-z]+[.)]' "$priv/phases/backlog.md" 2>/dev/null | tr -d ' #*.)-' | tr '\n' ' ')
   [ -n "$lettered" ] && alerts+=("backlog.md numbers items with a letter (${lettered% }): renumber them, plain numbers only.")
+  dec="$priv/handoff/DECISIONS.md"
   for f in "$priv"/handoff/*.md "$priv"/phases/*.md; do  # sources/ grows with the content: not flagged
+    [ "$f" = "$dec" ] && continue  # its own, lower limit below
     [ -f "$f" ] && [ "$(size "$f")" -gt 30720 ] && alerts+=("$f is $(( $(size "$f") / 1024 )) KB (> 30 KB): prune or split it.")
   done
-  dec="$priv/handoff/DECISIONS.md"
   [ -f "$dec" ] && [ "$(size "$dec")" -gt 27648 ] &&
     alerts+=("DECISIONS.md is $(( $(size "$dec") / 1024 )) KB (> 27 KB): prune what the code or another doc already says.")
   # history markers (.claude/rules/harness.md, State only); FACTS.md tells the projects' history, so it is not scanned
-  hist=$(grep -nE '\b([Cc]omp|[Oo]ption|[Ff]orm|[Dd]esign|[Vv]ariant) [A-Z]\b|\(Alan, [0-9]{1,2}-[0-9]{2}|\(#[0-9]+\)|\b(replaced|renamed|moved from|no longer|used to|formerly)\b' \
+  hist=$(grep -nE '\b([Cc]omp|[Oo]ption|[Ff]orm|[Dd]esign|[Vv]ariant) [A-H]\b|\(Alan, [0-9]{1,2}-[0-9]{2}|\(#[0-9]+\)|\b([Rr]eplaced|[Rr]enamed|[Mm]oved from|[Nn]o longer|[Ff]ormerly)\b' \
     "$dec" "$handoff" "$priv"/phases/*.md 2>/dev/null | cut -d: -f1,2 | sed "s#^$priv/##" | head -5 | tr '\n' ' ')
   [ -n "$hist" ] && alerts+=("History in the notes (${hist% }): state only, the story lives in git (.claude/rules/harness.md).")
 fi

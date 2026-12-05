@@ -20,7 +20,7 @@ Everything in `CLAUDE.md`, rules, skills and the handoff is paid for in tokens e
   later-phase plans → `_private/phases/`.
 - **State only, no history**: these files say what is true now. When something changes, rewrite the line; never append
   "done", ✅ with a date, "replaced X", "moved from", "renamed", "as of", session names, comp or option letters
-  ("comp A"), request dates ("Alan, 11-27") or PR numbers. Finished work disappears; a superseded decision is
+  ("comp A"), request dates ("Alan, 11-27") or the numbers of merged PRs (an open one in the handoff is state). Finished work disappears; a superseded decision is
   overwritten. "(Alan)" may mark who decided; dates and the story live in git. The history of Alan's jobs and projects
   (`FACTS.md`) is content, not this.
   One exception: the handoff's header names the last close (date and session id), so the next session knows which
