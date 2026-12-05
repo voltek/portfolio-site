@@ -6,7 +6,7 @@
 
 The portfolio of **Alan Hernández**, Senior Android Developer: a static site for two readers. Recruiters scan it
 in seconds; hiring managers audit it, following every claim into a case study and a public repo
-([`PRODUCT.md`](PRODUCT.md) § *Users*). Served at alanhernandez.dev.
+([`PRODUCT.md`](PRODUCT.md) § *Users*). Served at [alanhernandez.dev](https://alanhernandez.dev/).
 
 <table>
   <tr>
@@ -181,9 +181,7 @@ Built by **Alan Hernández** with Claude Code. A personal project; pull requests
 
 - **GitHub:** [@voltek](https://github.com/voltek)
 - **LinkedIn:** [alan-hernandez-voltek](https://www.linkedin.com/in/alan-hernandez-voltek/)
-<!-- Uncomment once the site is live; check whether it answers on the bare domain or on www.
 - **Portfolio:** [alanhernandez.dev](https://alanhernandez.dev/)
--->
 
 ## 📄 License
 
