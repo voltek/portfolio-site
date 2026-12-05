@@ -48,6 +48,7 @@ jobs:
       - name: Pins (what the site cites, against each project's HEAD)
         id: pins
         continue-on-error: true # GitHub's API being slow never stops a deploy
+        timeout-minutes: 2
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
