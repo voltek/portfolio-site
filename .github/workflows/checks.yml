@@ -11,6 +11,9 @@ on:
 permissions:
   contents: read
 
+env:
+  TZ: America/Mexico_City # the same day as deploy.yml builds, so what is checked is what ships
+
 concurrency:
   group: checks-${{ github.event.pull_request.number }}
   cancel-in-progress: true
