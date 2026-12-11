@@ -52,7 +52,11 @@ for (const page of pages) {
       assert.equal((links.find(l2 => l2.rel === "alternate" && l2.hreflang === a) || {}).href, urlOf(file, l), `no ${a} alternate`);
     assert.equal((metas.find(m => m.property === "og:locale") || {}).content, lang === "es" ? "es_MX" : "en_US", "og:locale");
     const twin = tags(html, "a").find(a => (a.class || "").split(/\s+/).includes("lang"));
-    assert.ok(twin && twin.hreflang === other && path.posix.normalize(path.posix.join(path.posix.dirname(page), twin.href)) === (other === "es" ? "es/" : "") + file, "the bar's language link does not go to the twin");
+    // a link to a folder ("es/", "../") lands on its index.html
+    const landsOn = href => { const to = new URL(href, `https://x/${page}`).pathname.slice(1); return to === "" || to.endsWith("/") ? to + "index.html" : to; };
+    assert.ok(twin && twin.hreflang === other && landsOn(twin.href) === (other === "es" ? "es/" : "") + file, "the bar's language link does not go to the twin");
+    // one address per page: a link to the home page names its folder, never index.html (Search Console lists /index.html apart)
+    assert.ok(!/\shref="(?![a-z]+:|\/\/)[^"]*index\.html/i.test(html), "a link names index.html: link to its folder instead");
     assert.ok((metas.find(m => m.name === "description") || {}).content, "no description");
     assert.ok(links.some(l => (l.rel || "").split(/\s+/).includes("icon") && l.href), "no favicon");
     const og = (metas.find(m => m.property === "og:image") || {}).content || "";
