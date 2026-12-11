@@ -58,7 +58,7 @@ module.exports = (cs, ctx) => {
   const STATUS = { completed: ["var(--done)", data.copy.experience.kind.completed], "in-progress": ["var(--wip)", data.copy.experience.kind["in-progress"]] };
   const lapse = w.end == null ? `<span data-calc="lapse" data-id="${w.id}">${C.lapse(w.start, w.end, ctx.now, ctx.lang)}</span>` : C.lapse(w.start, w.end, ctx.now, ctx.lang);
   const opening = `<div>
-    <a class="back" id="allwork" href="index.html#${esc(w.id)}">${I.back}${esc(cp.back)}</a>
+    <a class="back" id="allwork" href="./#${esc(w.id)}">${I.back}${esc(cp.back)}</a>
     <h1>${esc(w.name)}</h1>
     <div class="meta"><span class="chip"><i style="background:${STATUS[w.status][0]}" aria-hidden="true"></i>${esc(STATUS[w.status][1])}</span><span class="num">${C.range(w.start, w.end, ctx.lang)} · ${lapse}</span><span>${esc(data.copy.experience.kind.project)}</span></div>
     <p class="lede">${tx(cs.lede)}</p>
@@ -177,7 +177,7 @@ module.exports = (cs, ctx) => {
   // back to the left, forward to the right: the cases run newest to oldest (the data is oldest first) and wrap around
   const cases = data.work.filter(x => x.links && x.links.caseStudy).reverse(), nx = cases.length > 1 && cases[(cases.indexOf(w) + 1) % cases.length];
   const after = `<nav class="after" aria-label="${esc(cp.aria.pager)}">
-    <a class="back" href="index.html#${esc(w.id)}">${I.back}<span>${esc(cp.back)}</span></a>
+    <a class="back" href="./#${esc(w.id)}">${I.back}<span>${esc(cp.back)}</span></a>
     ${nx ? `<a class="nextc" href="${esc(nx.links.caseStudy)}"><small>${esc(cp.next)}</small><b>${esc(nx.name)}${I.fwd}</b><span>${text(ctx, nx.what)}</span></a>` : ""}
   </nav>`;
 

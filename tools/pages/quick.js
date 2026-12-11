@@ -61,7 +61,7 @@ module.exports = ctx => {
 
   // experience, newest first; an employer behind several places is one block: its heading with its own total, and its
   // places on one line under it (h5), each saying what it is instead of repeating the employer
-  // a card with a case study carries its id: the case's "All work" lands on it (index.html#mn)
+  // a card with a case study carries its id: the case's "All work" lands on it (./#mn)
   const sub = w => w.type === "project" ? cp.experience.kind.project : (w.employer ? w.note : w.studio);
   // a build with a learning path and a case study counts the path's blocks and links to the case's own section on it:
   // counts stay true whichever blocks are in progress

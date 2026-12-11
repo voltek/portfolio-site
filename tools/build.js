@@ -76,7 +76,7 @@ const strip = (html, file) => html
   });
 const dirOf = l => l === "en" ? "" : `${l}/`;
 const twin = (l, file) => { const o = LANGS.find(x => x !== l), t = data.copy.links.twin;
-  return `<a class="theme lang" href="${l === "en" ? "" : "../"}${dirOf(o)}${file}" hreflang="${o}" lang="${o}">${esc(t.short)}<span class="sr"> ${esc(t.name)}</span></a>`; };
+  return `<a class="theme lang" href="${l === "en" ? "" : "../"}${dirOf(o)}${file === "index.html" ? "" : file}" hreflang="${o}" lang="${o}">${esc(t.short)}<span class="sr"> ${esc(t.name)}</span></a>`; };
 fs.rmSync(out, { recursive: true, force: true });
 const BUILT = [];   // every page written, as its path in _site/ ("index.html", "es/index.html")
 for (const l of LANGS) withLang(l, () => {
@@ -126,9 +126,9 @@ for (const file of BUILT) {
   for (const ref of refs)
     if (!/^([a-z]+:|\/\/)/i.test(ref) && !fs.existsSync(path.join(dir, decodeURI(ref))))
       (PENDING.has(ref) ? missing : broken).add(`${file} → ${ref}`);
-  // a link to a place on another built page (a case's "All work" → index.html#mn) needs that id there
-  for (const [, ref, id] of html.matchAll(/href="([\w.-]+\.html)#([\w-]+)"/g)) {
-    const to = path.join(dir, ref);
+  // a link to a place on another built page (a case's "All work" → ./#mn, the folder's index.html) needs that id there
+  for (const [, ref, id] of html.matchAll(/href="([\w.-]+\.html|\.\/)#([\w-]+)"/g)) {
+    const to = path.join(dir, ref === "./" ? "index.html" : ref);
     if (fs.existsSync(to) && !fs.readFileSync(to, "utf8").match(new RegExp(`\\sid="${id}"`))) broken.add(`${file} → ${ref}#${id} (no such id)`);
   }
 }
