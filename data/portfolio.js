@@ -324,9 +324,9 @@
   ],
 
   // The CV's own copy, both languages; the rest of it is read from the entries above.
-  // siteLink: the site's address joins the contact line at launch, not before.
+  // siteLink: the site's address on the contact line, on since launch (the site is live at alanhernandez.dev).
   cv: {
-    siteLink: false,
+    siteLink: true,
     photo: ["es"], // the languages whose CV carries the photo
     status: { en: "Mexico City (UTC−6) · Remote or relocation · Available now", es: "Ciudad de México (UTC−6) · Remoto o reubicación · Disponible de inmediato" },
     overlap: { en: "Flexible by up to 3 hours to overlap with European afternoons; full overlap with US hours.", es: "Flexible hasta 3 horas para coincidir con las tardes de Europa; coincidencia total con el horario de EE. UU." },
